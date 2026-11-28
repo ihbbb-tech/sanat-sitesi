@@ -5,12 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Görsel Sanatlar Sınıfı</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#f6f8fb;color:#23304a}
-header{background:#1f8a8a;color:#fff;padding:40px 20px;text-align:center}
-main{max-width:800px;margin:auto;padding:20px}
-section{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px}
-h2{color:#d4586f}
-footer{text-align:center;padding:20px;color:#5a6781}
+:root{--bg:#f6f8fb;--surface:#fff;--ink:#23304a;--muted:#5a6781;--line:#dde4ee;--teal:#1f8a8a;--rose:#d4586f;--ochre:#e6a93a;--violet:#7463b8}
+@media (prefers-color-scheme:dark){:root{--bg:#161c2a;--surface:#1f2738;--ink:#eef2f9;--muted:#aab5cb;--line:#33405a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--teal);color:#fff;padding:40px 20px;text-align:center}
+header h1{margin:0 0 8px}
+nav{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;z-index:5}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;padding:8px 14px;border-radius:999px}
+nav a:hover{background:var(--bg)}
+main{max-width:900px;margin:auto;padding:20px}
+section{background:var(--surface);border-radius:12px;padding:20px;margin-bottom:16px;border:1px solid var(--line)}
+h2{color:var(--rose);margin-top:0}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.step{border:2px solid var(--line);border-radius:12px;padding:16px}
+.step b{display:inline-block;background:var(--teal);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-bottom:6px}
+.step h3{margin:4px 0;font-size:1.1rem}
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.gallery figure{margin:0}
+.gallery img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.ph{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;padding:8px}
+.c1{background:var(--teal)}.c2{background:var(--rose)}.c3{background:var(--ochre)}.c4{background:var(--violet)}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:4px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:2px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
+button{margin-top:14px;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer}
+#msg{margin-top:10px;color:var(--muted)}
+footer{text-align:center;padding:20px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -18,20 +40,80 @@ footer{text-align:center;padding:20px;color:#5a6781}
 <h1>Görsel Sanatlar Sınıfı</h1>
 <p>5. Sınıf · Suluboya Teknikleri</p>
 </header>
+<nav>
+<a href="#teknikler">Teknikler</a>
+<a href="#oddevler">Ödevler</a>
+<a href="#galeri">Galeri</a>
+<a href="#iletisim">Mesaj Gönder</a>
+</nav>
 <main>
-<section>
+
+<section id="teknikler">
 <h2>Suluboya Teknikleri</h2>
-<p>Islak üstüne ıslak, kuru üstüne ıslak ve degrade tekniklerini bu sayfada öğreneceğiz.</p>
+<p>Üç temel tekniği adım adım öğrenelim.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Islak üstüne ıslak</h3>
+<p>Kağıdı temiz suyla nemlendir. Fırçayı boyaya batır ve ıslak kağıda dokundur. Renkler kendiliğinden yayılır. Gökyüzü ve bulut için çok uygundur.</p></div>
+<div class="step"><b>2</b><h3>Kuru üstüne ıslak</h3>
+<p>Kağıt kuru kalsın. Fırçayı boyayla doldur ve çiz. Çizgiler keskin ve net olur. Ağaç dalı, yaprak ve ev çizimleri için uygundur.</p></div>
+<div class="step"><b>3</b><h3>Degrade</h3>
+<p>Bir rengi koyu başlat, fırçaya su ekleyerek her çizgide açılt. Renk yavaş yavaş solar. Gün batımı ve deniz için güzel görünür.</p></div>
+</div>
 </section>
-<section>
+
+<section id="oddevler">
 <h2>Ödevler</h2>
 <p>Bu haftaki ödev: Üç renkle bir manzara boyayın.</p>
 </section>
-<section>
+
+<section id="galeri">
 <h2>Öğrenci Çalışmaları</h2>
-<p>Güzel çalışmalar burada sergilenecek.</p>
+<div class="gallery">
+<figure><div class="ph c1">Çalışma 1</div><figcaption>Öğrenci adı</figcaption></figure>
+<figure><div class="ph c2">Çalışma 2</div><figcaption>Öğrenci adı</figcaption></figure>
+<figure><div class="ph c3">Çalışma 3</div><figcaption>Öğrenci adı</figcaption></figure>
+<figure><div class="ph c4">Çalışma 4</div><figcaption>Öğrenci adı</figcaption></figure>
+</div>
 </section>
+
+<section id="iletisim">
+<h2>Öğretmenime Mesaj Gönder</h2>
+<form id="f">
+<label for="ad">Adın</label>
+<input id="ad" type="text" autocomplete="name">
+<label for="sinif">Sınıfın</label>
+<input id="sinif" type="text" placeholder="Örnek: 5-A">
+<label for="tur">Konu</label>
+<select id="tur">
+<option>Soru</option>
+<option>Ödev teslimi</option>
+<option>Öneri</option>
+</select>
+<label for="metin">Mesajın</label>
+<textarea id="metin" rows="4"></textarea>
+<button type="submit">Gönder</button>
+<p id="msg" role="status"></p>
+</form>
+</section>
+
 </main>
 <footer>Görsel Sanatlar Sınıfı · [Okul Adı]</footer>
+
+<script>
+(function(){
+var f=document.getElementById('f'),out=document.getElementById('msg');
+f.addEventListener('submit',function(e){
+e.preventDefault();
+var ad=document.getElementById('ad').value.trim();
+var sinif=document.getElementById('sinif').value.trim();
+var konu=document.getElementById('tur').value;
+var metin=document.getElementById('metin').value.trim();
+if(!ad||!sinif||!metin){out.textContent='Lütfen adını, sınıfını ve mesajını yaz.';return;}
+var body=encodeURIComponent('Ad: '+ad+'\nSınıf: '+sinif+'\n\n'+metin);
+location.href='mailto:ogretmen@okul.k12.tr?subject='+encodeURIComponent(konu)+'&body='+body;
+out.textContent='E-posta uygulaman açılacak. Mesajı orada gönder tuşuyla yollayabilirsin.';
+});
+})();
+</script>
 </body>
 </html>
