@@ -4,80 +4,233 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Görsel Sanatlar Sınıfı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f8fb;--surface:#fff;--ink:#23304a;--muted:#5a6781;--line:#dde4ee;--teal:#1f8a8a;--rose:#d4586f;--ochre:#e6a93a;--violet:#7463b8}
-@media (prefers-color-scheme:dark){:root{--bg:#161c2a;--surface:#1f2738;--ink:#eef2f9;--muted:#aab5cb;--line:#33405a}}
+:root{
+--paper:#f6f4fc;--card:#ffffff;--ink:#2a2850;--muted:#625f86;--line:#e3dff2;
+--pastel:#ee6f98;--kuru:#2f8fd6;--sulu:#1fa58f;--akrilik:#f0a21c;
+--pastel-soft:#fde4ec;--kuru-soft:#dcedfa;--sulu-soft:#d9f3ee;--akrilik-soft:#fdeccb;
+--btn:#2a2850;--btn-ink:#fff;
+}
+@media (prefers-color-scheme:dark){:root{
+--paper:#15142b;--card:#201f3d;--ink:#f1effb;--muted:#b4b0d6;--line:#3a3860;
+--pastel-soft:#47243a;--kuru-soft:#1d3550;--sulu-soft:#17403b;--akrilik-soft:#4a3813;
+--btn:#f1effb;--btn-ink:#15142b;
+}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:60px}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-header{background:var(--teal);color:#fff;padding:40px 20px;text-align:center}
-header h1{margin:0 0 8px}
-nav{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;z-index:5}
-nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;padding:8px 14px;border-radius:999px}
-nav a:hover{background:var(--bg)}
-main{max-width:900px;margin:auto;padding:20px}
-section{background:var(--surface);border-radius:12px;padding:20px;margin-bottom:16px;border:1px solid var(--line)}
-h2{color:var(--rose);margin-top:0}
-.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.step{border:2px solid var(--line);border-radius:12px;padding:16px}
-.step b{display:inline-block;background:var(--teal);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-bottom:6px}
-.step h3{margin:4px 0;font-size:1.1rem}
-.gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.7 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--kuru);outline-offset:3px;border-radius:8px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* Üst bölüm */
+.hero{position:relative;overflow:hidden;padding:72px 0 64px}
+.blob{position:absolute;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;filter:blur(34px);opacity:.55;pointer-events:none}
+.b1{width:340px;height:300px;background:var(--pastel);right:-70px;top:-60px}
+.b2{width:280px;height:260px;background:var(--kuru);right:150px;top:120px;opacity:.4}
+.b3{width:240px;height:220px;background:var(--sulu);right:-30px;top:210px;opacity:.45}
+.b4{width:200px;height:190px;background:var(--akrilik);left:-70px;bottom:-80px;opacity:.5}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.6rem,9vw,5.2rem);font-weight:700;max-width:11ch}
+.hero p{font-size:1.2rem;max-width:30em;color:var(--muted);margin:0}
+.hero .okul{margin-top:10px;font-weight:700;color:var(--ink)}
+
+/* Menü */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{white-space:nowrap;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;color:var(--ink)}
+nav a:hover{background:var(--line)}
+
+/* Bölümler */
+section{padding:56px 0 8px}
+h2{font-size:clamp(1.8rem,5vw,2.4rem)}
+.lead{color:var(--muted);max-width:34em;margin:0 0 24px}
+
+/* Teknik sekmeleri */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tab{font:700 1rem Nunito,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}
+.tab:hover{border-color:var(--c)}
+.tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.tab[data-m="akrilik"][aria-selected="true"]{color:#2a2850}
+.panel{background:var(--card);border:2px solid var(--c);border-radius:28px 28px 28px 8px;padding:24px;display:grid;gap:24px;grid-template-columns:1fr}
+.panel[hidden]{display:none}
+@media(min-width:760px){.panel{grid-template-columns:240px 1fr;padding:30px}}
+.sw{border-radius:60px 24px 60px 24px;min-height:170px;box-shadow:0 8px 0 var(--soft)}
+.sw-pastel{background:radial-gradient(rgba(255,255,255,.55) 1.2px,transparent 1.6px) 0 0/6px 6px,linear-gradient(135deg,#f6a0bb,#e85c8a)}
+.sw-kuru{background:repeating-linear-gradient(118deg,#2f8fd6 0 2px,transparent 2px 7px),repeating-linear-gradient(62deg,rgba(47,143,214,.45) 0 2px,transparent 2px 9px),#cfe6f7}
+.sw-sulu{background:radial-gradient(ellipse at 30% 35%,rgba(31,165,143,.85),transparent 60%),radial-gradient(ellipse at 72% 68%,rgba(47,143,214,.55),transparent 62%),#e8f7f4;box-shadow:inset 0 0 0 5px rgba(31,165,143,.35),0 8px 0 var(--soft)}
+.sw-akrilik{background:linear-gradient(100deg,transparent 0 12%,rgba(255,255,255,.28) 12% 14%,transparent 14% 40%,rgba(0,0,0,.08) 40% 42%,transparent 42% 70%,rgba(255,255,255,.25) 70% 72%,transparent 72%),#f0a21c}
+.panel h3{font-size:1.5rem;color:var(--c)}
+.panel h4{font:600 1.05rem Fredoka,sans-serif;margin:18px 0 6px}
+.panel ul,.panel ol{margin:0;padding-left:1.3em}
+.panel li{margin-bottom:4px}
+.ipucu{margin-top:18px;background:var(--soft);border-radius:16px;padding:12px 16px}
+[data-m="pastel"]{--c:var(--pastel);--soft:var(--pastel-soft)}
+[data-m="kuru"]{--c:var(--kuru);--soft:var(--kuru-soft)}
+[data-m="sulu"]{--c:var(--sulu);--soft:var(--sulu-soft)}
+[data-m="akrilik"]{--c:var(--akrilik);--soft:var(--akrilik-soft)}
+
+/* Ödev */
+.odev{background:var(--card);border:2px dashed var(--pastel);border-radius:24px;padding:22px 24px;max-width:640px}
+.odev h3{color:var(--pastel);margin-bottom:.3em}
+.odev p{margin:0}
+
+/* Galeri */
+.gallery{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .gallery figure{margin:0}
-.gallery img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
-.ph{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;padding:8px}
-.c1{background:var(--teal)}.c2{background:var(--rose)}.c3{background:var(--ochre)}.c4{background:var(--violet)}
-figcaption{font-size:.9rem;color:var(--muted);margin-top:4px}
-label{display:block;font-weight:700;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:10px;border:2px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
-button{margin-top:14px;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer}
-#msg{margin-top:10px;color:var(--muted)}
-footer{text-align:center;padding:20px;color:var(--muted)}
+.gallery img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ph{display:flex;align-items:center;justify-content:center;font:600 1.1rem Fredoka,sans-serif;color:#fff}
+.g1 .ph,.g1 img{border-radius:48px 14px 48px 14px;background:var(--pastel)}
+.g2 .ph,.g2 img{border-radius:14px 48px 14px 48px;background:var(--kuru)}
+.g3 .ph,.g3 img{border-radius:48px 14px 48px 14px;background:var(--sulu)}
+.g4 .ph,.g4 img{border-radius:14px 48px 14px 48px;background:var(--akrilik);color:#2a2850}
+figcaption{margin-top:6px;color:var(--muted);font-size:.95rem}
+
+/* Form */
+form{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:26px;max-width:640px}
+label{display:block;font-weight:700;margin:14px 0 4px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:11px 14px}
+input:focus,select:focus,textarea:focus{border-color:var(--kuru);outline:none}
+button.gonder{margin-top:18px;font:700 1.05rem Nunito,sans-serif;background:var(--btn);color:var(--btn-ink);border:0;border-radius:999px;padding:13px 30px;cursor:pointer}
+#msg{margin:12px 0 0;color:var(--muted)}
+
+footer{margin-top:64px;padding:28px 20px 40px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<header>
+
+<header class="hero">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<div class="wrap">
 <h1>Görsel Sanatlar Sınıfı</h1>
-<p>5. Sınıf · Suluboya Teknikleri</p>
+<p>Boyayı, fırçayı ve rengi birlikte keşfediyoruz. Bu sayfada tekniklere, haftalık ödevlere ve sınıfın çalışmalarına ulaşabilirsin.</p>
+<p class="okul">5. sınıf, Şıh Mehmet Gazioğlu Ortaokulu</p>
+</div>
 </header>
-<nav>
+
+<nav aria-label="Sayfa bölümleri">
+<div class="wrap">
 <a href="#teknikler">Teknikler</a>
 <a href="#oddevler">Ödevler</a>
 <a href="#galeri">Galeri</a>
 <a href="#iletisim">Mesaj Gönder</a>
+</div>
 </nav>
-<main>
+
+<main class="wrap">
 
 <section id="teknikler">
-<h2>Suluboya Teknikleri</h2>
-<p>Üç temel tekniği adım adım öğrenelim.</p>
-<div class="steps">
-<div class="step"><b>1</b><h3>Islak üstüne ıslak</h3>
-<p>Kağıdı temiz suyla nemlendir. Fırçayı boyaya batır ve ıslak kağıda dokundur. Renkler kendiliğinden yayılır. Gökyüzü ve bulut için çok uygundur.</p></div>
-<div class="step"><b>2</b><h3>Kuru üstüne ıslak</h3>
-<p>Kağıt kuru kalsın. Fırçayı boyayla doldur ve çiz. Çizgiler keskin ve net olur. Ağaç dalı, yaprak ve ev çizimleri için uygundur.</p></div>
-<div class="step"><b>3</b><h3>Degrade</h3>
-<p>Bir rengi koyu başlat, fırçaya su ekleyerek her çizgide açılt. Renk yavaş yavaş solar. Gün batımı ve deniz için güzel görünür.</p></div>
+<h2>Boya Teknikleri</h2>
+<p class="lead">Dört boyayı tanıyalım. Bir boya seç, nasıl kullanıldığını adım adım oku.</p>
+
+<div class="tabs" role="tablist" aria-label="Boya türleri">
+<button class="tab" role="tab" id="t-pastel" aria-controls="p-pastel" aria-selected="true" data-m="pastel">Pastel boya</button>
+<button class="tab" role="tab" id="t-kuru" aria-controls="p-kuru" aria-selected="false" tabindex="-1" data-m="kuru">Kuru boya</button>
+<button class="tab" role="tab" id="t-sulu" aria-controls="p-sulu" aria-selected="false" tabindex="-1" data-m="sulu">Suluboya</button>
+<button class="tab" role="tab" id="t-akrilik" aria-controls="p-akrilik" aria-selected="false" tabindex="-1" data-m="akrilik">Akrilik boya</button>
+</div>
+
+<div class="panel" role="tabpanel" id="p-pastel" aria-labelledby="t-pastel" data-m="pastel">
+<div class="sw sw-pastel" aria-hidden="true"></div>
+<div>
+<h3>Pastel boya</h3>
+<p>Yumuşak, yağlı ve canlı renkler verir. Parmakla karıştırılabildiği için geçişleri kolaydır.</p>
+<h4>Malzemeler</h4>
+<ul><li>Yağlı pastel boya seti</li><li>Pürüzlü resim kâğıdı</li><li>Pamuk ya da parmak ucu</li></ul>
+<h4>Adım adım</h4>
+<ol>
+<li>Ana şekilleri hafif baskıyla çiz.</li>
+<li>Açık renklerden başla, sonra koyu renkleri ekle.</li>
+<li>İki rengin birleştiği yeri parmağınla ya da pamukla yumuşat.</li>
+<li>Parlak vurguları en son, sert baskıyla ekle.</li>
+</ol>
+<div class="ipucu"><b>İpucu:</b> Önce açık bir renk, üstüne koyu bir renk sür. Sivri uçlu bir çubukla kazırsan alttaki renk ortaya çıkar.</div>
+</div>
+</div>
+
+<div class="panel" role="tabpanel" id="p-kuru" aria-labelledby="t-kuru" data-m="kuru" hidden>
+<div class="sw sw-kuru" aria-hidden="true"></div>
+<div>
+<h3>Kuru boya</h3>
+<p>İnce çizgiler ve ayrıntılar için çok uygundur. Renkleri üst üste sürerek yeni renkler elde edersin.</p>
+<h4>Malzemeler</h4>
+<ul><li>Kuru boya kalemleri</li><li>Kurşun kalem ve silgi</li><li>Kalemtıraş</li></ul>
+<h4>Adım adım</h4>
+<ol>
+<li>Kurşun kalemle çok hafif bir taslak çiz.</li>
+<li>Açık renkle, hafif baskıyla tüm alanı boya.</li>
+<li>Gölge olacak yerlere koyu rengi üst üste ekle.</li>
+<li>Çizgilerin yönünü değiştirerek taramayı yumuşat.</li>
+</ol>
+<div class="ipucu"><b>İpucu:</b> Sarının üstüne mavi sürersen yeşil olur. Kalemi ne kadar az bastırırsan renk o kadar açık çıkar.</div>
+</div>
+</div>
+
+<div class="panel" role="tabpanel" id="p-sulu" aria-labelledby="t-sulu" data-m="sulu" hidden>
+<div class="sw sw-sulu" aria-hidden="true"></div>
+<div>
+<h3>Suluboya</h3>
+<p>Şeffaf ve akışkan bir boyadır. Su miktarı rengin açıklığını ve yayılmasını belirler.</p>
+<h4>Malzemeler</h4>
+<ul><li>Suluboya seti</li><li>Yuvarlak fırça</li><li>Kalın suluboya kâğıdı</li><li>Su kabı ve bez</li></ul>
+<h4>Adım adım</h4>
+<ol>
+<li>Kâğıdı kenarlarından bantla masaya sabitle.</li>
+<li>Açık renklerle başla, beyaz kalacak yerleri boyama.</li>
+<li>Islak üstüne ıslak: gökyüzü gibi yumuşak geçişler yap.</li>
+<li>Kâğıt kuruyunca kuru üstüne ıslak ile ince ayrıntıları ekle.</li>
+</ol>
+<div class="ipucu"><b>İpucu:</b> Boya çok koyu çıktıysa temiz, nemli bir fırçayla hemen çek. Kuruduktan sonra düzeltmek zordur.</div>
+</div>
+</div>
+
+<div class="panel" role="tabpanel" id="p-akrilik" aria-labelledby="t-akrilik" data-m="akrilik" hidden>
+<div class="sw sw-akrilik" aria-hidden="true"></div>
+<div>
+<h3>Akrilik boya</h3>
+<p>Kalın, mat ve güçlü renkler verir. Kuruyunca su geçirmez, üstüne yeni renk rahatça sürülür.</p>
+<h4>Malzemeler</h4>
+<ul><li>Akrilik boya</li><li>Yassı ve yuvarlak fırça</li><li>Palet ve su kabı</li><li>Kalın kâğıt ya da tuval</li><li>Önlük</li></ul>
+<h4>Adım adım</h4>
+<ol>
+<li>Geniş bir fırçayla arka planı boya, kurumasını bekle.</li>
+<li>Renkleri paletin üstünde karıştır, çok az su ekle.</li>
+<li>Önce büyük şekilleri, sonra küçük ayrıntıları boya.</li>
+<li>Işık ve vurgu için en üste açık rengi ekle.</li>
+</ol>
+<div class="ipucu"><b>İpucu:</b> Akrilik çabuk kurur ve kuruyunca silinmez. Fırçayı işin biter bitmez suyla yıka.</div>
+</div>
 </div>
 </section>
 
 <section id="oddevler">
 <h2>Ödevler</h2>
-<p>Bu haftaki ödev: Üç renkle bir manzara boyayın.</p>
+<div class="odev">
+<h3>Bu haftaki ödev</h3>
+<p>Üç renkle bir manzara boyayın.</p>
+</div>
 </section>
 
 <section id="galeri">
 <h2>Öğrenci Çalışmaları</h2>
+<p class="lead">Sınıfımızdan seçilen çalışmalar burada sergilenecek.</p>
 <div class="gallery">
-<figure><div class="ph c1">Çalışma 1</div><figcaption>Öğrenci adı</figcaption></figure>
-<figure><div class="ph c2">Çalışma 2</div><figcaption>Öğrenci adı</figcaption></figure>
-<figure><div class="ph c3">Çalışma 3</div><figcaption>Öğrenci adı</figcaption></figure>
-<figure><div class="ph c4">Çalışma 4</div><figcaption>Öğrenci adı</figcaption></figure>
+<figure class="g1"><div class="ph">Çalışma 1</div><figcaption>Öğrenci adı</figcaption></figure>
+<figure class="g2"><div class="ph">Çalışma 2</div><figcaption>Öğrenci adı</figcaption></figure>
+<figure class="g3"><div class="ph">Çalışma 3</div><figcaption>Öğrenci adı</figcaption></figure>
+<figure class="g4"><div class="ph">Çalışma 4</div><figcaption>Öğrenci adı</figcaption></figure>
 </div>
 </section>
 
 <section id="iletisim">
 <h2>Öğretmenime Mesaj Gönder</h2>
+<p class="lead">Sorunu, önerini ya da ödevini yaz. Mesajın öğretmenine e-postayla gider.</p>
 <form id="f">
 <label for="ad">Adın</label>
 <input id="ad" type="text" autocomplete="name">
@@ -91,16 +244,35 @@ footer{text-align:center;padding:20px;color:var(--muted)}
 </select>
 <label for="metin">Mesajın</label>
 <textarea id="metin" rows="4"></textarea>
-<button type="submit">Gönder</button>
+<button class="gonder" type="submit">Mesajı gönder</button>
 <p id="msg" role="status"></p>
 </form>
 </section>
 
 </main>
-<footer>Görsel Sanatlar Sınıfı · Şıh Mehmet Gazioğlu Ortaokulu</footer>
+
+<footer>Görsel Sanatlar Sınıfı, Şıh Mehmet Gazioğlu Ortaokulu</footer>
 
 <script>
 (function(){
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+function sec(t){
+tabs.forEach(function(x){
+var on=x===t;
+x.setAttribute('aria-selected',on);
+x.tabIndex=on?0:-1;
+document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+});
+t.focus();
+}
+tabs.forEach(function(t,i){
+t.addEventListener('click',function(){sec(t)});
+t.addEventListener('keydown',function(e){
+if(e.key==='ArrowRight')sec(tabs[(i+1)%tabs.length]);
+if(e.key==='ArrowLeft')sec(tabs[(i+tabs.length-1)%tabs.length]);
+});
+});
+
 var f=document.getElementById('f'),out=document.getElementById('msg');
 f.addEventListener('submit',function(e){
 e.preventDefault();
@@ -108,10 +280,10 @@ var ad=document.getElementById('ad').value.trim();
 var sinif=document.getElementById('sinif').value.trim();
 var konu=document.getElementById('tur').value;
 var metin=document.getElementById('metin').value.trim();
-if(!ad||!sinif||!metin){out.textContent='Lütfen adını, sınıfını ve mesajını yaz.';return;}
+if(!ad||!sinif||!metin){out.textContent='Adını, sınıfını ve mesajını yaz.';return;}
 var body=encodeURIComponent('Ad: '+ad+'\nSınıf: '+sinif+'\n\n'+metin);
 location.href='mailto:ihbbb@live.com?subject='+encodeURIComponent(konu)+'&body='+body;
-out.textContent='E-posta uygulaman açılacak. Mesajı orada gönder tuşuyla yollayabilirsin.';
+out.textContent='E-posta uygulaman açılacak. Mesajı orada gönder tuşuyla yolla.';
 });
 })();
 </script>
