@@ -6,280 +6,369 @@
 <title>Görsel Sanatlar Sınıfı</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
---paper:#f6f4fc;--card:#ffffff;--ink:#2a2850;--muted:#625f86;--line:#e3dff2;
---pastel:#ee6f98;--kuru:#2f8fd6;--sulu:#1fa58f;--akrilik:#f0a21c;
---pastel-soft:#fde4ec;--kuru-soft:#dcedfa;--sulu-soft:#d9f3ee;--akrilik-soft:#fdeccb;
---btn:#2a2850;--btn-ink:#fff;
-}
-@media (prefers-color-scheme:dark){:root{
---paper:#15142b;--card:#201f3d;--ink:#f1effb;--muted:#b4b0d6;--line:#3a3860;
---pastel-soft:#47243a;--kuru-soft:#1d3550;--sulu-soft:#17403b;--akrilik-soft:#4a3813;
---btn:#f1effb;--btn-ink:#15142b;
-}}
+:root{--bg:#f7f4ee;--cr:#efe8dc;--ink:#2b2d31;--mu:#6b6d73;--ln:#ddd5c6}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.7 Nunito,system-ui,sans-serif}
-h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(2rem,5vw,3rem)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--kuru);outline-offset:3px;border-radius:8px}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1040px;margin:auto;padding:0 22px}
+section{padding:64px 0 8px}
+.lead{color:var(--mu);max-width:36em;margin:0 0 26px}
+.top{position:sticky;top:0;z-index:9;display:flex;gap:18px;align-items:center;padding:12px 22px;background:rgba(247,244,238,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.logo{font:italic 600 1.4rem 'Cormorant Garamond',serif;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav a{padding:6px 13px;border-radius:99px;text-decoration:none;white-space:nowrap;font-size:.95rem;transition:background .3s}
+nav a:hover,nav a.on{background:var(--cr)}
+.view.in{animation:in .7s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
+.rv.on{opacity:1;transform:none}
 
-/* Üst bölüm */
-.hero{position:relative;overflow:hidden;padding:72px 0 64px}
-.blob{position:absolute;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;filter:blur(34px);opacity:.55;pointer-events:none}
-.b1{width:340px;height:300px;background:var(--pastel);right:-70px;top:-60px}
-.b2{width:280px;height:260px;background:var(--kuru);right:150px;top:120px;opacity:.4}
-.b3{width:240px;height:220px;background:var(--sulu);right:-30px;top:210px;opacity:.45}
-.b4{width:200px;height:190px;background:var(--akrilik);left:-70px;bottom:-80px;opacity:.5}
-.hero .wrap{position:relative}
-.hero h1{font-size:clamp(2.6rem,9vw,5.2rem);font-weight:700;max-width:11ch}
-.hero p{font-size:1.2rem;max-width:30em;color:var(--muted);margin:0}
-.hero .okul{margin-top:10px;font-weight:700;color:var(--ink)}
+.hero{position:relative;min-height:86vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:60px 22px}
+.art{position:absolute;inset:-8%;filter:blur(18px);background:
+radial-gradient(circle at 18% 30%,#bcd0e0 0 17%,transparent 18%),
+radial-gradient(circle at 72% 22%,#e8c4c0 0 21%,transparent 22%),
+radial-gradient(circle at 50% 78%,#b9cbb5 0 25%,transparent 26%),
+radial-gradient(circle at 88% 74%,#f0dca0 0 14%,transparent 15%),
+radial-gradient(circle at 8% 85%,#d7c4ee 0 12%,transparent 13%),#efe8dc}
+.hero .c{position:relative;max-width:860px}
+.hero h1{font-size:clamp(2.7rem,8.5vw,5.8rem);font-style:italic;font-weight:500}
+.hero p{margin:0}
+.hero small{display:block;margin-top:18px;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
 
-/* Menü */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
-nav a{white-space:nowrap;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;color:var(--ink)}
-nav a:hover{background:var(--line)}
+.cats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.cat{min-height:200px;padding:20px;border-radius:6px;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);transition:transform .45s,box-shadow .45s}
+.cat:hover{transform:translateY(-7px);box-shadow:0 18px 30px rgba(43,45,49,.14)}
+.cat h3{font-size:1.9rem;margin:0}
+.cat span{font-size:.92rem}
 
-/* Bölümler */
-section{padding:56px 0 8px}
-h2{font-size:clamp(1.8rem,5vw,2.4rem)}
-.lead{color:var(--muted);max-width:34em;margin:0 0 24px}
+.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.gi{margin:0}
+.gi .ph{aspect-ratio:4/5;border-radius:4px;background:var(--g);transition:transform .5s,box-shadow .5s}
+.gi:hover .ph{transform:scale(1.04);box-shadow:0 20px 38px rgba(43,45,49,.2)}
+.gi img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px}
+figcaption{margin-top:8px;color:var(--mu);font-size:.92rem}
 
-/* Teknik sekmeleri */
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.tab{font:700 1rem Nunito,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}
-.tab:hover{border-color:var(--c)}
-.tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
-.tab[data-m="akrilik"][aria-selected="true"]{color:#2a2850}
-.panel{background:var(--card);border:2px solid var(--c);border-radius:28px 28px 28px 8px;padding:24px;display:grid;gap:24px;grid-template-columns:1fr}
-.panel[hidden]{display:none}
-@media(min-width:760px){.panel{grid-template-columns:240px 1fr;padding:30px}}
-.sw{border-radius:60px 24px 60px 24px;min-height:170px;box-shadow:0 8px 0 var(--soft)}
-.sw-pastel{background:radial-gradient(rgba(255,255,255,.55) 1.2px,transparent 1.6px) 0 0/6px 6px,linear-gradient(135deg,#f6a0bb,#e85c8a)}
-.sw-kuru{background:repeating-linear-gradient(118deg,#2f8fd6 0 2px,transparent 2px 7px),repeating-linear-gradient(62deg,rgba(47,143,214,.45) 0 2px,transparent 2px 9px),#cfe6f7}
-.sw-sulu{background:radial-gradient(ellipse at 30% 35%,rgba(31,165,143,.85),transparent 60%),radial-gradient(ellipse at 72% 68%,rgba(47,143,214,.55),transparent 62%),#e8f7f4;box-shadow:inset 0 0 0 5px rgba(31,165,143,.35),0 8px 0 var(--soft)}
-.sw-akrilik{background:linear-gradient(100deg,transparent 0 12%,rgba(255,255,255,.28) 12% 14%,transparent 14% 40%,rgba(0,0,0,.08) 40% 42%,transparent 42% 70%,rgba(255,255,255,.25) 70% 72%,transparent 72%),#f0a21c}
-.panel h3{font-size:1.5rem;color:var(--c)}
-.panel h4{font:600 1.05rem Fredoka,sans-serif;margin:18px 0 6px}
-.panel ul,.panel ol{margin:0;padding-left:1.3em}
-.panel li{margin-bottom:4px}
-.ipucu{margin-top:18px;background:var(--soft);border-radius:16px;padding:12px 16px}
-[data-m="pastel"]{--c:var(--pastel);--soft:var(--pastel-soft)}
-[data-m="kuru"]{--c:var(--kuru);--soft:var(--kuru-soft)}
-[data-m="sulu"]{--c:var(--sulu);--soft:var(--sulu-soft)}
-[data-m="akrilik"]{--c:var(--akrilik);--soft:var(--akrilik-soft)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tb button{font:inherit;border:1px solid var(--ln);background:transparent;color:var(--ink);padding:8px 18px;border-radius:99px;cursor:pointer;transition:background .3s}
+.tb button:hover{background:var(--cr)}
+.tb button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pn{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:26px;max-width:720px}
+.pn h3{font-size:2rem}
+.pn ol{padding-left:1.3em;margin:10px 0}
+.ip{background:var(--cr);border-radius:6px;padding:10px 14px;margin:14px 0 0}
+.pn a{display:inline-block;margin-top:14px}
 
-/* Ödev */
-.odev{background:var(--card);border:2px dashed var(--pastel);border-radius:24px;padding:22px 24px;max-width:640px}
-.odev h3{color:var(--pastel);margin-bottom:.3em}
-.odev p{margin:0}
+.cd{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.cd div,.ev div{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:18px}
+.cd h3,.ev h3{font-size:1.5rem;margin-bottom:.2em}
+.cd p,.ev p{margin:0;color:var(--mu);font-size:.95rem}
+.ev{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--ln);max-width:640px}
+.tl li{margin-bottom:14px}
+.tl b{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600}
 
-/* Galeri */
-.gallery{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.gallery figure{margin:0}
-.gallery img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.ph{display:flex;align-items:center;justify-content:center;font:600 1.1rem Fredoka,sans-serif;color:#fff}
-.g1 .ph,.g1 img{border-radius:48px 14px 48px 14px;background:var(--pastel)}
-.g2 .ph,.g2 img{border-radius:14px 48px 14px 48px;background:var(--kuru)}
-.g3 .ph,.g3 img{border-radius:48px 14px 48px 14px;background:var(--sulu)}
-.g4 .ph,.g4 img{border-radius:14px 48px 14px 48px;background:var(--akrilik);color:#2a2850}
-figcaption{margin-top:6px;color:var(--muted);font-size:.95rem}
-
-/* Form */
-form{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:26px;max-width:640px}
-label{display:block;font-weight:700;margin:14px 0 4px}
+.odev{background:#fff;border:1px dashed var(--ink);border-radius:6px;padding:22px 26px;max-width:620px}
+.odev h3{margin-bottom:.2em}.odev p{margin:0}
+form{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:26px;max-width:620px}
+label{display:block;font-weight:500;margin:14px 0 4px}
 label:first-child{margin-top:0}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:11px 14px}
-input:focus,select:focus,textarea:focus{border-color:var(--kuru);outline:none}
-button.gonder{margin-top:18px;font:700 1.05rem Nunito,sans-serif;background:var(--btn);color:var(--btn-ink);border:0;border-radius:999px;padding:13px 30px;cursor:pointer}
-#msg{margin:12px 0 0;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:4px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+.btn{margin-top:16px;font:inherit;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:12px 28px;cursor:pointer}
+#msg{margin:12px 0 0;color:var(--mu)}
+footer{margin-top:70px;padding:30px 22px 44px;text-align:center;color:var(--mu);border-top:1px solid var(--ln)}
 
-footer{margin-top:64px;padding:28px 20px 40px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+.stage{position:relative;height:min(70vh,580px);background:var(--sb);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.hint{position:absolute;left:0;right:0;bottom:14px;margin:0;text-align:center;pointer-events:none;font-size:.92rem;color:var(--sc);opacity:.75;padding:0 14px}
+.tools{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+.tools button{font:inherit;font-size:.88rem;background:rgba(255,255,255,.85);color:#2b2d31;border:1px solid rgba(0,0,0,.15);border-radius:99px;padding:5px 14px;cursor:pointer}
+.at{padding:40px 0 0}
+.at h1{font-size:clamp(2.4rem,7vw,4.2rem);font-style:italic}
+.at ol{padding-left:1.3em;max-width:560px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
-<div class="wrap">
-<h1>Görsel Sanatlar Sınıfı</h1>
-<p>Boyayı, fırçayı ve rengi birlikte keşfediyoruz. Bu sayfada tekniklere, haftalık ödevlere ve sınıfın çalışmalarına ulaşabilirsin.</p>
-<p class="okul">5. sınıf, Şıh Mehmet Gazioğlu Ortaokulu</p>
-</div>
+<header class="top">
+<a class="logo" href="#ana">Görsel Sanatlar</a>
+<nav id="nav" aria-label="Ana menü">
+<a href="#ana">Ana sayfa</a><a href="#suluboya">Suluboya</a><a href="#karakalem">Karakalem</a><a href="#yagliboya">Yağlıboya</a><a href="#pastel">Pastel</a><a href="#ebru">Ebru</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a>
+</nav>
 </header>
 
-<nav aria-label="Sayfa bölümleri">
-<div class="wrap">
-<a href="#teknikler">Teknikler</a>
-<a href="#oddevler">Ödevler</a>
-<a href="#galeri">Galeri</a>
-<a href="#iletisim">Mesaj Gönder</a>
+<main>
+<div class="view" id="home">
+<div class="hero">
+<div class="art" aria-hidden="true"></div>
+<div class="c">
+<h1>Sanat, hayal gücünün görünür hâlidir.</h1>
+<small>Görsel Sanatlar Sınıfı, Şıh Mehmet Gazioğlu Ortaokulu</small>
 </div>
-</nav>
+</div>
 
-<main class="wrap">
+<div class="wrap">
+<section id="atolyeler">
+<h2>Sanat Atölyeleri</h2>
+<p class="lead">Bir sanat dalı seç. Fareni ya da parmağını gezdirdiğinde o tekniğin izini kendin bırakırsın.</p>
+<div class="cats" id="cats"></div>
+</section>
+
+<section id="galeri">
+<h2>Öğrenci Galerisi</h2>
+<p class="lead">Sınıfımızdan seçilen çalışmalar burada sergilenir.</p>
+<div class="gal">
+<figure class="gi rv" style="--g:linear-gradient(160deg,#bcd0e0,#e8c4c0)"><div class="ph"></div><figcaption>Çalışma 1, öğrenci adı</figcaption></figure>
+<figure class="gi rv" style="--g:linear-gradient(160deg,#b9cbb5,#f0dca0)"><div class="ph"></div><figcaption>Çalışma 2, öğrenci adı</figcaption></figure>
+<figure class="gi rv" style="--g:linear-gradient(160deg,#d7c4ee,#bcd0e0)"><div class="ph"></div><figcaption>Çalışma 3, öğrenci adı</figcaption></figure>
+<figure class="gi rv" style="--g:linear-gradient(160deg,#f0dca0,#e8c4c0)"><div class="ph"></div><figcaption>Çalışma 4, öğrenci adı</figcaption></figure>
+</div>
+</section>
 
 <section id="teknikler">
-<h2>Boya Teknikleri</h2>
-<p class="lead">Dört boyayı tanıyalım. Bir boya seç, nasıl kullanıldığını adım adım oku.</p>
+<h2>Teknikler</h2>
+<p class="lead">Bir boya ya da sanat dalı seç, adım adım nasıl yapıldığını oku.</p>
+<div class="tb" id="tb" role="tablist"></div>
+<div class="pn" id="pn" role="tabpanel"></div>
+</section>
 
-<div class="tabs" role="tablist" aria-label="Boya türleri">
-<button class="tab" role="tab" id="t-pastel" aria-controls="p-pastel" aria-selected="true" data-m="pastel">Pastel boya</button>
-<button class="tab" role="tab" id="t-kuru" aria-controls="p-kuru" aria-selected="false" tabindex="-1" data-m="kuru">Kuru boya</button>
-<button class="tab" role="tab" id="t-sulu" aria-controls="p-sulu" aria-selected="false" tabindex="-1" data-m="sulu">Suluboya</button>
-<button class="tab" role="tab" id="t-akrilik" aria-controls="p-akrilik" aria-selected="false" tabindex="-1" data-m="akrilik">Akrilik boya</button>
+<section id="sanatcilar">
+<h2>Sanatçılar</h2>
+<div class="cd">
+<div class="rv"><h3>J. M. W. Turner</h3><p>İngiliz ressam. Suluboyayla ışığı ve atmosferi yakaladı.</p></div>
+<div class="rv"><h3>Claude Monet</h3><p>İzlenimci ressam. Yağlıboyayla ışığın günün saatlerine göre değişimini boyadı.</p></div>
+<div class="rv"><h3>Edgar Degas</h3><p>Pastelle bale dansçılarını resmetti.</p></div>
+<div class="rv"><h3>Mustafa Düzgünman</h3><p>Ebru sanatının yeniden yaşatılmasında öne çıkan Türk sanatçı.</p></div>
 </div>
+</section>
 
-<div class="panel" role="tabpanel" id="p-pastel" aria-labelledby="t-pastel" data-m="pastel">
-<div class="sw sw-pastel" aria-hidden="true"></div>
-<div>
-<h3>Pastel boya</h3>
-<p>Yumuşak, yağlı ve canlı renkler verir. Parmakla karıştırılabildiği için geçişleri kolaydır.</p>
-<h4>Malzemeler</h4>
-<ul><li>Yağlı pastel boya seti</li><li>Pürüzlü resim kâğıdı</li><li>Pamuk ya da parmak ucu</li></ul>
-<h4>Adım adım</h4>
-<ol>
-<li>Ana şekilleri hafif baskıyla çiz.</li>
-<li>Açık renklerden başla, sonra koyu renkleri ekle.</li>
-<li>İki rengin birleştiği yeri parmağınla ya da pamukla yumuşat.</li>
-<li>Parlak vurguları en son, sert baskıyla ekle.</li>
-</ol>
-<div class="ipucu"><b>İpucu:</b> Önce açık bir renk, üstüne koyu bir renk sür. Sivri uçlu bir çubukla kazırsan alttaki renk ortaya çıkar.</div>
-</div>
-</div>
+<section id="tarih">
+<h2>Sanat Tarihi</h2>
+<ul class="tl">
+<li class="rv"><b>Tarih öncesi</b><br>İlk insanlar mağara duvarlarına resim yaptı.</li>
+<li class="rv"><b>Rönesans</b><br>Perspektif ve gerçekçilik ön plana çıktı.</li>
+<li class="rv"><b>İzlenimcilik</b><br>Ressamlar ışığın anlık etkisini boyadı.</li>
+<li class="rv"><b>Modern sanat</b><br>Biçim ve renk özgürce denendi.</li>
+</ul>
+</section>
 
-<div class="panel" role="tabpanel" id="p-kuru" aria-labelledby="t-kuru" data-m="kuru" hidden>
-<div class="sw sw-kuru" aria-hidden="true"></div>
-<div>
-<h3>Kuru boya</h3>
-<p>İnce çizgiler ve ayrıntılar için çok uygundur. Renkleri üst üste sürerek yeni renkler elde edersin.</p>
-<h4>Malzemeler</h4>
-<ul><li>Kuru boya kalemleri</li><li>Kurşun kalem ve silgi</li><li>Kalemtıraş</li></ul>
-<h4>Adım adım</h4>
-<ol>
-<li>Kurşun kalemle çok hafif bir taslak çiz.</li>
-<li>Açık renkle, hafif baskıyla tüm alanı boya.</li>
-<li>Gölge olacak yerlere koyu rengi üst üste ekle.</li>
-<li>Çizgilerin yönünü değiştirerek taramayı yumuşat.</li>
-</ol>
-<div class="ipucu"><b>İpucu:</b> Sarının üstüne mavi sürersen yeşil olur. Kalemi ne kadar az bastırırsan renk o kadar açık çıkar.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p-sulu" aria-labelledby="t-sulu" data-m="sulu" hidden>
-<div class="sw sw-sulu" aria-hidden="true"></div>
-<div>
-<h3>Suluboya</h3>
-<p>Şeffaf ve akışkan bir boyadır. Su miktarı rengin açıklığını ve yayılmasını belirler.</p>
-<h4>Malzemeler</h4>
-<ul><li>Suluboya seti</li><li>Yuvarlak fırça</li><li>Kalın suluboya kâğıdı</li><li>Su kabı ve bez</li></ul>
-<h4>Adım adım</h4>
-<ol>
-<li>Kâğıdı kenarlarından bantla masaya sabitle.</li>
-<li>Açık renklerle başla, beyaz kalacak yerleri boyama.</li>
-<li>Islak üstüne ıslak: gökyüzü gibi yumuşak geçişler yap.</li>
-<li>Kâğıt kuruyunca kuru üstüne ıslak ile ince ayrıntıları ekle.</li>
-</ol>
-<div class="ipucu"><b>İpucu:</b> Boya çok koyu çıktıysa temiz, nemli bir fırçayla hemen çek. Kuruduktan sonra düzeltmek zordur.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p-akrilik" aria-labelledby="t-akrilik" data-m="akrilik" hidden>
-<div class="sw sw-akrilik" aria-hidden="true"></div>
-<div>
-<h3>Akrilik boya</h3>
-<p>Kalın, mat ve güçlü renkler verir. Kuruyunca su geçirmez, üstüne yeni renk rahatça sürülür.</p>
-<h4>Malzemeler</h4>
-<ul><li>Akrilik boya</li><li>Yassı ve yuvarlak fırça</li><li>Palet ve su kabı</li><li>Kalın kâğıt ya da tuval</li><li>Önlük</li></ul>
-<h4>Adım adım</h4>
-<ol>
-<li>Geniş bir fırçayla arka planı boya, kurumasını bekle.</li>
-<li>Renkleri paletin üstünde karıştır, çok az su ekle.</li>
-<li>Önce büyük şekilleri, sonra küçük ayrıntıları boya.</li>
-<li>Işık ve vurgu için en üste açık rengi ekle.</li>
-</ol>
-<div class="ipucu"><b>İpucu:</b> Akrilik çabuk kurur ve kuruyunca silinmez. Fırçayı işin biter bitmez suyla yıka.</div>
-</div>
+<section id="etkinlikler">
+<h2>Etkinlikler</h2>
+<div class="ev">
+<div class="rv"><h3>Sınıf sergisi</h3><p>Tarih duyurulacak.</p></div>
+<div class="rv"><h3>Ebru atölyesi</h3><p>Tarih duyurulacak.</p></div>
 </div>
 </section>
 
 <section id="oddevler">
 <h2>Ödevler</h2>
-<div class="odev">
-<h3>Bu haftaki ödev</h3>
-<p>Üç renkle bir manzara boyayın.</p>
-</div>
-</section>
-
-<section id="galeri">
-<h2>Öğrenci Çalışmaları</h2>
-<p class="lead">Sınıfımızdan seçilen çalışmalar burada sergilenecek.</p>
-<div class="gallery">
-<figure class="g1"><div class="ph">Çalışma 1</div><figcaption>Öğrenci adı</figcaption></figure>
-<figure class="g2"><div class="ph">Çalışma 2</div><figcaption>Öğrenci adı</figcaption></figure>
-<figure class="g3"><div class="ph">Çalışma 3</div><figcaption>Öğrenci adı</figcaption></figure>
-<figure class="g4"><div class="ph">Çalışma 4</div><figcaption>Öğrenci adı</figcaption></figure>
-</div>
+<div class="odev"><h3>Bu haftaki ödev</h3><p>Üç renkle bir manzara boyayın.</p></div>
 </section>
 
 <section id="iletisim">
 <h2>Öğretmenime Mesaj Gönder</h2>
 <p class="lead">Sorunu, önerini ya da ödevini yaz. Mesajın öğretmenine e-postayla gider.</p>
 <form id="f">
-<label for="ad">Adın</label>
-<input id="ad" type="text" autocomplete="name">
-<label for="sinif">Sınıfın</label>
-<input id="sinif" type="text" placeholder="Örnek: 5-A">
+<label for="ad">Adın</label><input id="ad" type="text" autocomplete="name">
+<label for="sinif">Sınıfın</label><input id="sinif" type="text" placeholder="Örnek: 5-A">
 <label for="tur">Konu</label>
-<select id="tur">
-<option>Soru</option>
-<option>Ödev teslimi</option>
-<option>Öneri</option>
-</select>
-<label for="metin">Mesajın</label>
-<textarea id="metin" rows="4"></textarea>
-<button class="gonder" type="submit">Mesajı gönder</button>
+<select id="tur"><option>Soru</option><option>Ödev teslimi</option><option>Öneri</option></select>
+<label for="metin">Mesajın</label><textarea id="metin" rows="4"></textarea>
+<button class="btn" type="submit">Mesajı gönder</button>
 <p id="msg" role="status"></p>
 </form>
 </section>
+</div>
+</div>
 
+<div class="view" id="at" hidden></div>
 </main>
 
 <footer>Görsel Sanatlar Sınıfı, Şıh Mehmet Gazioğlu Ortaokulu</footer>
 
 <script>
 (function(){
-var tabs=[].slice.call(document.querySelectorAll('.tab'));
-function sec(t){
-tabs.forEach(function(x){
-var on=x===t;
-x.setAttribute('aria-selected',on);
-x.tabIndex=on?0:-1;
-document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
-});
-t.focus();
-}
-tabs.forEach(function(t,i){
-t.addEventListener('click',function(){sec(t)});
-t.addEventListener('keydown',function(e){
-if(e.key==='ArrowRight')sec(tabs[(i+1)%tabs.length]);
-if(e.key==='ArrowLeft')sec(tabs[(i+tabs.length-1)%tabs.length]);
-});
-});
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s){return document.querySelector(s)};
+var rnd=function(a,b){return a+Math.random()*(b-a)};
 
-var f=document.getElementById('f'),out=document.getElementById('msg');
+/* ---- Teknik verisi ---- */
+var T=[
+{id:'suluboya',ad:'Suluboya',fx:1,k:'Akan, şeffaf renkler',c:'#dbe7f0',sb:'#fbfaf6',sc:'#555',d:'Şeffaf ve akışkandır. Suyun miktarı rengin açıklığını belirler.',s:['Kâğıdı kenarlarından bantla sabitle.','Açık renklerle başla, beyaz kalacak yerleri boyama.','Islak üstüne ıslak ile yumuşak geçişler yap.','Kuruyunca kuru üstüne ıslak ile ayrıntı ekle.'],i:'Boya koyu çıktıysa nemli bir fırçayla hemen çek.'},
+{id:'karakalem',ad:'Karakalem',fx:1,k:'Grafit, ışık ve gölge',c:'#e4e2dd',sb:'#ecebe7',sc:'#555',d:'Gri tonlarla ışığı ve gölgeyi anlatır.',s:['Kalemi gevşek tut, hafif çiz.','Önce ana şekilleri belirle.','Gölgeleri çapraz tarayarak koyulaştır.','Silgiyle ışık vurgularını aç.'],i:'B kalemler koyu, H kalemler açık iz bırakır.'},
+{id:'yagliboya',ad:'Yağlıboya',fx:1,k:'Kalın, dokulu darbeler',c:'#e3cfae',sb:'#2b2622',sc:'#ddd',dk:1,d:'Kalın ve yoğun renkler verir. Katman katman çalışılır.',s:['Fırçayla ince bir taslak çiz.','Geniş fırçayla büyük renk alanlarını boya.','Üst üste katmanlar ekleyerek hacim ver.','Spatulayla kalın vurgular yap.'],i:'Kurumadan üst üste sürülen renkler birbirine karışır.'},
+{id:'pastel',ad:'Pastel boya',fx:1,k:'Yumuşak, tozlu renkler',c:'#ecd0d4',sb:'#34363d',sc:'#ddd',dk:1,d:'Yumuşak ve canlı renkler verir. Parmakla karıştırılabilir.',s:['Ana şekilleri hafif baskıyla çiz.','Açık renklerden başla, sonra koyuları ekle.','Renklerin birleştiği yeri parmağınla yumuşat.','Parlak vurguları en son, sert baskıyla ekle.'],i:'Önce açık, üstüne koyu renk sür. Kazırsan alttaki renk görünür.'},
+{id:'ebru',ad:'Ebru',fx:1,k:'Suyun üstünde desen',c:'#cfdfe0',sb:'#e9eef0',sc:'#555',d:'Boyanın su yüzeyinde desene dönüşmesidir. Geleneksel bir Türk kâğıt sanatıdır.',s:['Koyulaştırılmış suyun üstüne boya damlat.','İnce bir çubukla boyayı çekerek desen oluştur.','Kâğıdı yüzeye hafifçe bırak.','Kâğıdı yavaşça kaldır ve kurut.'],i:'Desene başlamadan önce suyun durulmasını bekle.'},
+{id:'kuruboya',ad:'Kuru boya',d:'İnce çizgiler ve ayrıntılar için uygundur.',s:['Kurşun kalemle hafif bir taslak çiz.','Açık renkle hafif baskıyla boya.','Gölgelere koyu rengi üst üste ekle.','Çizgi yönünü değiştirerek taramayı yumuşat.'],i:'Sarının üstüne mavi sürersen yeşil olur.'},
+{id:'akrilik',ad:'Akrilik boya',d:'Kalın, mat ve güçlü renkler verir. Kuruyunca su geçirmez.',s:['Geniş fırçayla arka planı boya, kurumasını bekle.','Renkleri paletin üstünde karıştır.','Büyük şekillerden küçük ayrıntılara geç.','Işık için en üste açık rengi ekle.'],i:'Fırçayı iş biter bitmez suyla yıka, kuruyunca temizlenmez.'}
+];
+
+/* ---- Kategoriler ve teknik sekmeleri ---- */
+$('#cats').innerHTML=T.filter(function(t){return t.fx}).map(function(t){
+return '<a class="cat rv" style="--c:'+t.c+'" href="#'+t.id+'"><h3>'+t.ad+'</h3><span>'+t.k+'</span></a>'}).join('');
+function tab(i){
+var t=T[i];
+[].forEach.call($('#tb').children,function(b,j){b.setAttribute('aria-selected',j===i)});
+$('#pn').innerHTML='<h3>'+t.ad+'</h3><p>'+t.d+'</p><ol>'+t.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="ip"><b>İpucu:</b> '+t.i+'</p>'+(t.fx?'<a href="#'+t.id+'">Atölyede dene</a>':'');
+}
+T.forEach(function(t,i){var b=document.createElement('button');b.textContent=t.ad;b.setAttribute('role','tab');b.onclick=function(){tab(i)};$('#tb').appendChild(b)});
+tab(0);
+
+/* ---- Canvas efektleri ---- */
+var cv,cx,W,H,D,fx,raf,px,py;
+function fit(){
+var r=cv.parentNode.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);
+cv.width=r.width*D;cv.height=r.height*D;W=r.width;H=r.height;
+cx.setTransform(D,0,0,D,0,0);
+if(fx&&fx.init)fx.init();
+}
+var FX={
+suluboya:function(){
+var bl=[],last=0,hues=[350,205,150,45,270,20];
+return{init:function(){bl=[]},
+move:function(x,y,a,b){
+if(Math.hypot(x-a,y-b)<7)return;
+bl.push({x:x,y:y,r:RM?36:5,m:rnd(30,70),h:hues[Math.floor(Math.random()*hues.length)]+rnd(-12,12),a:.17});
+if(bl.length>90)bl.shift();last=performance.now();
+},
+tick:function(){
+cx.clearRect(0,0,W,H);
+var idle=performance.now()-last>700;
+bl.forEach(function(b){
+if(b.r<b.m&&!RM)b.r+=(b.m-b.r)*.06;
+if(idle&&!RM)b.a*=.985;
+var g=cx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
+g.addColorStop(0,'hsla('+b.h+',70%,76%,'+b.a+')');
+g.addColorStop(.8,'hsla('+b.h+',70%,72%,'+b.a*.8+')');
+g.addColorStop(1,'hsla('+b.h+',65%,62%,'+b.a*.9+')');
+cx.fillStyle=g;cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.3);cx.fill();
+});
+bl=bl.filter(function(b){return b.a>.01});
+}}},
+karakalem:function(){
+return{mode:'kalem',
+move:function(x,y,a,b){
+if(this.mode==='silgi'){
+cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.4)';
+cx.beginPath();cx.arc(x,y,13,0,6.3);cx.fill();cx.globalCompositeOperation='source-over';return;}
+var v=Math.hypot(x-a,y-b);cx.lineCap='round';
+for(var i=0;i<3;i++){
+cx.strokeStyle='rgba(45,45,48,'+rnd(.18,.45)+')';cx.lineWidth=rnd(.5,v>20?1:1.6);
+cx.beginPath();cx.moveTo(a+rnd(-1.2,1.2),b+rnd(-1.2,1.2));cx.lineTo(x+rnd(-1.2,1.2),y+rnd(-1.2,1.2));cx.stroke();}
+cx.fillStyle='rgba(70,70,70,.28)';
+for(var j=0;j<5;j++)cx.fillRect(x+rnd(-9,9),y+rnd(-9,9),1,1);
+}}},
+yagliboya:function(){
+var pal=['#c9892b','#2f4f8f','#a3392f','#4f7a45','#e9e2d0','#6b4a8a'],ci=0,dist=0;
+return{move:function(x,y,a,b){
+var dx=x-a,dy=y-b,L=Math.hypot(dx,dy);if(L<2)return;
+var nx=-dy/L,ny=dx/L;cx.lineCap='round';
+for(var i=0;i<8;i++){
+var o=(i-4)*3.2+rnd(-1,1);
+cx.globalAlpha=rnd(.55,.95);cx.strokeStyle=pal[ci];cx.lineWidth=rnd(2.5,5);
+cx.beginPath();cx.moveTo(a+nx*o,b+ny*o);cx.lineTo(x+nx*o,y+ny*o);cx.stroke();}
+cx.globalAlpha=.22;cx.strokeStyle='#fff';cx.lineWidth=1.2;
+cx.beginPath();cx.moveTo(a+nx*-9,b+ny*-9);cx.lineTo(x+nx*-9,y+ny*-9);cx.stroke();
+cx.globalAlpha=1;dist+=L;if(dist>260){dist=0;ci=(ci+1)%pal.length}
+}}},
+pastel:function(){
+var pal=['#f2b8c6','#b8d8e8','#f6e3a1','#bfe3c8','#d7c4ee'],ci=0,dist=0;
+return{move:function(x,y,a,b){
+var L=Math.hypot(x-a,y-b);if(L<1)return;
+cx.lineCap='round';cx.globalAlpha=.07;cx.strokeStyle=pal[ci];cx.lineWidth=22;
+cx.beginPath();cx.moveTo(a,b);cx.lineTo(x,y);cx.stroke();
+var n=Math.ceil(L/5);
+for(var k=0;k<n;k++){
+var t=k/n,cxp=a+(x-a)*t,cyp=b+(y-b)*t;
+for(var i=0;i<9;i++){
+var r=rnd(0,15),an=rnd(0,6.3);
+cx.globalAlpha=rnd(.08,.3);cx.fillStyle=pal[ci];
+cx.fillRect(cxp+Math.cos(an)*r,cyp+Math.sin(an)*r,rnd(1,2.4),rnd(1,2.4));}}
+cx.globalAlpha=1;dist+=L;if(dist>300){dist=0;ci=(ci+1)%pal.length}
+}}},
+ebru:function(){
+var bs,bx,rp=[],P=['#23477a','#2a8c8c','#b5473c','#e4b84b','#f2ead8','#6b5b95'];
+function draw(){
+cx.clearRect(0,0,W,H);cx.drawImage(bs,0,0,W,H);
+rp.forEach(function(r){
+r.r+=1.6;r.a-=.014;
+cx.strokeStyle='rgba(255,255,255,'+Math.max(r.a,0)+')';cx.lineWidth=2;
+cx.beginPath();cx.arc(r.x,r.y,r.r,0,6.3);cx.stroke();
+cx.strokeStyle='rgba(50,80,100,'+Math.max(r.a*.5,0)+')';cx.lineWidth=1;
+cx.beginPath();cx.arc(r.x,r.y,r.r+3,0,6.3);cx.stroke();});
+rp=rp.filter(function(r){return r.a>0});
+}
+return{init:function(){
+bs=document.createElement('canvas');bs.width=cv.width;bs.height=cv.height;
+bx=bs.getContext('2d');bx.setTransform(D,0,0,D,0,0);
+bx.fillStyle='#e9eef0';bx.fillRect(0,0,W,H);
+for(var k=0;k<10;k++){
+var x=rnd(0,W),y=rnd(0,H),c=0;
+for(var r=64;r>3;r-=8){bx.fillStyle=(c++%2)?'#e9eef0':P[(k+(c>>1))%P.length];bx.beginPath();bx.arc(x,y,r,0,6.3);bx.fill();}}
+draw();},
+move:function(x,y,a,b){
+var dx=x-a,dy=y-b;if(Math.abs(dx)+Math.abs(dy)<1)return;
+var r=34;bx.save();bx.beginPath();bx.arc(x,y,r,0,6.3);bx.clip();
+bx.drawImage(bs,(x-r)*D,(y-r)*D,2*r*D,2*r*D,x-r+dx*.9,y-r+dy*.9,2*r,2*r);bx.restore();
+if(!RM)rp.push({x:x,y:y,r:4,a:.5});
+if(rp.length>14)rp.shift();
+draw();},
+tick:function(){if(rp.length)draw()}}}
+};
+
+function loop(){if(!fx)return;if(fx.tick)fx.tick();raf=requestAnimationFrame(loop)}
+function stop(){cancelAnimationFrame(raf);fx=null;px=null;removeEventListener('resize',fit)}
+
+function atelier(t){
+var el=$('#at');
+el.innerHTML='<div class="stage" style="--sb:'+t.sb+';--sc:'+t.sc+'"><canvas id="cv" aria-label="'+t.ad+' çizim alanı"></canvas>'
++'<div class="tools"><button id="clr">Temizle</button>'+(t.id==='karakalem'?'<button id="alt">Silgiye geç</button>':'')+'</div>'
++'<p class="hint">Fareni ya da parmağını gezdir. Sayfayı kaydırmak için sahnenin dışına dokun.</p></div>'
++'<div class="wrap at"><h1>'+t.ad+'</h1><p class="lead">'+t.d+'</p><ol>'+t.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="ip">'+t.i+'</p></div>';
+cv=$('#cv');cx=cv.getContext('2d');
+fx=FX[t.id]();fit();
+addEventListener('resize',fit);
+cv.addEventListener('pointermove',function(e){
+var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+if(px==null){px=x;py=y}
+fx.move(x,y,px,py);px=x;py=y;});
+cv.addEventListener('pointerleave',function(){px=null});
+cv.addEventListener('pointerup',function(){px=null});
+$('#clr').onclick=function(){cx.clearRect(0,0,W,H);if(fx.init)fx.init()};
+var alt=$('#alt');
+if(alt)alt.onclick=function(){fx.mode=fx.mode==='silgi'?'kalem':'silgi';alt.textContent=fx.mode==='silgi'?'Kaleme geç':'Silgiye geç'};
+loop();
+}
+
+/* ---- Sayfa yönlendirme ve geçişler ---- */
+function show(v){v.hidden=false;v.classList.remove('in');void v.offsetWidth;v.classList.add('in')}
+function go(){
+var h=location.hash.slice(1)||'ana';
+var t=T.filter(function(x){return x.fx&&x.id===h})[0];
+stop();
+$('#home').hidden=true;$('#at').hidden=true;
+if(t){show($('#at'));atelier(t);scrollTo(0,0)}
+else{show($('#home'));var e=document.getElementById(h);if(e&&h!=='ana')e.scrollIntoView();else scrollTo(0,0)}
+[].forEach.call($('#nav').children,function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});
+observe();
+}
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12}):null;
+function observe(){[].forEach.call(document.querySelectorAll('.rv:not(.on)'),function(e){io?io.observe(e):e.classList.add('on')})}
+addEventListener('hashchange',go);go();
+
+/* ---- Mesaj formu ---- */
+var f=$('#f'),out=$('#msg');
 f.addEventListener('submit',function(e){
 e.preventDefault();
-var ad=document.getElementById('ad').value.trim();
-var sinif=document.getElementById('sinif').value.trim();
-var konu=document.getElementById('tur').value;
-var metin=document.getElementById('metin').value.trim();
+var ad=$('#ad').value.trim(),sinif=$('#sinif').value.trim(),konu=$('#tur').value,metin=$('#metin').value.trim();
 if(!ad||!sinif||!metin){out.textContent='Adını, sınıfını ve mesajını yaz.';return;}
 var body=encodeURIComponent('Ad: '+ad+'\nSınıf: '+sinif+'\n\n'+metin);
 location.href='mailto:ihbbb@live.com?subject='+encodeURIComponent(konu)+'&body='+body;
