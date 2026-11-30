@@ -86,9 +86,23 @@ footer{margin-top:70px;padding:30px 22px 44px;text-align:center;color:var(--mu);
 
 .stage{position:relative;height:min(70vh,580px);background:var(--sb);overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-.hint{position:absolute;left:0;right:0;bottom:14px;margin:0;text-align:center;pointer-events:none;font-size:.92rem;color:var(--sc);opacity:.75;padding:0 14px}
-.tools{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+.hint{position:absolute;z-index:2;left:14px;top:14px;max-width:52%;margin:0;pointer-events:none;font-size:.85rem;line-height:1.4;color:var(--sc);opacity:.8}
+.tools{z-index:2;position:absolute;top:12px;right:12px;display:flex;gap:8px}
 .tools button{font:inherit;font-size:.88rem;background:rgba(255,255,255,.85);color:#2b2d31;border:1px solid rgba(0,0,0,.15);border-radius:99px;padding:5px 14px;cursor:pointer}
+.pal{position:absolute;z-index:2;left:0;right:0;bottom:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer;padding:0;background:conic-gradient(#e0527a,#f0c93a,#6fbf73,#2e9cca,#8e5bb5,#e0527a);transition:transform .2s}
+.sw.on{box-shadow:0 0 0 3px #2b2d31;transform:scale(1.14)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage.dk::after{mix-blend-mode:screen;filter:invert(1);opacity:.1}
+.fr{margin:0;background:#fff;padding:10px 10px 0;border-radius:3px;box-shadow:0 6px 18px rgba(43,45,49,.12);cursor:zoom-in;transition:transform .45s,box-shadow .45s,opacity .9s}
+.fr:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 22px 40px rgba(43,45,49,.22)}
+.fr img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.fr figcaption{padding:10px 2px 12px;margin:0}
+.fr b{display:block;color:var(--ink);font-weight:500}
+dialog{border:0;padding:0;max-width:min(92vw,900px);background:transparent}
+dialog::backdrop{background:rgba(30,30,34,.82)}
+dialog img{max-width:100%;max-height:80vh;display:block;margin:auto;border-radius:4px}
+dialog p{color:#fff;text-align:center;margin:10px 0 0}
 .at{padding:40px 0 0}
 .at h1{font-size:clamp(2.4rem,7vw,4.2rem);font-style:italic}
 .at ol{padding-left:1.3em;max-width:560px}
@@ -123,14 +137,9 @@ footer{margin-top:70px;padding:30px 22px 44px;text-align:center;color:var(--mu);
 </section>
 
 <section id="galeri">
-<h2>Öğrenci Galerisi</h2>
-<p class="lead">Sınıfımızdan seçilen çalışmalar burada sergilenir.</p>
-<div class="gal">
-<figure class="gi rv" style="--g:linear-gradient(160deg,#bcd0e0,#e8c4c0)"><div class="ph"></div><figcaption>Çalışma 1, öğrenci adı</figcaption></figure>
-<figure class="gi rv" style="--g:linear-gradient(160deg,#b9cbb5,#f0dca0)"><div class="ph"></div><figcaption>Çalışma 2, öğrenci adı</figcaption></figure>
-<figure class="gi rv" style="--g:linear-gradient(160deg,#d7c4ee,#bcd0e0)"><div class="ph"></div><figcaption>Çalışma 3, öğrenci adı</figcaption></figure>
-<figure class="gi rv" style="--g:linear-gradient(160deg,#f0dca0,#e8c4c0)"><div class="ph"></div><figcaption>Çalışma 4, öğrenci adı</figcaption></figure>
-</div>
+<h2>Öğrenci Sergisi</h2>
+<p class="lead">Öğrencilerimizin çalışmaları burada sergilenir. Bir resme tıklayınca büyür.</p>
+<div class="gal" id="gal"></div>
 </section>
 
 <section id="teknikler">
@@ -194,18 +203,21 @@ footer{margin-top:70px;padding:30px 22px 44px;text-align:center;color:var(--mu);
 
 <footer>Görsel Sanatlar Sınıfı, Şıh Mehmet Gazioğlu Ortaokulu</footer>
 
+<dialog id="lb"><img id="lbi" alt=""><p id="lbc"></p></dialog>
 <script>
 (function(){
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $=function(s){return document.querySelector(s)};
 var rnd=function(a,b){return a+Math.random()*(b-a)};
+var PAL=[],col=null;
+function rgb(h){h=h.replace('#','');return[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
 
 /* ---- Teknik verisi ---- */
 var T=[
-{id:'suluboya',ad:'Suluboya',fx:1,k:'Akan, şeffaf renkler',c:'#dbe7f0',sb:'#fbfaf6',sc:'#555',d:'Şeffaf ve akışkandır. Suyun miktarı rengin açıklığını belirler.',s:['Kâğıdı kenarlarından bantla sabitle.','Açık renklerle başla, beyaz kalacak yerleri boyama.','Islak üstüne ıslak ile yumuşak geçişler yap.','Kuruyunca kuru üstüne ıslak ile ayrıntı ekle.'],i:'Boya koyu çıktıysa nemli bir fırçayla hemen çek.'},
-{id:'karakalem',ad:'Karakalem',fx:1,k:'Grafit, ışık ve gölge',c:'#e4e2dd',sb:'#ecebe7',sc:'#555',d:'Gri tonlarla ışığı ve gölgeyi anlatır.',s:['Kalemi gevşek tut, hafif çiz.','Önce ana şekilleri belirle.','Gölgeleri çapraz tarayarak koyulaştır.','Silgiyle ışık vurgularını aç.'],i:'B kalemler koyu, H kalemler açık iz bırakır.'},
-{id:'yagliboya',ad:'Yağlıboya',fx:1,k:'Kalın, dokulu darbeler',c:'#e3cfae',sb:'#2b2622',sc:'#ddd',dk:1,d:'Kalın ve yoğun renkler verir. Katman katman çalışılır.',s:['Fırçayla ince bir taslak çiz.','Geniş fırçayla büyük renk alanlarını boya.','Üst üste katmanlar ekleyerek hacim ver.','Spatulayla kalın vurgular yap.'],i:'Kurumadan üst üste sürülen renkler birbirine karışır.'},
-{id:'pastel',ad:'Pastel boya',fx:1,k:'Yumuşak, tozlu renkler',c:'#ecd0d4',sb:'#34363d',sc:'#ddd',dk:1,d:'Yumuşak ve canlı renkler verir. Parmakla karıştırılabilir.',s:['Ana şekilleri hafif baskıyla çiz.','Açık renklerden başla, sonra koyuları ekle.','Renklerin birleştiği yeri parmağınla yumuşat.','Parlak vurguları en son, sert baskıyla ekle.'],i:'Önce açık, üstüne koyu renk sür. Kazırsan alttaki renk görünür.'},
+{id:'suluboya',ad:'Suluboya',fx:1,pal:['#d94f70','#e8843c','#f0c93a','#6fbf73','#2e9cca','#4a5fc1','#8e5bb5','#8a6a4f'],k:'Akan, şeffaf renkler',c:'#dbe7f0',sb:'#fbfaf6',sc:'#555',d:'Şeffaf ve akışkandır. Suyun miktarı rengin açıklığını belirler.',s:['Kâğıdı kenarlarından bantla sabitle.','Açık renklerle başla, beyaz kalacak yerleri boyama.','Islak üstüne ıslak ile yumuşak geçişler yap.','Kuruyunca kuru üstüne ıslak ile ayrıntı ekle.'],i:'Boya koyu çıktıysa nemli bir fırçayla hemen çek.'},
+{id:'karakalem',ad:'Karakalem',fx:1,pal:['#9a9a9a','#707070','#4a4a4a','#262626'],k:'Grafit, ışık ve gölge',c:'#e4e2dd',sb:'#ecebe7',sc:'#555',d:'Gri tonlarla ışığı ve gölgeyi anlatır.',s:['Kalemi gevşek tut, hafif çiz.','Önce ana şekilleri belirle.','Gölgeleri çapraz tarayarak koyulaştır.','Silgiyle ışık vurgularını aç.'],i:'B kalemler koyu, H kalemler açık iz bırakır.'},
+{id:'yagliboya',ad:'Yağlıboya',fx:1,pal:['#f0c93a','#2b7fc4','#d23b3b','#3f9a55','#f4efe2','#7a4fa0','#1f1f24','#d9894f'],k:'Kalın, dokulu darbeler',c:'#e3cfae',sb:'#2b2622',sc:'#ddd',dk:1,d:'Kalın ve yoğun renkler verir. Katman katman çalışılır.',s:['Fırçayla ince bir taslak çiz.','Geniş fırçayla büyük renk alanlarını boya.','Üst üste katmanlar ekleyerek hacim ver.','Spatulayla kalın vurgular yap.'],i:'Kurumadan üst üste sürülen renkler birbirine karışır.'},
+{id:'pastel',ad:'Pastel boya',fx:1,pal:['#f2b8c6','#b8d8e8','#f6e3a1','#bfe3c8','#d7c4ee','#f4a98a','#9fb7a0','#e9e2d0'],k:'Yumuşak, tozlu renkler',c:'#ecd0d4',sb:'#34363d',sc:'#ddd',dk:1,d:'Yumuşak ve canlı renkler verir. Parmakla karıştırılabilir.',s:['Ana şekilleri hafif baskıyla çiz.','Açık renklerden başla, sonra koyuları ekle.','Renklerin birleştiği yeri parmağınla yumuşat.','Parlak vurguları en son, sert baskıyla ekle.'],i:'Önce açık, üstüne koyu renk sür. Kazırsan alttaki renk görünür.'},
 {id:'ebru',ad:'Ebru',fx:1,k:'Suyun üstünde desen',c:'#cfdfe0',sb:'#e9eef0',sc:'#555',d:'Boyanın su yüzeyinde desene dönüşmesidir. Geleneksel bir Türk kâğıt sanatıdır.',s:['Koyulaştırılmış suyun üstüne boya damlat.','İnce bir çubukla boyayı çekerek desen oluştur.','Kâğıdı yüzeye hafifçe bırak.','Kâğıdı yavaşça kaldır ve kurut.'],i:'Desene başlamadan önce suyun durulmasını bekle.'},
 {id:'kuruboya',ad:'Kuru boya',d:'İnce çizgiler ve ayrıntılar için uygundur.',s:['Kurşun kalemle hafif bir taslak çiz.','Açık renkle hafif baskıyla boya.','Gölgelere koyu rengi üst üste ekle.','Çizgi yönünü değiştirerek taramayı yumuşat.'],i:'Sarının üstüne mavi sürersen yeşil olur.'},
 {id:'akrilik',ad:'Akrilik boya',d:'Kalın, mat ve güçlü renkler verir. Kuruyunca su geçirmez.',s:['Geniş fırçayla arka planı boya, kurumasını bekle.','Renkleri paletin üstünde karıştır.','Büyük şekillerden küçük ayrıntılara geç.','Işık için en üste açık rengi ekle.'],i:'Fırçayı iş biter bitmez suyla yıka, kuruyunca temizlenmez.'}
@@ -232,26 +244,47 @@ if(fx&&fx.init)fx.init();
 }
 var FX={
 suluboya:function(){
-var bl=[],last=0,hues=[350,205,150,45,270,20];
-return{init:function(){bl=[]},
+var st=[],cur=null,last=0,lw=18,lc=null;
+function poly(s,gr){
+var P=s.p,n=P.length,L=[],R=[],i;
+for(i=0;i<n;i++){
+var p0=P[Math.max(i-1,0)],p1=P[Math.min(i+1,n-1)],dx=p1.x-p0.x,dy=p1.y-p0.y,l=Math.hypot(dx,dy)||1,w=P[i].w*gr/2;
+L.push([P[i].x-dy/l*w,P[i].y+dx/l*w]);R.push([P[i].x+dy/l*w,P[i].y-dx/l*w]);}
+cx.beginPath();cx.moveTo(L[0][0],L[0][1]);
+for(i=1;i<n;i++)cx.lineTo(L[i][0],L[i][1]);
+for(i=n-1;i>=0;i--)cx.lineTo(R[i][0],R[i][1]);
+cx.closePath();
+}
+return{init:function(){st=[];cur=null},end:function(){cur=null},
 move:function(x,y,a,b){
-if(Math.hypot(x-a,y-b)<7)return;
-bl.push({x:x,y:y,r:RM?36:5,m:rnd(30,70),h:hues[Math.floor(Math.random()*hues.length)]+rnd(-12,12),a:.17});
-if(bl.length>90)bl.shift();last=performance.now();
+var L=Math.hypot(x-a,y-b);if(L<3)return;
+var now=performance.now(),cc=col||null;
+if(!cur||now-last>250||lc!==cc||cur.p.length>180){
+cur={c:rgb(col||PAL[Math.floor(Math.random()*PAL.length)]),a:rnd(.4,.55),p:[{x:a,y:b,w:lw}],t:now};
+st.push(cur);if(st.length>14)st.shift();lc=cc;}
+lw=lw*.75+Math.max(10,Math.min(32,34-L*.8))*.25;
+cur.p.push({x:x,y:y,w:lw,d:[[rnd(-1,1),rnd(-1,1)],[rnd(-1,1),rnd(-1,1)]]});
+last=now;
 },
 tick:function(){
-cx.clearRect(0,0,W,H);
-var idle=performance.now()-last>700;
-bl.forEach(function(b){
-if(b.r<b.m&&!RM)b.r+=(b.m-b.r)*.06;
-if(idle&&!RM)b.a*=.985;
-var g=cx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
-g.addColorStop(0,'hsla('+b.h+',70%,76%,'+b.a+')');
-g.addColorStop(.8,'hsla('+b.h+',70%,72%,'+b.a*.8+')');
-g.addColorStop(1,'hsla('+b.h+',65%,62%,'+b.a*.9+')');
-cx.fillStyle=g;cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.3);cx.fill();
+cx.clearRect(0,0,W,H);cx.globalCompositeOperation='multiply';
+var now=performance.now(),idle=now-last>700;
+st.forEach(function(s){
+if(s.p.length<2)return;
+var g=RM?1.3:Math.min(1.35,1+(now-s.t)/3000);
+if(idle&&!RM)s.a*=.985;
+var c=s.c.join(',');
+poly(s,g);
+cx.shadowColor='rgba('+c+',.5)';cx.shadowBlur=5;
+cx.fillStyle='rgba('+c+','+s.a+')';cx.fill();
+cx.shadowBlur=0;
+cx.lineWidth=1.3;cx.strokeStyle='rgba('+c+','+Math.min(s.a*1.7,1)+')';cx.stroke();
+cx.fillStyle='rgba('+c+','+Math.min(s.a*1.5,1)+')';
+s.p.forEach(function(p){if(p.d)p.d.forEach(function(d){cx.fillRect(p.x+d[0]*p.w*.4,p.y+d[1]*p.w*.4,1.4,1.4)})});
 });
-bl=bl.filter(function(b){return b.a>.01});
+cx.globalCompositeOperation='source-over';
+st=st.filter(function(s){return s.a>.012});
+if(cur&&st.indexOf(cur)<0)cur=null;
 }}},
 karakalem:function(){
 return{mode:'kalem',
@@ -261,38 +294,54 @@ cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.4)';
 cx.beginPath();cx.arc(x,y,13,0,6.3);cx.fill();cx.globalCompositeOperation='source-over';return;}
 var v=Math.hypot(x-a,y-b);cx.lineCap='round';
 for(var i=0;i<3;i++){
-cx.strokeStyle='rgba(45,45,48,'+rnd(.18,.45)+')';cx.lineWidth=rnd(.5,v>20?1:1.6);
+cx.globalAlpha=rnd(.2,.5);cx.strokeStyle=col||'#2d2d30';cx.lineWidth=rnd(.5,v>20?1:1.6);
 cx.beginPath();cx.moveTo(a+rnd(-1.2,1.2),b+rnd(-1.2,1.2));cx.lineTo(x+rnd(-1.2,1.2),y+rnd(-1.2,1.2));cx.stroke();}
-cx.fillStyle='rgba(70,70,70,.28)';
+cx.globalAlpha=1;cx.fillStyle='rgba(70,70,70,.28)';
 for(var j=0;j<5;j++)cx.fillRect(x+rnd(-9,9),y+rnd(-9,9),1,1);
 }}},
 yagliboya:function(){
-var pal=['#c9892b','#2f4f8f','#a3392f','#4f7a45','#e9e2d0','#6b4a8a'],ci=0,dist=0;
-return{move:function(x,y,a,b){
+var ci=0,dist=0,S=6,gw,gh,gr,gg,gb,ga,br=null,lc=null;
+function mix(a,b,t){return[0,1,2].map(function(i){return Math.round(Math.pow(Math.max(a[i],1),1-t)*Math.pow(Math.max(b[i],1),t))})}
+function cell(x,y){return(x<0||y<0||x>=W||y>=H)?-1:Math.floor(y/S)*gw+Math.floor(x/S)}
+function under(x,y){var i=cell(x,y);return i>=0&&ga[i]?[gr[i],gg[i],gb[i]]:null}
+function put(x,y,c){var i=cell(x,y);if(i<0)return;
+if(ga[i]){var m=mix([gr[i],gg[i],gb[i]],c,.7);gr[i]=m[0];gg[i]=m[1];gb[i]=m[2]}
+else{gr[i]=c[0];gg[i]=c[1];gb[i]=c[2];ga[i]=1}}
+function dip(){var c=rgb(col||PAL[ci]);br=[];
+for(var i=0;i<9;i++)br.push([0,1,2].map(function(k){return Math.max(0,Math.min(255,Math.round(c[k]+rnd(-18,18))))}))}
+function ln(a,b,x,y,ox,oy){cx.beginPath();cx.moveTo(a+ox,b+oy);cx.lineTo(x+ox,y+oy);cx.stroke()}
+return{init:function(){gw=Math.ceil(W/S);gh=Math.ceil(H/S);var n=gw*gh;
+gr=new Uint8Array(n);gg=new Uint8Array(n);gb=new Uint8Array(n);ga=new Uint8Array(n);br=null},
+move:function(x,y,a,b){
 var dx=x-a,dy=y-b,L=Math.hypot(dx,dy);if(L<2)return;
-var nx=-dy/L,ny=dx/L;cx.lineCap='round';
-for(var i=0;i<8;i++){
-var o=(i-4)*3.2+rnd(-1,1);
-cx.globalAlpha=rnd(.55,.95);cx.strokeStyle=pal[ci];cx.lineWidth=rnd(2.5,5);
-cx.beginPath();cx.moveTo(a+nx*o,b+ny*o);cx.lineTo(x+nx*o,y+ny*o);cx.stroke();}
-cx.globalAlpha=.22;cx.strokeStyle='#fff';cx.lineWidth=1.2;
-cx.beginPath();cx.moveTo(a+nx*-9,b+ny*-9);cx.lineTo(x+nx*-9,y+ny*-9);cx.stroke();
-cx.globalAlpha=1;dist+=L;if(dist>260){dist=0;ci=(ci+1)%pal.length}
+if(!br||lc!==col){dip();lc=col}
+var nx=-dy/L,ny=dx/L,sp=1+Math.min(L/50,.5),i,o;
+cx.lineCap='round';
+for(i=0;i<9;i++){
+if(L>14&&Math.random()<.22)continue;
+o=(i-4)*3.3*sp+rnd(-1,1);
+var u=under(a+nx*o,b+ny*o);
+if(u)br[i]=mix(br[i],u,.28);
+var w=rnd(2.6,5),c=br[i];
+cx.lineWidth=w;
+cx.globalAlpha=.3;cx.strokeStyle='#000';ln(a,b,x,y,nx*o+1.2,ny*o+1.6);
+cx.globalAlpha=rnd(.78,.98);cx.strokeStyle='rgb('+c.join(',')+')';ln(a,b,x,y,nx*o,ny*o);
+cx.globalAlpha=.25;cx.lineWidth=w*.35;cx.strokeStyle='#fff';ln(a,b,x,y,nx*o-w*.25,ny*o-w*.25);
+put(a+nx*o,b+ny*o,c);put(x+nx*o,y+ny*o,c);
+}
+cx.globalAlpha=1;dist+=L;
+if(!col&&dist>260){dist=0;ci=(ci+1)%PAL.length;dip()}
 }}},
 pastel:function(){
-var pal=['#f2b8c6','#b8d8e8','#f6e3a1','#bfe3c8','#d7c4ee'],ci=0,dist=0;
+var ci=0,dist=0;
 return{move:function(x,y,a,b){
 var L=Math.hypot(x-a,y-b);if(L<1)return;
-cx.lineCap='round';cx.globalAlpha=.07;cx.strokeStyle=pal[ci];cx.lineWidth=22;
-cx.beginPath();cx.moveTo(a,b);cx.lineTo(x,y);cx.stroke();
-var n=Math.ceil(L/5);
-for(var k=0;k<n;k++){
-var t=k/n,cxp=a+(x-a)*t,cyp=b+(y-b)*t;
-for(var i=0;i<9;i++){
-var r=rnd(0,15),an=rnd(0,6.3);
-cx.globalAlpha=rnd(.08,.3);cx.fillStyle=pal[ci];
-cx.fillRect(cxp+Math.cos(an)*r,cyp+Math.sin(an)*r,rnd(1,2.4),rnd(1,2.4));}}
-cx.globalAlpha=1;dist+=L;if(dist>300){dist=0;ci=(ci+1)%pal.length}
+var c=col||PAL[ci];cx.lineCap='round';
+cx.globalAlpha=.09;cx.strokeStyle=c;cx.lineWidth=24;cx.beginPath();cx.moveTo(a,b);cx.lineTo(x,y);cx.stroke();
+var n=Math.ceil(L/4);cx.fillStyle=c;
+for(var k=0;k<n;k++){var t=k/n,u=a+(x-a)*t,v=b+(y-b)*t;
+for(var i=0;i<12;i++){var r=rnd(0,16),an=rnd(0,6.3);cx.globalAlpha=rnd(.1,.4);cx.fillRect(u+Math.cos(an)*r,v+Math.sin(an)*r,rnd(1,2.6),rnd(1,2.6))}}
+cx.globalAlpha=1;dist+=L;if(!col&&dist>300){dist=0;ci=(ci+1)%PAL.length}
 }}},
 ebru:function(){
 var bs,bx,rp=[],P=['#23477a','#2a8c8c','#b5473c','#e4b84b','#f2ead8','#6b5b95'];
@@ -328,24 +377,41 @@ function loop(){if(!fx)return;if(fx.tick)fx.tick();raf=requestAnimationFrame(loo
 function stop(){cancelAnimationFrame(raf);fx=null;px=null;removeEventListener('resize',fit)}
 
 function atelier(t){
-var el=$('#at');
-el.innerHTML='<div class="stage" style="--sb:'+t.sb+';--sc:'+t.sc+'"><canvas id="cv" aria-label="'+t.ad+' çizim alanı"></canvas>'
+var el=$('#at');col=null;PAL=t.pal||[];
+el.innerHTML='<div class="stage'+(t.dk?' dk':'')+'" style="--sb:'+t.sb+';--sc:'+t.sc+'"><canvas id="cv" aria-label="'+t.ad+' çizim alanı"></canvas>'
 +'<div class="tools"><button id="clr">Temizle</button>'+(t.id==='karakalem'?'<button id="alt">Silgiye geç</button>':'')+'</div>'
-+'<p class="hint">Fareni ya da parmağını gezdir. Sayfayı kaydırmak için sahnenin dışına dokun.</p></div>'
-+'<div class="wrap at"><h1>'+t.ad+'</h1><p class="lead">'+t.d+'</p><ol>'+t.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="ip">'+t.i+'</p></div>';
++'<p class="hint">Fareye basılı tutarak boya, bırakınca boya durur. Telefonda parmağınla boya; kaydırmak için sahnenin dışına dokun.'+(PAL.length?' Aşağıdan bir renk seç, tek renkle boya.':'')+'</p>'
++(PAL.length?'<div class="pal" role="group" aria-label="Renk seç"><button class="sw on" data-c="" title="Karışık" aria-label="Karışık renkler"></button>'+PAL.map(function(c,i){return '<button class="sw" data-c="'+c+'" style="background:'+c+'" aria-label="Renk '+(i+1)+'"></button>'}).join('')+'</div>':'')
++'</div><div class="wrap at"><h1>'+t.ad+'</h1><p class="lead">'+t.d+'</p><ol>'+t.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="ip">'+t.i+'</p></div>';
 cv=$('#cv');cx=cv.getContext('2d');
 fx=FX[t.id]();fit();
 addEventListener('resize',fit);
-cv.addEventListener('pointermove',function(e){
-var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-if(px==null){px=x;py=y}
-fx.move(x,y,px,py);px=x;py=y;});
-cv.addEventListener('pointerleave',function(){px=null});
-cv.addEventListener('pointerup',function(){px=null});
+var dn=false;
+function pt(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+cv.addEventListener('pointerdown',function(e){dn=true;var q=pt(e);px=q[0];py=q[1];try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',function(e){if(!dn||!fx)return;var q=pt(e);fx.move(q[0],q[1],px,py);px=q[0];py=q[1]});
+function up(){dn=false;px=null;if(fx&&fx.end)fx.end()}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 $('#clr').onclick=function(){cx.clearRect(0,0,W,H);if(fx.init)fx.init()};
 var alt=$('#alt');
 if(alt)alt.onclick=function(){fx.mode=fx.mode==='silgi'?'kalem':'silgi';alt.textContent=fx.mode==='silgi'?'Kaleme geç':'Silgiye geç'};
+var sws=el.querySelectorAll('.sw');
+[].forEach.call(sws,function(b){b.onclick=function(){col=b.dataset.c||null;[].forEach.call(sws,function(x){x.classList.toggle('on',x===b)})}});
 loop();
+}
+
+/* ---- ÖĞRENCİ RESİMLERİ ----
+Resimleri sanat-sitesi içindeki "resimler" klasörüne koy, aşağıya bir satır ekle.
+Örnek: {s:'resimler/ali.jpg',ad:'Ali Yılmaz, 5-A',t:'Suluboya'}, */
+var G=[
+];
+var gal=$('#gal'),lb=$('#lb');
+if(G.length){
+gal.innerHTML=G.map(function(g,i){return '<figure class="fr rv" data-i="'+i+'"><img src="'+g.s+'" alt="'+g.t+' çalışması, '+g.ad+'" loading="lazy"><figcaption><b>'+g.ad+'</b>'+g.t+'</figcaption></figure>'}).join('');
+gal.onclick=function(e){var f=e.target.closest('.fr');if(!f)return;var g=G[f.dataset.i];$('#lbi').src=g.s;$('#lbi').alt=g.ad;$('#lbc').textContent=g.ad+', '+g.t;lb.showModal()};
+lb.onclick=function(){lb.close()};
+}else{
+gal.innerHTML=['#bcd0e0,#e8c4c0','#b9cbb5,#f0dca0','#d7c4ee,#bcd0e0','#f0dca0,#e8c4c0'].map(function(g,i){return '<figure class="gi rv" style="--g:linear-gradient(160deg,'+g+')"><div class="ph"></div><figcaption>Çalışma '+(i+1)+', öğrenci adı</figcaption></figure>'}).join('');
 }
 
 /* ---- Sayfa yönlendirme ve geçişler ---- */
