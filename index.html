@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f4ee;--cr:#efe8dc;--ink:#2b2d31;--mu:#6b6d73;--ln:#ddd5c6}
+:root{--bg:#f7f4ee;--cr:#efe8dc;--ink:#2b2d31;--mu:#6b6d73;--ln:#ddd5c6;--ac:#a94b2a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 Jost,system-ui,sans-serif}
@@ -29,28 +29,52 @@ nav a:hover,nav a.on{background:var(--cr)}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
 .rv.on{opacity:1;transform:none}
 
-.hero{position:relative;min-height:86vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:60px 22px}
-.art{position:absolute;inset:-8%;filter:blur(18px);background:
-radial-gradient(circle at 18% 30%,#bcd0e0 0 17%,transparent 18%),
-radial-gradient(circle at 72% 22%,#e8c4c0 0 21%,transparent 22%),
-radial-gradient(circle at 50% 78%,#b9cbb5 0 25%,transparent 26%),
-radial-gradient(circle at 88% 74%,#f0dca0 0 14%,transparent 15%),
-radial-gradient(circle at 8% 85%,#d7c4ee 0 12%,transparent 13%),#efe8dc}
-.hero .c{position:relative;max-width:860px}
-.hero h1{font-size:clamp(2.7rem,8.5vw,5.8rem);font-style:italic;font-weight:500}
-.hero p{margin:0}
-.hero small{display:block;margin-top:18px;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+/* ---- Kapak ---- */
+.hero{position:relative;min-height:calc(100vh - 62px);display:grid;place-items:center;text-align:center;overflow:hidden;padding:70px 22px 90px;background:#f3ede2}
+.art{position:absolute;inset:0;pointer-events:none}
+.art i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.75;animation:drift 22s ease-in-out infinite alternate}
+.art i:nth-child(1){width:42vmax;height:42vmax;left:-12vmax;top:-10vmax;background:#b9cfe3}
+.art i:nth-child(2){width:34vmax;height:34vmax;right:-8vmax;top:-6vmax;background:#efc3b9;animation-delay:-6s}
+.art i:nth-child(3){width:38vmax;height:38vmax;left:22%;bottom:-24vmax;background:#bcd3b5;animation-delay:-11s}
+.art i:nth-child(4){width:22vmax;height:22vmax;right:6%;bottom:-4vmax;background:#f3d98f;animation-delay:-3s}
+.art i:nth-child(5){width:18vmax;height:18vmax;left:4%;bottom:6%;background:#d6c3ee;animation-delay:-15s}
+@keyframes drift{to{transform:translate(4vmax,3vmax) scale(1.12)}}
+.hero::after,.cat .pv::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .c{position:relative;z-index:1;max-width:880px}
+.eb{margin:0 0 22px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ac)}
+.hero h1{font-size:clamp(2.8rem,8.5vw,6rem);font-style:italic;font-weight:500;letter-spacing:-.01em;margin-bottom:.3em}
+.hero h1 em{font-style:italic;background:linear-gradient(transparent 64%,rgba(232,176,86,.55) 64% 88%,transparent 88%)}
+.sub{margin:0 auto;max-width:30em;font-size:1.12rem;color:#4b4d52}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+a.btn{display:inline-block;margin:0;text-decoration:none;transition:transform .3s,box-shadow .3s}
+a.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(43,45,49,.18)}
+.btn.gh{background:rgba(255,255,255,.6);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(43,45,49,.25)}
+.down{position:absolute;z-index:1;left:50%;bottom:26px;width:1px;height:46px;background:rgba(43,45,49,.25);overflow:hidden}
+.down::after{content:"";position:absolute;left:0;top:-46px;width:1px;height:46px;background:var(--ink);animation:fall 2.2s ease-in-out infinite}
+@keyframes fall{to{top:46px}}
 
-.cats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.cat{min-height:200px;padding:20px;border-radius:6px;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);transition:transform .45s,box-shadow .45s}
-.cat:hover{transform:translateY(-7px);box-shadow:0 18px 30px rgba(43,45,49,.14)}
-.cat h3{font-size:1.9rem;margin:0}
-.cat span{font-size:.92rem}
+/* ---- Bölüm başlıkları ---- */
+#home .wrap{counter-reset:s}
+#home section{padding:96px 0 8px}
+#home section>h2::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;margin-bottom:12px;font:500 .78rem Jost,sans-serif;letter-spacing:.22em;color:var(--ac)}
+
+/* ---- Atölye kartları ---- */
+.cats{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.cat{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--ln);border-radius:10px;overflow:hidden;text-decoration:none;transition:transform .45s,box-shadow .45s,opacity .9s}
+.cat:hover{transform:translateY(-7px);box-shadow:0 22px 40px rgba(43,45,49,.14)}
+.cat .pv{position:relative;height:150px;background:var(--pv);transition:transform .7s}
+.cat:hover .pv{transform:scale(1.06)}
+.cat .tx{position:relative;background:#fff;padding:16px 18px 18px}
+.cat h3{font-size:1.75rem;margin:0}
+.cat span{font-size:.9rem;color:var(--mu)}
+.cat .ar{position:absolute;right:16px;bottom:16px;font-weight:400;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s}
+.cat:hover .ar{opacity:1;transform:none}
 
 .gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.gi{margin:0}
-.gi .ph{aspect-ratio:4/5;border-radius:4px;background:var(--g);transition:transform .5s,box-shadow .5s}
-.gi:hover .ph{transform:scale(1.04);box-shadow:0 20px 38px rgba(43,45,49,.2)}
+.gi{margin:0;background:#fff;padding:12px 12px 0;border-radius:3px;box-shadow:0 6px 18px rgba(43,45,49,.1);transition:transform .45s,box-shadow .45s,opacity .9s}
+.gi:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(43,45,49,.18)}
+.gi .ph{aspect-ratio:4/5;background:var(--g)}
+.gi figcaption{margin:0;padding:10px 2px 12px}
 .gi img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px}
 figcaption{margin-top:8px;color:var(--mu);font-size:.92rem}
 
@@ -65,16 +89,20 @@ figcaption{margin-top:8px;color:var(--mu);font-size:.92rem}
 .pn a{display:inline-block;margin-top:14px}
 
 .cd{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.cd div,.ev div{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:18px}
-.cd h3,.ev h3{font-size:1.5rem;margin-bottom:.2em}
+.cd div,.ev div{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:22px;transition:transform .45s,box-shadow .45s,opacity .9s}
+.cd div:hover,.ev div:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(43,45,49,.1)}
+.cd h3,.ev h3{font-size:1.55rem;margin-bottom:.25em}
 .cd p,.ev p{margin:0;color:var(--mu);font-size:.95rem}
 .ev{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--ln);max-width:640px}
-.tl li{margin-bottom:14px}
-.tl b{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600}
+.ev div{border-top:3px solid var(--ac)}
+.tl{list-style:none;margin:0;padding:0 0 0 28px;border-left:1px solid var(--ln);max-width:640px}
+.tl li{position:relative;margin-bottom:22px}
+.tl li::before{content:"";position:absolute;left:-34px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.tl b{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600}
 
-.odev{background:#fff;border:1px dashed var(--ink);border-radius:6px;padding:22px 26px;max-width:620px}
-.odev h3{margin-bottom:.2em}.odev p{margin:0}
+.odev{position:relative;background:#fbefc4;border-radius:2px;padding:30px 30px 26px;max-width:460px;transform:rotate(-1.2deg);box-shadow:0 14px 26px rgba(43,45,49,.12)}
+.odev::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(0,0,0,.08);transform:rotate(2deg)}
+.odev h3{margin-bottom:.2em;font-size:1.7rem}.odev p{margin:0;font-size:1.1rem}
 form{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:26px;max-width:620px}
 label{display:block;font-weight:500;margin:14px 0 4px}
 label:first-child{margin-top:0}
@@ -82,7 +110,8 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
 .btn{margin-top:16px;font:inherit;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:12px 28px;cursor:pointer}
 #msg{margin:12px 0 0;color:var(--mu)}
-footer{margin-top:70px;padding:30px 22px 44px;text-align:center;color:var(--mu);border-top:1px solid var(--ln)}
+footer{margin-top:100px;padding:44px 22px 50px;text-align:center;color:var(--mu);border-top:1px solid var(--ln);background:var(--cr)}
+footer b{display:block;font:italic 500 1.8rem 'Cormorant Garamond',serif;color:var(--ink);margin-bottom:4px}
 
 .stage{position:relative;height:min(70vh,580px);background:var(--sb);overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
@@ -107,6 +136,71 @@ dialog p{color:#fff;text-align:center;margin:10px 0 0}
 .at h1{font-size:clamp(2.4rem,7vw,4.2rem);font-style:italic}
 .at ol{padding-left:1.3em;max-width:560px}
 
+.hint{transition:opacity .6s}.hint.off{opacity:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px 22px;background:#fff;border-bottom:1px solid var(--ln)}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grp>span{font-size:.75rem;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-right:4px}
+.chip{font:inherit;font-size:.9rem;border:1px solid var(--ln);background:transparent;color:var(--ink);padding:5px 14px;border-radius:99px;cursor:pointer;transition:background .3s}
+.chip:hover{background:var(--cr)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar .sw{width:28px;height:28px}
+#cn{font-style:normal;font-size:.9rem;margin-left:6px;min-width:7.5em}
+.cd .dots{display:flex;gap:6px;margin:0 0 8px}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.at h3{font-size:1.7rem;margin-top:1.2em}
+.at>p{max-width:40em}
+.stage.wc{background-size:256px 256px}
+.stage.wc::after{display:none}
+.stage.wc canvas{mix-blend-mode:multiply}
+.stage.ps canvas{mix-blend-mode:normal}
+.pk{width:28px;height:28px;border-radius:5px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer;padding:0;transition:transform .2s}
+.pk.on{box-shadow:0 0 0 3px #2b2d31;transform:scale(1.1)}
+.chip.pr{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grp[hidden]{display:none}
+.stage.kk canvas{cursor:none}
+.kl{position:absolute;left:0;top:0;z-index:3;pointer-events:none;will-change:transform}
+.kl .gol{filter:brightness(0) blur(3px);opacity:.22;transition:transform .12s}
+.kl .ob{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.chip.pr:hover{background:#8f3d20}
+/* Ebru teknesi */
+.stage.eb{background:radial-gradient(ellipse at 50% 35%,#5d4634,#2b2019 75%);perspective:1500px;perspective-origin:50% 30%}
+.tekne{position:absolute;inset:18px;border-radius:8px;padding:14px;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.3,1);
+background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 15%,transparent 85%,rgba(0,0,0,.18)),repeating-linear-gradient(91deg,#7b5535 0 6px,#6c4a2e 6px 11px,#83603f 11px 19px,#74502f 19px 24px);
+box-shadow:0 22px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.3)}
+.tekne::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;border-radius:0 0 6px 6px;background:linear-gradient(#5a3d24,#3e2a18);transform-origin:50% 0;transform:rotateX(-90deg)}
+.su{position:relative;width:100%;height:100%;border-radius:4px;overflow:hidden;background:#e3dbc4}
+.su::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:4px;box-shadow:inset 0 4px 12px rgba(0,0,0,.45),inset 0 0 0 2px rgba(40,26,14,.5)}
+.stage.eb canvas{cursor:crosshair}
+.stage.p3 .tekne{transform:rotateX(36deg) scale(.84)}
+.kg{position:absolute;inset:14px;transform-style:preserve-3d;transform-origin:50% 0;pointer-events:none;opacity:0}
+.kg>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px;background:#f6f1e4;box-shadow:0 2px 12px rgba(0,0,0,.25);overflow:hidden}
+.kg .on{transform:rotateY(180deg)}
+.kg img{width:100%;height:100%;display:block}
+.kg .ar img{opacity:0;transform:scaleX(-1);filter:blur(1.5px);mix-blend-mode:multiply}
+.sonuc{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;background:rgba(24,18,13,.78)}
+.sonuc figure{margin:0;max-width:min(78%,640px);background:#fff;padding:12px 12px 4px;box-shadow:0 24px 50px rgba(0,0,0,.5);animation:flip .9s cubic-bezier(.2,.8,.3,1) both}
+.sonuc img{display:block;width:100%;max-height:52vh;object-fit:contain}
+.sonuc figcaption{margin:0;padding:8px 2px;font-size:.88rem}
+.sonuc .sb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sonuc .chip:not(.pr){background:#fff}
+@keyframes flip{from{transform:perspective(900px) rotateY(-100deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.ipw{padding-top:30px}
+.ipw h3{font-size:1.7rem}
+.rope{display:flex;gap:26px;flex-wrap:wrap;padding:16px 8px 12px;background:linear-gradient(#8a6a4a,#8a6a4a) 0 9px/100% 2px no-repeat}
+.asili{position:relative;display:block;width:150px;background:#fff;padding:6px;box-shadow:0 10px 18px rgba(43,45,49,.18);transform:rotate(var(--r));transform-origin:50% 0;transition:transform .4s}
+.asili:hover{transform:rotate(0) translateY(-3px)}
+.asili::before{content:"";position:absolute;top:-13px;left:50%;width:8px;height:22px;margin-left:-4px;border-radius:2px;background:#cfae82;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.asili img{display:block;width:100%}
+.gl{max-width:44em;display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0}
+.gl dt{font-weight:500}.gl dd{margin:0;color:var(--mu)}
+@media (max-width:600px){.gl{grid-template-columns:1fr;gap:2px}.gl dd{margin-bottom:10px}}
+.tn{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.chip[aria-pressed=true] .tn{box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.scale{display:flex;max-width:620px;margin:16px 0 6px;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:#fff}
+.scale div{flex:1;text-align:center}
+.scale div::before{content:"";display:block;height:54px;background:var(--k)}
+.scale b{display:block;padding:6px 0;font-weight:500;font-size:.85rem}
+.scl{display:flex;justify-content:space-between;max-width:620px;color:var(--mu);font-size:.85rem;margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -115,18 +209,21 @@ dialog p{color:#fff;text-align:center;margin:10px 0 0}
 <header class="top">
 <a class="logo" href="#ana">Görsel Sanatlar</a>
 <nav id="nav" aria-label="Ana menü">
-<a href="#ana">Ana sayfa</a><a href="#suluboya">Suluboya</a><a href="#karakalem">Karakalem</a><a href="#yagliboya">Yağlıboya</a><a href="#pastel">Pastel</a><a href="#ebru">Ebru</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a>
+<a href="#ana">Ana sayfa</a><a href="#suluboya">Suluboya</a><a href="#karakalem">Karakalem</a><a href="#yagliboya">Yağlıboya</a><a href="#pastel">Pastel</a><a href="#ebru">Ebru</a><a href="#renk">Renk</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a>
 </nav>
 </header>
 
 <main>
 <div class="view" id="home">
 <div class="hero">
-<div class="art" aria-hidden="true"></div>
+<div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="c">
-<h1>Sanat, hayal gücünün görünür hâlidir.</h1>
-<small>Görsel Sanatlar Sınıfı, Şıh Mehmet Gazioğlu Ortaokulu</small>
+<p class="eb">Şıh Mehmet Gazioğlu Ortaokulu · Görsel Sanatlar</p>
+<h1>Sanat, hayal gücünün <em>görünür</em> hâlidir.</h1>
+<p class="sub">Boya, çiz, karıştır, sergile. Sınıfımızın dijital atölyesine hoş geldin.</p>
+<div class="cta"><a class="btn" href="#yagliboya">Yağlıboya dene</a><a class="btn gh" href="#atolyeler">Atölyeleri gez</a></div>
 </div>
+<a class="down" href="#atolyeler" aria-label="Atölyelere in"></a>
 </div>
 
 <div class="wrap">
@@ -147,6 +244,17 @@ dialog p{color:#fff;text-align:center;margin:10px 0 0}
 <p class="lead">Bir boya ya da sanat dalı seç, adım adım nasıl yapıldığını oku.</p>
 <div class="tb" id="tb" role="tablist"></div>
 <div class="pn" id="pn" role="tabpanel"></div>
+</section>
+
+<section id="renk">
+<h2>Renk Bilgisi</h2>
+<p class="lead">Ressamlar renkleri paletlerinde ya da doğrudan tuvalde karıştırır. Bu karışımları <a href="#yagliboya">yağlıboya atölyesinde</a> kendin dene.</p>
+<div class="cd">
+<div class="rv"><h3>Ana renkler</h3><p class="dots"><i style="--k:#cc2d2d"></i><i style="--k:#f4d63a"></i><i style="--k:#25409e"></i></p><p>Kırmızı, sarı ve mavi. Başka renkleri karıştırarak elde edilemezler.</p></div>
+<div class="rv"><h3>Ara renkler</h3><p class="dots"><i style="--k:#ea8a2c"></i><i style="--k:#2e8a4d"></i><i style="--k:#6a3f96"></i></p><p>Sarı + kırmızı = turuncu<br>Sarı + mavi = yeşil<br>Kırmızı + mavi = mor</p></div>
+<div class="rv"><h3>Sıcak ve soğuk</h3><p class="dots"><i style="--k:#cc2d2d"></i><i style="--k:#ea8a2c"></i><i style="--k:#3592d0"></i><i style="--k:#2e8a4d"></i></p><p>Kırmızı, turuncu ve sarı sıcak; mavi, yeşil ve mor soğuk renklerdir.</p></div>
+<div class="rv"><h3>Açık ve koyu ton</h3><p class="dots"><i style="--k:#f0a0a0"></i><i style="--k:#cc2d2d"></i><i style="--k:#6e1b1b"></i></p><p>Bir renge beyaz eklersen açılır, siyah eklersen koyulaşır.</p></div>
+</div>
 </section>
 
 <section id="sanatcilar">
@@ -201,7 +309,7 @@ dialog p{color:#fff;text-align:center;margin:10px 0 0}
 <div class="view" id="at" hidden></div>
 </main>
 
-<footer>Görsel Sanatlar Sınıfı, Şıh Mehmet Gazioğlu Ortaokulu</footer>
+<footer><b>Görsel Sanatlar</b>Şıh Mehmet Gazioğlu Ortaokulu</footer>
 
 <dialog id="lb"><img id="lbi" alt=""><p id="lbc"></p></dialog>
 <script>
@@ -214,18 +322,95 @@ function rgb(h){h=h.replace('#','');return[0,2,4].map(function(i){return parseIn
 
 /* ---- Teknik verisi ---- */
 var T=[
-{id:'suluboya',ad:'Suluboya',fx:1,pal:['#d94f70','#e8843c','#f0c93a','#6fbf73','#2e9cca','#4a5fc1','#8e5bb5','#8a6a4f'],k:'Akan, şeffaf renkler',c:'#dbe7f0',sb:'#fbfaf6',sc:'#555',d:'Şeffaf ve akışkandır. Suyun miktarı rengin açıklığını belirler.',s:['Kâğıdı kenarlarından bantla sabitle.','Açık renklerle başla, beyaz kalacak yerleri boyama.','Islak üstüne ıslak ile yumuşak geçişler yap.','Kuruyunca kuru üstüne ıslak ile ayrıntı ekle.'],i:'Boya koyu çıktıysa nemli bir fırçayla hemen çek.'},
-{id:'karakalem',ad:'Karakalem',fx:1,pal:['#9a9a9a','#707070','#4a4a4a','#262626'],k:'Grafit, ışık ve gölge',c:'#e4e2dd',sb:'#ecebe7',sc:'#555',d:'Gri tonlarla ışığı ve gölgeyi anlatır.',s:['Kalemi gevşek tut, hafif çiz.','Önce ana şekilleri belirle.','Gölgeleri çapraz tarayarak koyulaştır.','Silgiyle ışık vurgularını aç.'],i:'B kalemler koyu, H kalemler açık iz bırakır.'},
-{id:'yagliboya',ad:'Yağlıboya',fx:1,pal:['#f0c93a','#2b7fc4','#d23b3b','#3f9a55','#f4efe2','#7a4fa0','#1f1f24','#d9894f'],k:'Kalın, dokulu darbeler',c:'#e3cfae',sb:'#2b2622',sc:'#ddd',dk:1,d:'Kalın ve yoğun renkler verir. Katman katman çalışılır.',s:['Fırçayla ince bir taslak çiz.','Geniş fırçayla büyük renk alanlarını boya.','Üst üste katmanlar ekleyerek hacim ver.','Spatulayla kalın vurgular yap.'],i:'Kurumadan üst üste sürülen renkler birbirine karışır.'},
-{id:'pastel',ad:'Pastel boya',fx:1,pal:['#f2b8c6','#b8d8e8','#f6e3a1','#bfe3c8','#d7c4ee','#f4a98a','#9fb7a0','#e9e2d0'],k:'Yumuşak, tozlu renkler',c:'#ecd0d4',sb:'#34363d',sc:'#ddd',dk:1,d:'Yumuşak ve canlı renkler verir. Parmakla karıştırılabilir.',s:['Ana şekilleri hafif baskıyla çiz.','Açık renklerden başla, sonra koyuları ekle.','Renklerin birleştiği yeri parmağınla yumuşat.','Parlak vurguları en son, sert baskıyla ekle.'],i:'Önce açık, üstüne koyu renk sür. Kazırsan alttaki renk görünür.'},
-{id:'ebru',ad:'Ebru',fx:1,k:'Suyun üstünde desen',c:'#cfdfe0',sb:'#e9eef0',sc:'#555',d:'Boyanın su yüzeyinde desene dönüşmesidir. Geleneksel bir Türk kâğıt sanatıdır.',s:['Koyulaştırılmış suyun üstüne boya damlat.','İnce bir çubukla boyayı çekerek desen oluştur.','Kâğıdı yüzeye hafifçe bırak.','Kâğıdı yavaşça kaldır ve kurut.'],i:'Desene başlamadan önce suyun durulmasını bekle.'},
+{id:'suluboya',ad:'Suluboya',fx:1,k:'Akan, şeffaf renkler',c:'#dbe7f0',sb:'#fbf8f1',sc:'#5a5f66',def:6,
+tub:[['Limon sarısı','#f2d43c'],['Turuncu','#ef8a2e'],['Kırmızı','#d9342b'],['Gül kırmızısı','#c2275a'],['Mor','#6d3d9a'],['Ultramarin mavi','#2f4fb5'],['Gök mavisi','#2f97d4'],['Yeşil','#3c9a4f'],['Okr','#c8953f'],['Yanık siena','#9b4e2a'],['Payne grisi','#3b4654']],
+d:'Şeffaf ve akışkandır. Suyun miktarı rengin açıklığını ve ne kadar yayılacağını belirler. Islak kâğıtta boya kendiliğinden akar.',s:['Kâğıdı kenarlarından bantla sabitle.','Açık renklerle başla, beyaz kalacak yerleri boyama.','Islak üstüne ıslak ile yumuşak geçişler yap.','Kuruyunca kuru üstüne ıslak ile ayrıntı ekle.'],i:'Boya koyu çıktıysa kurumadan peçeteyle bastırıp al.',
+g:['Islak üstüne ıslak: Temiz suyla bir alanı ıslat, sonra içine mavi değdir. Boya nasıl yayıldı?','Kuru üstüne ıslak: Az suyla kuru kâğıda bir şerit çiz. Kenarları keskin mi, yumuşak mı?','Islak bir sarı alanın içine kırmızı değdir, iki rengin birbirine akmasını izle.','Bir gökyüzü boya, kurumadan peçeteyle bastırarak bulutlar aç.','Kuruyan bir rengin üstüne başka bir renk sür (katman). Alttaki renk neden hâlâ görünüyor?']},
+{id:'karakalem',ad:'Karakalem',fx:1,k:'Grafit, ışık ve gölge',c:'#e4e2dd',sb:'#f4f1ea',sc:'#555',
+kal:[['6H',0,.20,.10,1.0,.22,2.0,'çok sert, çok açık; ince ve temiz çizgi'],['4H',0,.28,.11,1.05,.25,2.2,'sert, açık; taslak için'],['2H',0,.37,.10,1.1,.28,2.4,'sert; teknik çizim, ince çizgi'],['HB',0,.48,.13,1.2,.31,2.7,'orta; yazı ve taslak'],['2B',0,.60,.17,1.35,.35,3.0,'yumuşak; gölge için'],['4B',0,.71,.21,1.5,.38,3.3,'yumuşak ve koyu; çabuk körelir'],['6B',0,.81,.26,1.7,.41,3.6,'çok yumuşak; koyu gölge, kolay dağılır'],['8B',0,.90,.31,1.9,.44,4.0,'en yumuşak, en koyu; parlak gri iz']],
+kom:[['H',0,.72,.42,1.6,.5,6,'sert kömür; daha ince ve açık'],['HB',0,.85,.52,1.9,.53,6.5,'orta kömür'],['B',0,.97,.62,2.3,.56,7,'yumuşak kömür; kadife gibi mat siyah']],
+fuz:[['İnce',0,.78,.34,3,.62,6,'ince çubuk; ayrıntı için'],['Orta',0,.80,.36,5,.62,6,'orta çubuk'],['Kalın',0,.82,.38,8,.62,6,'kalın çubuk; geniş alanlar için']],
+d:'Gri tonlarla ışığı ve gölgeyi anlatır. Kalemin derecesi, ne kadar açık ya da koyu iz bırakacağını belirler.',s:['Kalemi gevşek tut, taslağı H ya da HB kalemle hafif çiz.','Önce ana şekilleri belirle.','Gölgeleri B kalemlerle çapraz tarayarak koyulaştır.','Dağıtıcıyla tonları yumuşat, silgiyle ışık vurgularını aç.'],i:'H kalem ne kadar bastırırsan bastır 8B kadar koyulaşmaz. Koyu gölge için yumuşak kaleme ya da kömüre geç.',
+g:['Ton skalası yap: 6H\'den 8B\'ye kadar her dereceyle yan yana birer küçük kare tara.','Bir küre çiz. Işığın geldiği tarafı açık bırak, gölgeyi 4B ile koyulaştır.','Aynı gölgeyi bir de kömür kalemle yap. Grafitle arasındaki farkı (parlak / mat) karşılaştır.','Dağıtıcıyla gölgenin kenarını yumuşat, hamur silgiyle küreye ışık noktası aç.','Uzun süre 8B ile tara ve kalemin ucunun nasıl körelip çizginin kalınlaştığını izle. Sonra Kalemi aç.']},
+{id:'yagliboya',ad:'Yağlıboya',fx:1,k:'Kalın, dokulu darbeler',c:'#e3cfae',sb:'#efe7d7',sc:'#5a5148',def:3,
+tub:[['Beyaz','#f6f2e9'],['Limon sarısı','#f4d63a'],['Turuncu','#ea8a2c'],['Kırmızı','#cc2d2d'],['Mor','#6a3f96'],['Lacivert','#25409e'],['Mavi','#3592d0'],['Yeşil','#2e8a4d'],['Okr','#c08a3e'],['Kahverengi','#6f4126'],['Siyah','#1f1f23']],
+d:'Kalın ve yoğun renkler verir. Geç kurur, bu yüzden renkler tuvalin üstünde ıslakken karıştırılabilir. Katman katman çalışılır.',s:['Fırçayla ince bir taslak çiz.','Geniş fırçayla büyük renk alanlarını boya.','Üst üste katmanlar ekleyerek hacim ver.','Spatulayla kalın vurgular yap.'],i:'Kurumadan üst üste sürülen renkler birbirine karışır.',
+g:['Sarıyı sür, üstünden maviyle geç. Hangi renk çıktı?','Kırmızının üstüne beyaz sürerek açık bir ton (pembe) elde et.','Karıştırıcıyla iki rengin birleştiği yeri yumuşat.','Spatulayla kalın bir ışık vurgusu yap.','Sıcak renklerle bir gün batımı manzarası boya, bitirince Kaydet ile resmini indir.']},
+{id:'pastel',ad:'Pastel boya',fx:1,k:'Yumuşak, tozlu renkler',c:'#ecd0d4',sb:'#ece3cf',sc:'#5a5148',def:4,draw:['uc','yan'],
+kag:[['Krem','#ece3cf','#5a5148'],['Kum','#d3bc96','#43392b'],['Gri','#a3a29d','#26262a'],['Lacivert','#2e3b57','#e8e8e8'],['Siyah','#2a2a2e','#e0e0e0']],
+tub:[['Beyaz','#f7f4ee'],['Açık sarı','#f6e27a'],['Sarı','#f2c230'],['Turuncu','#ef8b3a'],['Kırmızı','#d43d3a'],['Pembe','#f2a0b5'],['Mor','#8a5bb0'],['Lacivert','#2d4690'],['Mavi','#4a90d0'],['Turkuaz','#4fb8b0'],['Yeşil','#4d9a4f'],['Açık yeşil','#a9d27a'],['Okr','#c8963f'],['Kahverengi','#7a4a2e'],['Siyah','#232326']],
+d:'Toz hâlindeki boyanın sıkıştırılmasıyla yapılan çubuklardır. Kâğıdın pürüzlerine tutunur, parmakla ya da peçeteyle yayılarak karıştırılır.',s:['Ana şekilleri hafif baskıyla çiz.','Açık renklerden başla, sonra koyuları ekle.','Renklerin birleştiği yeri parmağınla ya da peçeteyle yay.','Parlak vurguları en son, sert baskıyla ekle.'],i:'Renkli kâğıt kullan: kâğıdın rengi boşluklardan görünür ve resmi birleştirir.',
+g:['Hafif baskıyla bir şerit çiz, sonra sert baskıyla bir şerit daha çiz. Kâğıdın dokusu hangisinde daha çok görünüyor?','Sarı ile kırmızıyı yan yana çiz, birleştikleri yeri parmağınla yayarak turuncu bir geçiş yap.','Pastel yatırarak geniş bir gökyüzü boya, sonra peçeteyle yayıp yumuşat.','Lacivert kâğıt seç ve açık renklerle bir gece manzarası çiz.','Yayılmış bir alanın üstüne hafif baskıyla yeni renk ekle: alttaki renk dokunun arasından görünür.']},
+{id:'ebru',ad:'Ebru',fx:1,k:'Suyun üstünde desen',c:'#cfdfe0',sb:'#3b2d22',sc:'#efe6d6',def:0,draw:['damla','serp'],
+tub:[['Lacivert','#22396b'],['Çivit mavisi','#3d63a0'],['Turkuaz','#3f8f95'],['Yeşil','#466f45'],['Sarı','#d6a73a'],['Turuncu','#cf7330'],['Kırmızı','#a8322c'],['Gül kurusu','#c0707c'],['Mor','#5e3d70'],['Kahverengi','#6b4529'],['Siyah','#24221f'],['Beyaz','#f2ecdf']],
+d:'Kitreyle koyulaştırılmış suyun üstüne boya serpilir, biz ve tarakla desen yapılır, sonra desen kâğıda basılır. Geleneksel bir Türk kâğıt süsleme sanatıdır.',s:['Teknedeki kitreli suyun üstüne fırçayla boya serp.','Biz ya da tarakla boyaları çekerek desen oluştur.','Kâğıdı bir kenarından başlayarak suya yatır.','Kâğıdı yavaşça kaldır ve kurumaya as.'],i:'Boyaya katılan öd, boyanın suyun üstünde açılıp yayılmasını sağlar.',
+g:['Zemin at ile tekneyi tek renkle kapla (battal ebru), üstüne başka renkleri serp.','Gelgit düğmesine bas ya da bizle sağa sola giderek gelgit ebrusu yap.','Gelgitin üstünden tarak çekerek taraklı ebru yap.','Lale yap: büyük bir damla damlat, içine küçük bir damla daha damlat. Sonra bizi damlanın altından içinden geçirerek yukarı çek.','Kâğıdı bas ve kuruma ipine as. Kâğıttaki desen neden ters döndü?']},
 {id:'kuruboya',ad:'Kuru boya',d:'İnce çizgiler ve ayrıntılar için uygundur.',s:['Kurşun kalemle hafif bir taslak çiz.','Açık renkle hafif baskıyla boya.','Gölgelere koyu rengi üst üste ekle.','Çizgi yönünü değiştirerek taramayı yumuşat.'],i:'Sarının üstüne mavi sürersen yeşil olur.'},
 {id:'akrilik',ad:'Akrilik boya',d:'Kalın, mat ve güçlü renkler verir. Kuruyunca su geçirmez.',s:['Geniş fırçayla arka planı boya, kurumasını bekle.','Renkleri paletin üstünde karıştır.','Büyük şekillerden küçük ayrıntılara geç.','Işık için en üste açık rengi ekle.'],i:'Fırçayı iş biter bitmez suyla yıka, kuruyunca temizlenmez.'}
 ];
 
+T.forEach(function(t){['kal','kom','fuz'].forEach(function(n){if(t[n])t[n].forEach(function(k){
+var tn=n==='kal'?[42,44,49]:n==='kom'?[20,18,16]:[28,26,24],pp=[244,241,234];k[1]='rgb('+pp.map(function(v,i){return Math.round(v+(tn[i]-v)*k[2])})+')'})})});
+
+/* ---- Tuval dokusu ---- */
+var TILE=(function(){var c=document.createElement('canvas');c.width=c.height=48;var g=c.getContext('2d');
+g.fillStyle='#efe7d7';g.fillRect(0,0,48,48);
+for(var i=0;i<48;i+=3){g.fillStyle='rgba(120,100,70,'+rnd(.05,.12)+')';g.fillRect(0,i,48,1.2);g.fillStyle='rgba(120,100,70,'+rnd(.04,.1)+')';g.fillRect(i,0,1.2,48)}
+for(var k=0;k<160;k++){g.fillStyle='rgba(255,255,255,'+rnd(.1,.35)+')';g.fillRect(rnd(0,48),rnd(0,48),1,1)}
+return c})();
+
+/* ---- Kâğıt dokuları: tekrarlanan gürültü haritası ve gölgelendirilmiş döşeme ---- */
+function vnoise(oc){var Z=256,x,y,i,h=new Float32Array(Z*Z);
+oc.forEach(function(o){var p=o[0],n=Z/p,g=[];for(i=0;i<n*n;i++)g.push(Math.random());
+for(y=0;y<Z;y++)for(x=0;x<Z;x++){var gx=x/p,gy=y/p,x0=Math.floor(gx),y0=Math.floor(gy),tx=gx-x0,ty=gy-y0,x1=(x0+1)%n,y1=(y0+1)%n;
+tx=tx*tx*(3-2*tx);ty=ty*ty*(3-2*ty);
+h[y*Z+x]+=o[1]*((g[y0*n+x0]*(1-tx)+g[y0*n+x1]*tx)*(1-ty)+(g[y1*n+x0]*(1-tx)+g[y1*n+x1]*tx)*ty)}});
+var lo=9,hi=-9;for(i=0;i<Z*Z;i++){if(h[i]<lo)lo=h[i];if(h[i]>hi)hi=h[i]}
+for(i=0;i<Z*Z;i++)h[i]=(h[i]-lo)/(hi-lo);return h}
+/* Yükseklik haritasını ışıkla gölgelendirip renkli bir kâğıt döşemesi yapar */
+function ptile(h,c,a,b){var Z=256,x,y,t=document.createElement('canvas');t.width=t.height=Z;var g=t.getContext('2d'),im=g.createImageData(Z,Z),o=im.data;
+for(y=0;y<Z;y++)for(x=0;x<Z;x++){var sh=h[((y+Z-1)%Z)*Z+(x+Z-1)%Z]-h[((y+1)%Z)*Z+(x+1)%Z],v=1+sh*a-(1-h[y*Z+x])*b+rnd(-.006,.006),q=(y*Z+x)*4;
+o[q]=c[0]*v;o[q+1]=c[1]*v;o[q+2]=c[2]*v;o[q+3]=255}
+g.putImageData(im,0,0);return t}
+/* ---- Suluboya kâğıdı: pürüzlü (soğuk baskı) doku ---- */
+var PAPER=null,PH=null;
+function paper(){if(PAPER)return;PH=vnoise([[4,.42],[8,.32],[16,.18],[64,.08]]);PAPER=ptile(PH,[251*.975,248*.975,241*.975],.09,.015)}
+/* ---- Pastel kâğıdı: daha belirgin diş (pürüz) ---- */
+/* ---- Resim kâğıdı: ince diş ---- */
+var KPH=null,KPAPER=null;
+function kpaper(){if(KPAPER)return;KPH=vnoise([[2,.45],[4,.3],[8,.15],[32,.1]]);KPAPER=ptile(KPH,[244,241,234],.1,.05)}
+/* ---- Elde tutulan araçların çizimi (uç noktası 0, h/2) ---- */
+function tsvg(k,lab,wr){
+var f='font-family="Jost,sans-serif"';
+if(k==='kalem'||k==='komur'){
+var ko=k==='komur',g=ko?3:1.5,bw=Math.min(g,.3+wr*g*1.1),
+body=ko?['#47474a','#2b2b2e','#19191b']:['#5d9a6b','#3d7550','#285238'];
+return['<svg width="172" height="16" viewBox="0 0 172 16"><defs><linearGradient id="b'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+body[0]+'"/><stop offset=".34" stop-color="'+body[0]+'"/><stop offset=".35" stop-color="'+body[1]+'"/><stop offset=".66" stop-color="'+body[1]+'"/><stop offset=".67" stop-color="'+body[2]+'"/><stop offset="1" stop-color="'+body[2]+'"/></linearGradient>'
++'<linearGradient id="w'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d9b2"/><stop offset=".5" stop-color="#dcb986"/><stop offset="1" stop-color="#b98f5c"/></linearGradient>'
++'<linearGradient id="g'+k+'" x1="0" y1="0" x2="0" y2="1">'+(ko?'<stop offset="0" stop-color="#2a2826"/><stop offset="1" stop-color="#0f0e0d"/>':'<stop offset="0" stop-color="#8a8e95"/><stop offset=".45" stop-color="#555960"/><stop offset="1" stop-color="#33363b"/>')+'</linearGradient></defs>'
++'<polygon points="30,1 30,15 9,'+(8+g)+' 9,'+(8-g)+'" fill="url(#w'+k+')"/>'
++'<path d="M14 6.5 L28 3 M14 9.5 L28 13" stroke="#c49a66" stroke-width=".5"/>'
++'<polygon points="9,'+(8-g)+' 9,'+(8+g)+' 0,'+(8+bw)+' 0,'+(8-bw)+'" fill="url(#g'+k+')"/>'
++'<path d="M30 1 q2.2 2.3 0 4.6 q2.2 2.3 0 4.6 q2.2 2.4 0 4.8 L164 15 L164 1 Z" fill="url(#b'+k+')"/>'
++'<rect x="164" y="1" width="5" height="14" fill="#dcbf92"/><circle cx="169" cy="8" r="'+(ko?2.6:1.3)+'" fill="#1d1d1f"/>'
++'<text x="112" y="10.7" font-size="6.6" '+f+' fill="'+(ko?'#e6e6e6':'#ecd27c')+'" letter-spacing=".7">'+lab+'</text></svg>',172,16,-35]}
+if(k==='fuzen')return['<svg width="124" height="12" viewBox="0 0 124 12"><path d="M0 5 L7 1.5 Q40 .4 70 1.9 T122 1.4 Q124 6 122 10.6 Q90 11.7 60 10.3 T8 11 Z" fill="#23211e"/><path d="M14 3.6 Q50 2.6 110 3.3" stroke="#45403a" stroke-width=".9" fill="none"/><path d="M20 8.6 Q60 9.5 115 8.7" stroke="#121110" stroke-width=".9" fill="none"/><polygon points="0,5 7,1.5 8,11 0,7" fill="#4c4844"/></svg>',124,12,-38];
+if(k==='dagit')return['<svg width="130" height="14" viewBox="0 0 130 14"><path d="M0 7 L26 1 L104 1 L130 7 L104 13 L26 13 Z" fill="#ddd9d0"/><path d="M0 7 L11 4.5 L11 9.5 Z" fill="#6c6c70"/><path d="M34 1 l-6 12 M48 1 l-6 12 M62 1 l-6 12 M76 1 l-6 12 M90 1 l-6 12 M104 1 l-6 12" stroke="#bdb7ab" stroke-width=".8"/><path d="M26 1 L104 1" stroke="#fff" stroke-opacity=".6"/></svg>',130,14,-35];
+if(k==='hamur')return['<svg width="46" height="30" viewBox="0 0 46 30"><path d="M1 15 C2 6 14 1 26 2 C38 3 45 9 44 17 C43 26 30 29 19 28 C8 27 0 23 1 15 Z" fill="#8e9298"/><path d="M9 10 C15 6 24 5 32 7" stroke="#b6bac0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M2 16 C4 20 7 22 10 23" stroke="#5c5f65" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',46,30,-20];
+return['<svg width="58" height="22" viewBox="0 0 58 22"><rect x="0" y="2" width="56" height="18" rx="2" fill="#f6f5f0"/><rect x="0" y="2" width="5" height="18" rx="1" fill="#dcd8cd"/><rect x="20" y="1" width="38" height="20" rx="1" fill="#2f5fa5"/><text x="26" y="14.4" font-size="7" '+f+' fill="#fff" letter-spacing=".6">SİLGİ</text></svg>',58,22,-25]}
+
+var PPH=null;
+function ppaper(c){if(!PPH)PPH=vnoise([[2,.22],[4,.36],[8,.26],[32,.16]]);return ptile(PPH,rgb(c),.16,.1)}
+
 /* ---- Kategoriler ve teknik sekmeleri ---- */
+var PV={
+suluboya:'radial-gradient(circle at 30% 38%,rgba(46,156,202,.5) 0 16%,transparent 36%),radial-gradient(circle at 62% 52%,rgba(217,79,112,.42) 0 18%,transparent 40%),radial-gradient(circle at 42% 78%,rgba(240,201,58,.5) 0 14%,transparent 34%),radial-gradient(circle at 82% 24%,rgba(111,191,115,.4) 0 10%,transparent 28%),#fbfaf6',
+karakalem:'repeating-linear-gradient(45deg,rgba(38,38,40,.3) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,rgba(38,38,40,.18) 0 1px,transparent 1px 9px),radial-gradient(circle at 72% 28%,#f1f0ec 0 18%,#c9c7c1 60%,#8f8d88)',
+yagliboya:'repeating-linear-gradient(92deg,rgba(255,255,255,.1) 0 2px,rgba(0,0,0,.07) 2px 4px),linear-gradient(104deg,transparent 0 14%,#2b5fb0 14% 34%,transparent 34%),linear-gradient(78deg,transparent 0 40%,#f0c93a 40% 58%,transparent 58%),linear-gradient(98deg,transparent 0 62%,#cc2d2d 62% 80%,transparent 80%),linear-gradient(170deg,#3f9a55,#1f5f38)',
+pastel:'radial-gradient(ellipse at 22% 30%,#f2b8c6 0 22%,transparent 52%),radial-gradient(ellipse at 76% 38%,#b8d8e8 0 24%,transparent 58%),radial-gradient(ellipse at 50% 88%,#f6e3a1 0 22%,transparent 56%),#3a3c44',
+ebru:'radial-gradient(circle at 74% 42%,#e4b84b 0 9%,#f2ead8 9% 13%,#2a8c8c 13% 21%,#f2ead8 21% 24%,transparent 24%),repeating-radial-gradient(circle at 28% 55%,#23477a 0 7px,#f2ead8 7px 11px,#b5473c 11px 17px,#f2ead8 17px 21px)'};
 $('#cats').innerHTML=T.filter(function(t){return t.fx}).map(function(t){
-return '<a class="cat rv" style="--c:'+t.c+'" href="#'+t.id+'"><h3>'+t.ad+'</h3><span>'+t.k+'</span></a>'}).join('');
+return '<a class="cat rv" href="#'+t.id+'"><div class="pv" style="--pv:'+(PV[t.id]||t.c)+'"></div><div class="tx"><h3>'+t.ad+'</h3><span>'+t.k+'</span></div><b class="ar" aria-hidden="true">→</b></a>'}).join('');
 function tab(i){
 var t=T[i];
 [].forEach.call($('#tb').children,function(b,j){b.setAttribute('aria-selected',j===i)});
@@ -235,168 +420,511 @@ T.forEach(function(t,i){var b=document.createElement('button');b.textContent=t.a
 tab(0);
 
 /* ---- Canvas efektleri ---- */
-var cv,cx,W,H,D,fx,raf,px,py;
+var cv,cx,W,H,D,fx,raf,px,py,ready;
 function fit(){
-var r=cv.parentNode.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);
-cv.width=r.width*D;cv.height=r.height*D;W=r.width;H=r.height;
+var r=cv.parentNode.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),nw=Math.round(r.width*d),nh=Math.round(r.height*d);
+if(ready&&nw===cv.width&&nh===cv.height)return;
+var old=null;
+if(ready&&cv.width&&cv.height){old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0)}
+D=d;cv.width=nw;cv.height=nh;W=r.width;H=r.height;
 cx.setTransform(D,0,0,D,0,0);
-if(fx&&fx.init)fx.init();
+if(!ready){ready=1;if(fx&&fx.init)fx.init()}
+else{if(old){cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(old,0,0);cx.restore()}if(fx&&fx.rs)fx.rs()}
 }
 var FX={
 suluboya:function(){
-var st=[],cur=null,last=0,lw=18,lc=null;
-function poly(s,gr){
-var P=s.p,n=P.length,L=[],R=[],i;
-for(i=0;i<n;i++){
-var p0=P[Math.max(i-1,0)],p1=P[Math.min(i+1,n-1)],dx=p1.x-p0.x,dy=p1.y-p0.y,l=Math.hypot(dx,dy)||1,w=P[i].w*gr/2;
-L.push([P[i].x-dy/l*w,P[i].y+dx/l*w]);R.push([P[i].x+dy/l*w,P[i].y-dx/l*w]);}
-cx.beginPath();cx.moveTo(L[0][0],L[0][1]);
-for(i=1;i<n;i++)cx.lineTo(L[i][0],L[i][1]);
-for(i=n-1;i>=0;i--)cx.lineTo(R[i][0],R[i][1]);
-cx.closePath();
+/* Kâğıt küçük hücrelere bölünür. Her hücrede: su (w), sudaki boya (p), kâğıda çökmüş boya (d).
+   Su ıslak hücreler arasında akar ve boyayı taşır; çok ıslak alan kuru kâğıda pürüzlü bir kenarla yayılır.
+   Kenarlar daha hızlı kurur, su oraya akar ve boyayı taşır: kenar koyulaşması. Renkler emilim olarak toplanır (şeffaf katman). */
+var S,gw,gh,N,w,pr,pg,pb,dr,dg,db,hh,rn,fw,fr,fg,fb,off,ox,img,bb=null,dirty=1,load=1,SN=[],me;
+var E=.004,TH=.3,EV=.0011,EV2=.0018,WA=[.28,.62,1],CC=[.34,.2,.11],RR=[5,10,18];
+function F(){return new Float32Array(N)}
+function grow(a,b,c,d){if(!bb)bb={x0:a,y0:b,x1:c,y1:d};else{if(a<bb.x0)bb.x0=a;if(b<bb.y0)bb.y0=b;if(c>bb.x1)bb.x1=c;if(d>bb.y1)bb.y1=d}}
+function alloc(){
+S=W*H>300000?3:2;gw=Math.ceil(W/S);gh=Math.ceil(H/S);N=gw*gh;
+w=F();pr=F();pg=F();pb=F();dr=F();dg=F();db=F();fw=F();fr=F();fg=F();fb=F();hh=F();rn=F();
+for(var y=0;y<gh;y++)for(var x=0;x<gw;x++){var i=y*gw+x;hh[i]=PH[((y*S)&255)*256+((x*S)&255)];rn[i]=Math.random()}
+off=document.createElement('canvas');off.width=gw;off.height=gh;ox=off.getContext('2d');img=ox.createImageData(gw,gh);
+bb=null;dirty=1}
+function stamp(x,y){
+var t=me.tool,R=RR[me.size]*(t==='pecete'?1.4:1)/S,X=x/S,Y=y/S,
+x0=Math.max(0,Math.floor(X-R)),x1=Math.min(gw-1,Math.ceil(X+R)),y0=Math.max(0,Math.floor(Y-R)),y1=Math.min(gh-1,Math.ceil(Y+R)),
+wa=WA[me.water],c=CC[me.water]*load,d=me.dens,i,j,k,f,q,l;
+if(x1<x0||y1<y0)return;
+grow(x0,y0,x1,y1);
+for(j=y0;j<=y1;j++)for(k=x0;k<=x1;k++){
+q=((k-X)*(k-X)+(j-Y)*(j-Y))/(R*R);if(q>1)continue;
+i=j*gw+k;f=(1-q)*(.75+.5*rn[i]);
+if(t==='firca'){
+if(me.water===0&&hh[i]<.45)f*=.12;
+if(w[i]<wa)w[i]+=(wa-w[i])*Math.min(1,f*.7);
+pr[i]+=d[0]*c*f;pg[i]+=d[1]*c*f;pb[i]+=d[2]*c*f}
+else if(t==='su'){
+if(w[i]<wa)w[i]+=(wa-w[i])*Math.min(1,f*.7);
+l=.03*f;pr[i]+=dr[i]*l;dr[i]-=dr[i]*l;pg[i]+=dg[i]*l;dg[i]-=dg[i]*l;pb[i]+=db[i]*l;db[i]-=db[i]*l}
+else{
+f=Math.min(1,f*(.4+hh[i]));w[i]*=1-.75*f;
+pr[i]*=1-.65*f;pg[i]*=1-.65*f;pb[i]*=1-.65*f;dr[i]*=1-.12*f;dg[i]*=1-.12*f;db[i]*=1-.12*f}
+}}
+function pair(i,j){
+var a=w[i],b=w[j],s,m,k,n;
+if(a<E){if(b<TH)return;n=rn[i]*.5+hh[i]*.5;s=-.16*(b-TH)*Math.max(0,n-.28)*2.2}
+else if(b<E){if(a<TH)return;n=rn[j]*.5+hh[j]*.5;s=.16*(a-TH)*Math.max(0,n-.28)*2.2}
+else{s=.2*(a-b);k=.05*Math.min(a,b);
+m=k*(pr[i]-pr[j]);fr[i]-=m;fr[j]+=m;m=k*(pg[i]-pg[j]);fg[i]-=m;fg[j]+=m;m=k*(pb[i]-pb[j]);fb[i]-=m;fb[j]+=m}
+if(!s)return;
+fw[i]-=s;fw[j]+=s;
+if(s>0){m=Math.min(.4,s/a);fr[i]-=pr[i]*m;fr[j]+=pr[i]*m;fg[i]-=pg[i]*m;fg[j]+=pg[i]*m;fb[i]-=pb[i]*m;fb[j]+=pb[i]*m}
+else{m=Math.min(.4,-s/b);fr[j]-=pr[j]*m;fr[i]+=pr[j]*m;fg[j]-=pg[j]*m;fg[i]+=pg[j]*m;fb[j]-=pb[j]*m;fb[i]+=pb[j]*m}
 }
-return{init:function(){st=[];cur=null},end:function(){cur=null},
+function step(){
+if(!bb)return null;
+var X0=Math.max(0,bb.x0-1),X1=Math.min(gw-1,bb.x1+1),Y0=Math.max(0,bb.y0-1),Y1=Math.min(gh-1,bb.y1+1),x,y,i,a,n,k,q,nb=null;
+for(y=Y0;y<=Y1;y++)for(i=y*gw+X0,x=X0;x<=X1;x++,i++){fw[i]=0;fr[i]=0;fg[i]=0;fb[i]=0}
+for(y=Y0;y<=Y1;y++)for(i=y*gw+X0,x=X0;x<=X1;x++,i++){if(x<X1)pair(i,i+1);if(y<Y1)pair(i,i+gw)}
+for(y=Y0;y<=Y1;y++)for(i=y*gw+X0,x=X0;x<=X1;x++,i++){
+a=w[i]+fw[i];
+pr[i]=Math.max(0,pr[i]+fr[i]);pg[i]=Math.max(0,pg[i]+fg[i]);pb[i]=Math.max(0,pb[i]+fb[i]);
+if(a>E){
+n=0;if(x>0&&w[i-1]<E)n++;if(x<gw-1&&w[i+1]<E)n++;if(y>0&&w[i-gw]<E)n++;if(y<gh-1&&w[i+gw]<E)n++;
+a-=EV+EV2*n;
+k=a<=E?1:.003+.05*Math.max(0,.3-a);
+if(a<=E)a=0;
+q=pr[i]*k;pr[i]-=q;dr[i]+=q;q=pg[i]*k;pg[i]-=q;dg[i]+=q;q=pb[i]*k;pb[i]-=q;db[i]+=q;
+if(a>0){if(!nb)nb={x0:x,y0:y,x1:x,y1:y};else{if(x<nb.x0)nb.x0=x;if(x>nb.x1)nb.x1=x;if(y<nb.y0)nb.y0=y;if(y>nb.y1)nb.y1=y}}
+}else{a=0;dr[i]+=pr[i];dg[i]+=pg[i];db[i]+=pb[i];pr[i]=0;pg[i]=0;pb[i]=0}
+w[i]=a}
+bb=nb;return[X0,Y0,X1,Y1]}
+function render(X0,Y0,X1,Y1){
+var o=img.data,x,y,i,q,g,v;
+for(y=Y0;y<=Y1;y++)for(i=y*gw+X0,x=X0;x<=X1;x++,i++){
+g=1+.8*(.5-hh[i]);v=255*(1-.07*Math.min(w[i],1));q=i*4;
+o[q]=v*Math.exp(-(dr[i]*g+pr[i]));o[q+1]=v*Math.exp(-(dg[i]*g+pg[i]));o[q+2]=v*Math.exp(-(db[i]*g+pb[i]));o[q+3]=255}
+ox.putImageData(img,0,0,X0,Y0,X1-X0+1,Y1-Y0+1)}
+me={tool:'firca',size:1,water:1,col:'#2f97d4',blend:'multiply',
+init:alloc,rs:function(){dirty=1},
+snap:function(){SN.push([w,pr,pg,pb,dr,dg,db].map(function(a){return a.slice()}));if(SN.length>10)SN.shift()},
+undo:function(){var s=SN.pop();if(!s||s[0].length!==N)return;w=s[0];pr=s[1];pg=s[2];pb=s[3];dr=s[4];dg=s[5];db=s[6];bb={x0:0,y0:0,x1:gw-1,y1:gh-1};dirty=1},
+dry:function(){for(var i=0;i<N;i++){dr[i]+=pr[i];dg[i]+=pg[i];db[i]+=pb[i];pr[i]=0;pg[i]=0;pb[i]=0;w[i]=0}bb=null;dirty=1},
+bg:function(g){g.save();g.setTransform(D,0,0,D,0,0);g.fillStyle=g.createPattern(PAPER,'repeat');g.fillRect(0,0,W,H);g.restore()},
+start:function(x,y){me.snap();load=1;me.dens=rgb(me.col).map(function(v){return -Math.log(Math.max(v,12)/255)});stamp(x,y)},
 move:function(x,y,a,b){
-var L=Math.hypot(x-a,y-b);if(L<3)return;
-var now=performance.now(),cc=col||null;
-if(!cur||now-last>250||lc!==cc||cur.p.length>180){
-cur={c:rgb(col||PAL[Math.floor(Math.random()*PAL.length)]),a:rnd(.4,.55),p:[{x:a,y:b,w:lw}],t:now};
-st.push(cur);if(st.length>14)st.shift();lc=cc;}
-lw=lw*.75+Math.max(10,Math.min(32,34-L*.8))*.25;
-cur.p.push({x:x,y:y,w:lw,d:[[rnd(-1,1),rnd(-1,1)],[rnd(-1,1),rnd(-1,1)]]});
-last=now;
-},
+var L=Math.hypot(x-a,y-b);if(L<1)return false;
+var n=Math.ceil(L/Math.max(1.5,RR[me.size]*.3));
+for(var i=1;i<=n;i++)stamp(a+(x-a)*i/n,b+(y-b)*i/n);
+if(me.tool==='firca')load=Math.max(.25,load-L/1100)},
 tick:function(){
-cx.clearRect(0,0,W,H);cx.globalCompositeOperation='multiply';
-var now=performance.now(),idle=now-last>700;
-st.forEach(function(s){
-if(s.p.length<2)return;
-var g=RM?1.3:Math.min(1.35,1+(now-s.t)/3000);
-if(idle&&!RM)s.a*=.985;
-var c=s.c.join(',');
-poly(s,g);
-cx.shadowColor='rgba('+c+',.5)';cx.shadowBlur=5;
-cx.fillStyle='rgba('+c+','+s.a+')';cx.fill();
-cx.shadowBlur=0;
-cx.lineWidth=1.3;cx.strokeStyle='rgba('+c+','+Math.min(s.a*1.7,1)+')';cx.stroke();
-cx.fillStyle='rgba('+c+','+Math.min(s.a*1.5,1)+')';
-s.p.forEach(function(p){if(p.d)p.d.forEach(function(d){cx.fillRect(p.x+d[0]*p.w*.4,p.y+d[1]*p.w*.4,1.4,1.4)})});
-});
-cx.globalCompositeOperation='source-over';
-st=st.filter(function(s){return s.a>.012});
-if(cur&&st.indexOf(cur)<0)cur=null;
-}}},
+var r=step();
+if(dirty){render(0,0,gw-1,gh-1);dirty=0;r=1}
+else if(r)render(r[0],r[1],r[2],r[3]);
+if(r){cx.save();cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(off,0,0,gw*S*D,gh*S*D);cx.restore()}
+}};
+return me},
 karakalem:function(){
-return{mode:'kalem',
+/* Kalem izi piksel piksel tutulur: renk = malzemenin tonu (grafit soğuk gri, kömür sıcak siyah), örtme = koyuluk.
+   Her derecenin ulaşabileceği bir en koyu tonu vardır; iz yalnızca koyulaşır, sert kalem yumuşağın üstünü açmaz.
+   Uç kâğıdın dişlerine tutunur; yumuşak kalem ve kömür daha taneli, sert kalem daha düzgün iz bırakır.
+   Uç çizdikçe körelir, çizgi kalınlaşır ve yumuşar. */
+var gw,gh,img,L,off,ox,dirty=null,full=1,SN=[],F=null,FR=0,lw=-1,me;
+var TN={grafit:[42,44,49],komur:[20,18,16],fuzen:[28,26,24]},PR=[.25,.55,.85];
+function alloc(){gw=Math.ceil(W);gh=Math.ceil(H);off=document.createElement('canvas');off.width=gw;off.height=gh;ox=off.getContext('2d');img=ox.createImageData(gw,gh);L=img.data;full=1}
+function mark(a,b,c,d){a=Math.max(0,Math.floor(a));b=Math.max(0,Math.floor(b));c=Math.min(gw-1,Math.ceil(c));d=Math.min(gh-1,Math.ceil(d));if(c<a||d<b)return;
+if(!dirty)dirty=[a,b,c,d];else{if(a<dirty[0])dirty[0]=a;if(b<dirty[1])dirty[1]=b;if(c>dirty[2])dirty[2]=c;if(d>dirty[3])dirty[3]=d}}
+function th(k,j){return KPH[((j&255)<<8)|(k&255)]}
+function dep(i,tn,lim,a){var q=i*4,A=L[q+3]/255;if(A>=lim||a<=0)return;var na=A+(lim-A)*Math.min(1,a),k=(na-A)/na;
+L[q]+=(tn[0]-L[q])*k;L[q+1]+=(tn[1]-L[q+1])*k;L[q+2]+=(tn[2]-L[q+2])*k;L[q+3]=na*255}
+function G(t){return me.M[t][me['g_'+t]]}
+function P(){return me.pen!=null?Math.max(.1,me.pen):PR[me.press]}
+function tip(x,y,v){
+var t=me.tool,g=G(t),p=P(),tn=TN[t],w=me.wr[t],
+lim=Math.min(.98,g[2]*(.5+.55*p)),rate=g[3]*(.55+.8*p)*Math.max(.45,1-v/70),r=g[4]*(1+1.6*w)*(.85+.3*p)/2,T=g[5]-p*.25,K=g[6]*(1-.35*w),
+j,k,d,f,i,A,c;
+for(j=Math.floor(y-r-1);j<=y+r+1;j++)for(k=Math.floor(x-r-1);k<=x+r+1;k++){if(k<0||j<0||k>=gw||j>=gh)continue;
+d=Math.hypot(k+.5-x,j+.5-y);f=r+.5-d;if(f<=0)continue;if(f>1)f=1;
+i=j*gw+k;A=L[i*4+3]/255;c=(th(k,j)-T+A*.12)*K;if(c<=0)continue;if(c>1)c=1;
+dep(i,tn,lim,rate*f*c)}
+/* Kömür tozu: çizginin çevresine dağılan kırıntılar */
+if(t!=='grafit'&&Math.random()<(t==='fuzen'?.5:.3)){k=Math.floor(x+rnd(-4,4)*(r+1));j=Math.floor(y+rnd(-3,5)*(r+1));
+if(k>=0&&j>=0&&k<gw&&j<gh&&th(k,j)>.45)dep(j*gw+k,tn,lim*.6,rnd(.2,.6))}
+mark(x-r*5-2,y-r*5-2,x+r*5+2,y+r*5+2)}
+function grab(x,y,R){FR=R;var n=2*R+1,x0=Math.round(x),y0=Math.round(y),dx,dy,k,j,q,fi,A;F=new Float32Array(n*n*4);
+for(dy=-R;dy<=R;dy++)for(dx=-R;dx<=R;dx++){k=x0+dx;j=y0+dy;if(k<0||j<0||k>=gw||j>=gh)continue;q=(j*gw+k)*4;fi=((dy+R)*n+dx+R)*4;A=L[q+3]/255;
+F[fi]=L[q]*A;F[fi+1]=L[q+1]*A;F[fi+2]=L[q+2]*A;F[fi+3]=A}}
+/* Dağıtıcı: tonu sürükler ve dişlerin arasını doldurur; kömür grafitten daha kolay dağılır */
+function smear(x,y){
+if(!F)return;var R=FR,n=2*R+1,x0=Math.round(x),y0=Math.round(y),dx,dy,k,j,q,f,i,fi,A,lr,lg,lb,ch;
+for(dy=-R;dy<=R;dy++)for(dx=-R;dx<=R;dx++){q=(dx*dx+dy*dy)/(R*R);if(q>1)continue;k=x0+dx;j=y0+dy;if(k<0||j<0||k>=gw||j>=gh)continue;
+i=(j*gw+k)*4;fi=((dy+R)*n+dx+R)*4;A=L[i+3]/255;ch=L[i]<32&&A>.05?1.6:1;f=Math.min(.9,(1-q*q)*.3*ch);
+lr=L[i]*A;lg=L[i+1]*A;lb=L[i+2]*A;
+var nr=lr+(F[fi]-lr)*f,ng=lg+(F[fi+1]-lg)*f,nb=lb+(F[fi+2]-lb)*f,na=A+(F[fi+3]-A)*f;
+F[fi]+=(lr-F[fi])*f;F[fi+1]+=(lg-F[fi+1])*f;F[fi+2]+=(lb-F[fi+2])*f;F[fi+3]+=(A-F[fi+3])*f;
+if(na>.004){L[i]=nr/na;L[i+1]=ng/na;L[i+2]=nb/na;L[i+3]=na*255}else L[i+3]=0}
+mark(x0-R,y0-R,x0+R,y0+R)}
+/* Hamur silgi yumuşak ve geniş kaldırır (kömürü daha kolay); plastik silgi keskin kenarla siler */
+function erase(x,y){var h=me.tool==='hamur',r=h?11:6,j,k,d,f,i,ch;
+for(j=Math.floor(y-r-1);j<=y+r+1;j++)for(k=Math.floor(x-r-1);k<=x+r+1;k++){if(k<0||j<0||k>=gw||j>=gh)continue;d=Math.hypot(k+.5-x,j+.5-y);
+i=(j*gw+k)*4;ch=L[i]<32?1.5:1;
+if(h){if(d>r)continue;f=(1-d/r)*.22*ch}else{f=r+.5-d;if(f<=0)continue;if(f>1)f=1;f*=.55}
+L[i+3]*=1-Math.min(1,f)}
+mark(x-r-1,y-r-1,x+r+1,y+r+1)}
+function wear(dist){var t=me.tool,g=me['g_'+t],rt=t==='grafit'?(.15+.85*g/7)/2600:t==='komur'?1/1300:1/900;
+me.wr[t]=Math.min(1,me.wr[t]+dist*rt);var q=Math.round(me.wr[t]*12);if(q!==lw){lw=q;if(me.onwear)me.onwear()}}
+me={tool:'grafit',g_grafit:3,g_komur:2,g_fuzen:1,press:1,pen:null,wr:{grafit:0,komur:0,fuzen:0},
+init:alloc,rs:function(){full=1},
+snap:function(){SN.push(L.slice());if(SN.length>10)SN.shift()},
+undo:function(){var s=SN.pop();if(s&&s.length===L.length){L.set(s);full=1}},
+sharpen:function(){if(me.wr[me.tool]!=null)me.wr[me.tool]=0;lw=-1},
+bg:function(g){g.save();g.setTransform(D,0,0,D,0,0);g.fillStyle=g.createPattern(KPAPER,'repeat');g.fillRect(0,0,W,H);g.restore()},
+start:function(x,y){me.snap();var t=me.tool;if(t==='dagit')grab(x,y,9);else if(TN[t])tip(x,y,0);else erase(x,y)},
 move:function(x,y,a,b){
-if(this.mode==='silgi'){
-cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.4)';
-cx.beginPath();cx.arc(x,y,13,0,6.3);cx.fill();cx.globalCompositeOperation='source-over';return;}
-var v=Math.hypot(x-a,y-b);cx.lineCap='round';
-for(var i=0;i<3;i++){
-cx.globalAlpha=rnd(.2,.5);cx.strokeStyle=col||'#2d2d30';cx.lineWidth=rnd(.5,v>20?1:1.6);
-cx.beginPath();cx.moveTo(a+rnd(-1.2,1.2),b+rnd(-1.2,1.2));cx.lineTo(x+rnd(-1.2,1.2),y+rnd(-1.2,1.2));cx.stroke();}
-cx.globalAlpha=1;cx.fillStyle='rgba(70,70,70,.28)';
-for(var j=0;j<5;j++)cx.fillRect(x+rnd(-9,9),y+rnd(-9,9),1,1);
-}}},
+var v=Math.hypot(x-a,y-b);if(v<.5)return false;
+var t=me.tool,st=t==='dagit'?1.5:.6,n=Math.ceil(v/st),i,qx,qy;
+for(i=1;i<=n;i++){qx=a+(x-a)*i/n;qy=b+(y-b)*i/n;
+if(TN[t])tip(qx,qy,v);else if(t==='dagit')smear(qx,qy);else erase(qx,qy)}
+if(TN[t])wear(v)},
+end:function(){F=null},
+tick:function(){
+if(!dirty&&!full)return;
+if(full){ox.putImageData(img,0,0);full=0}else ox.putImageData(img,0,0,dirty[0],dirty[1],dirty[2]-dirty[0]+1,dirty[3]-dirty[1]+1);
+dirty=null;
+cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingEnabled=true;cx.drawImage(off,0,0,gw*D,gh*D);cx.restore()}};
+return me},
 yagliboya:function(){
-var ci=0,dist=0,S=6,gw,gh,gr,gg,gb,ga,br=null,lc=null;
+var bz=[],snaps=[],SZ=[6,12,22],moved=0,sx=0,sy=0,me;
 function mix(a,b,t){return[0,1,2].map(function(i){return Math.round(Math.pow(Math.max(a[i],1),1-t)*Math.pow(Math.max(b[i],1),t))})}
-function cell(x,y){return(x<0||y<0||x>=W||y>=H)?-1:Math.floor(y/S)*gw+Math.floor(x/S)}
-function under(x,y){var i=cell(x,y);return i>=0&&ga[i]?[gr[i],gg[i],gb[i]]:null}
-function put(x,y,c){var i=cell(x,y);if(i<0)return;
-if(ga[i]){var m=mix([gr[i],gg[i],gb[i]],c,.7);gr[i]=m[0];gg[i]=m[1];gb[i]=m[2]}
-else{gr[i]=c[0];gg[i]=c[1];gb[i]=c[2];ga[i]=1}}
-function dip(){var c=rgb(col||PAL[ci]);br=[];
-for(var i=0;i<9;i++)br.push([0,1,2].map(function(k){return Math.max(0,Math.min(255,Math.round(c[k]+rnd(-18,18))))}))}
 function ln(a,b,x,y,ox,oy){cx.beginPath();cx.moveTo(a+ox,b+oy);cx.lineTo(x+ox,y+oy);cx.stroke()}
-return{init:function(){gw=Math.ceil(W/S);gh=Math.ceil(H/S);var n=gw*gh;
-gr=new Uint8Array(n);gg=new Uint8Array(n);gb=new Uint8Array(n);ga=new Uint8Array(n);br=null},
-move:function(x,y,a,b){
-var dx=x-a,dy=y-b,L=Math.hypot(dx,dy);if(L<2)return;
-if(!br||lc!==col){dip();lc=col}
-var nx=-dy/L,ny=dx/L,sp=1+Math.min(L/50,.5),i,o;
-cx.lineCap='round';
-for(i=0;i<9;i++){
-if(L>14&&Math.random()<.22)continue;
-o=(i-4)*3.3*sp+rnd(-1,1);
-var u=under(a+nx*o,b+ny*o);
-if(u)br[i]=mix(br[i],u,.28);
-var w=rnd(2.6,5),c=br[i];
-cx.lineWidth=w;
-cx.globalAlpha=.3;cx.strokeStyle='#000';ln(a,b,x,y,nx*o+1.2,ny*o+1.6);
-cx.globalAlpha=rnd(.78,.98);cx.strokeStyle='rgb('+c.join(',')+')';ln(a,b,x,y,nx*o,ny*o);
-cx.globalAlpha=.25;cx.lineWidth=w*.35;cx.strokeStyle='#fff';ln(a,b,x,y,nx*o-w*.25,ny*o-w*.25);
-put(a+nx*o,b+ny*o,c);put(x+nx*o,y+ny*o,c);
+function dip(){
+var sp=me.tool==='spatula',mx=me.tool==='karistir',R=SZ[me.size]*(sp?1.35:1),n=sp?Math.round(R*1.5):Math.max(7,Math.round(R*1.1)),c=rgb(me.col);
+me.R=R;bz=[];
+for(var i=0;i<n;i++)bz.push({o:-1+2*i/(n-1)+(sp?0:rnd(-.1,.1)),w:R*2/n*(sp?1.5:rnd(1.2,2)),l:mx?0:rnd(.8,1),
+c:mx?null:c.map(function(v){return Math.max(0,Math.min(255,Math.round(v+rnd(-12,12))))})});
 }
-cx.globalAlpha=1;dist+=L;
-if(!col&&dist>260){dist=0;ci=(ci+1)%PAL.length;dip()}
-}}},
+function seg(x,y,a,b){
+var dx=x-a,dy=y-b,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,R=me.R,sp=me.tool==='spatula',mx=me.tool==='karistir';
+var x0=Math.max(0,Math.floor((a-R-2)*D)),y0=Math.max(0,Math.floor((b-R-2)*D)),
+w=Math.min(cv.width,Math.ceil((a+R+2)*D))-x0,h=Math.min(cv.height,Math.ceil((b+R+2)*D))-y0,
+im=w>0&&h>0?cx.getImageData(x0,y0,w,h).data:null;
+function under(p,q){var i=Math.round(p*D)-x0,j=Math.round(q*D)-y0;if(!im||i<0||j<0||i>=w||j>=h)return null;var k=(j*w+i)*4;return im[k+3]>90?[im[k],im[k+1],im[k+2]]:null}
+cx.lineCap=sp?'square':'round';
+bz.forEach(function(s){
+var ox=nx*s.o*R,oy=ny*s.o*R,u=under(a+ox,b+oy);
+if(u)s.c=s.c?mix(s.c,u,mx?.35:sp?.1:.12+.3*(1-s.l)):u;
+if(!s.c||(!mx&&Math.random()>s.l*1.8+.04))return;
+var al=mx?.55:Math.min(1,.35+s.l),wd=s.w;
+cx.lineWidth=wd;
+if(!mx){cx.globalAlpha=.15*al;cx.strokeStyle='#000';ln(a,b,x,y,ox+.8,oy+1.2)}
+cx.globalAlpha=al;cx.strokeStyle='rgb('+s.c+')';ln(a,b,x,y,ox,oy);
+if(!mx){cx.globalAlpha=(sp?.28:.18)*al;cx.lineWidth=wd*.3;cx.strokeStyle='#fff';ln(a,b,x,y,ox-wd*.22,oy-wd*.28);
+s.l=Math.max(0,s.l-L/(sp?1600:700)*rnd(.6,1.4))}
+});
+if(sp){cx.lineWidth=1.2;cx.globalAlpha=.22;cx.strokeStyle='#000';ln(a,b,x,y,nx*R+.6,ny*R+.9);cx.globalAlpha=.35;cx.strokeStyle='#fff';ln(a,b,x,y,-nx*R,-ny*R)}
+cx.globalAlpha=1;
+}
+me={tool:'firca',size:1,col:'#cc2d2d',R:12,
+snap:function(){var s=document.createElement('canvas');s.width=cv.width;s.height=cv.height;s.getContext('2d').drawImage(cv,0,0);snaps.push(s);if(snaps.length>12)snaps.shift()},
+undo:function(){var s=snaps.pop();if(!s)return;cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(s,0,0);cx.restore()},
+bg:function(g){g.save();g.setTransform(D,0,0,D,0,0);g.fillStyle=g.createPattern(TILE,'repeat');g.fillRect(0,0,W,H);g.restore()},
+start:function(x,y){me.snap();dip();moved=0;sx=x;sy=y},
+move:function(x,y,a,b){
+var L=Math.hypot(x-a,y-b);if(L<1.5)return false;
+var n=Math.ceil(L/Math.max(3,me.R*.5)),pa=a,pb=b;
+for(var i=1;i<=n;i++){var qx=a+(x-a)*i/n,qy=b+(y-b)*i/n;seg(qx,qy,pa,pb);pa=qx;pb=qy}
+moved=1},
+end:function(){
+if(moved||me.tool==='karistir'||!bz.length)return;
+var c=bz[bz.length>>1].c,r=me.R*.8;
+cx.globalAlpha=.15;cx.fillStyle='#000';cx.beginPath();cx.arc(sx+.8,sy+1.2,r,0,6.3);cx.fill();
+cx.globalAlpha=.97;cx.fillStyle='rgb('+c+')';cx.beginPath();cx.arc(sx,sy,r,0,6.3);cx.fill();
+cx.globalAlpha=.3;cx.strokeStyle='#fff';cx.lineWidth=1.3;cx.beginPath();cx.arc(sx,sy,r*.6,3.4,5);cx.stroke();
+cx.globalAlpha=1;moved=1}};
+return me},
 pastel:function(){
-var ci=0,dist=0;
-return{move:function(x,y,a,b){
-var L=Math.hypot(x-a,y-b);if(L<1)return;
-var c=col||PAL[ci];cx.lineCap='round';
-cx.globalAlpha=.09;cx.strokeStyle=c;cx.lineWidth=24;cx.beginPath();cx.moveTo(a,b);cx.lineTo(x,y);cx.stroke();
-var n=Math.ceil(L/4);cx.fillStyle=c;
-for(var k=0;k<n;k++){var t=k/n,u=a+(x-a)*t,v=b+(y-b)*t;
-for(var i=0;i<12;i++){var r=rnd(0,16),an=rnd(0,6.3);cx.globalAlpha=rnd(.1,.4);cx.fillRect(u+Math.cos(an)*r,v+Math.sin(an)*r,rnd(1,2.6),rnd(1,2.6))}}
-cx.globalAlpha=1;dist+=L;if(!col&&dist>300){dist=0;ci=(ci+1)%PAL.length}
-}}},
-ebru:function(){
-var bs,bx,rp=[],P=['#23477a','#2a8c8c','#b5473c','#e4b84b','#f2ead8','#6b5b95'];
-function draw(){
-cx.clearRect(0,0,W,H);cx.drawImage(bs,0,0,W,H);
-rp.forEach(function(r){
-r.r+=1.6;r.a-=.014;
-cx.strokeStyle='rgba(255,255,255,'+Math.max(r.a,0)+')';cx.lineWidth=2;
-cx.beginPath();cx.arc(r.x,r.y,r.r,0,6.3);cx.stroke();
-cx.strokeStyle='rgba(50,80,100,'+Math.max(r.a*.5,0)+')';cx.lineWidth=1;
-cx.beginPath();cx.arc(r.x,r.y,r.r+3,0,6.3);cx.stroke();});
-rp=rp.filter(function(r){return r.a>0});
-}
-return{init:function(){
-bs=document.createElement('canvas');bs.width=cv.width;bs.height=cv.height;
-bx=bs.getContext('2d');bx.setTransform(D,0,0,D,0,0);
-bx.fillStyle='#e9eef0';bx.fillRect(0,0,W,H);
-for(var k=0;k<10;k++){
-var x=rnd(0,W),y=rnd(0,H),c=0;
-for(var r=64;r>3;r-=8){bx.fillStyle=(c++%2)?'#e9eef0':P[(k+(c>>1))%P.length];bx.beginPath();bx.arc(x,y,r,0,6.3);bx.fill();}}
-draw();},
+/* Boya katmanı piksel piksel tutulur (renk + örtme). Pastel çubuğu yalnızca kâğıdın yüksek
+   dişlerine tutunur; baskı arttıkça ve katman kalınlaştıkça çukurlara da iner.
+   Parmak ve peçete, altındaki boyayı alıp sürükler: çukurları doldurur, renkleri karıştırır. */
+var gw,gh,img,L,off,ox,dirty=null,full=1,SN=[],F=null,FR=0,me;
+var RS=[3,6,11],PR=[.25,.5,.8];
+function alloc(){gw=Math.ceil(W);gh=Math.ceil(H);off=document.createElement('canvas');off.width=gw;off.height=gh;ox=off.getContext('2d');img=ox.createImageData(gw,gh);L=img.data;full=1}
+function mark(a,b,c,d){a=Math.max(0,Math.floor(a));b=Math.max(0,Math.floor(b));c=Math.min(gw-1,Math.ceil(c));d=Math.min(gh-1,Math.ceil(d));if(c<a||d<b)return;
+if(!dirty)dirty=[a,b,c,d];else{if(a<dirty[0])dirty[0]=a;if(b<dirty[1])dirty[1]=b;if(c>dirty[2])dirty[2]=c;if(d>dirty[3])dirty[3]=d}}
+function th(k,j){return PPH[((j&255)<<8)|(k&255)]}
+function dep(i,c,a){var q=i*4,A=L[q+3]/255,na=A+a*(1-A);if(na<=0)return;var k=a/na;
+L[q]+=(c[0]-L[q])*k;L[q+1]+=(c[1]-L[q+1])*k;L[q+2]+=(c[2]-L[q+2])*k;L[q+3]=na*255}
+/* Kâğıt dişine tutunma: tepe yüksekliği eşiği aşarsa boya bırakır */
+function grip(k,j,P,amt){if(k<0||j<0||k>=gw||j>=gh)return;var i=j*gw+k,A=L[i*4+3]/255,T=.62-.38*P-A*.15+rnd(-.06,.06),ct=(th(k,j)-T)*4;
+if(ct<=0)return;if(ct>1)ct=1;dep(i,me.c,ct*amt)}
+function stick(x,y,v){
+var r=RS[me.size],P=PR[me.press],sp=Math.max(.5,1-v/90),j,k,q,dx,dy;
+for(j=Math.floor(y-r);j<=y+r;j++)for(k=Math.floor(x-r);k<=x+r;k++){dx=k+.5-x;dy=j+.5-y;q=(dx*dx+dy*dy)/(r*r);if(q>1)continue;
+grip(k,j,P,(.3+.5*P)*sp*(1-q*q))}
+if(Math.random()<.35){k=Math.floor(x+rnd(-2.2,2.2)*r);j=Math.floor(y+rnd(-2.2,2.2)*r);grip(k,j,P,rnd(.2,.5))}
+mark(x-r*2.3,y-r*2.3,x+r*2.3,y+r*2.3)}
+function side(x,y,ux,uy,v){
+var len=RS[me.size]*2.4,P=PR[me.press]*.85,sp=Math.max(.5,1-v/90),nx=-uy,ny=ux,t,f;
+for(t=-len;t<=len;t+=.7){f=1-Math.pow(t/len,6);grip(Math.floor(x+nx*t),Math.floor(y+ny*t),P,(.55+.45*P)*sp*f);grip(Math.floor(x+nx*t-ux),Math.floor(y+ny*t-uy),P,(.55+.45*P)*sp*f)}
+mark(x-len,y-len,x+len,y+len)}
+function grab(x,y,R){FR=R;var n=2*R+1,cx0=Math.round(x),cy0=Math.round(y),dx,dy,k,j,q,fi,A;F=new Float32Array(n*n*4);
+for(dy=-R;dy<=R;dy++)for(dx=-R;dx<=R;dx++){k=cx0+dx;j=cy0+dy;if(k<0||j<0||k>=gw||j>=gh)continue;q=(j*gw+k)*4;fi=((dy+R)*n+dx+R)*4;A=L[q+3]/255;
+F[fi]=L[q]*A;F[fi+1]=L[q+1]*A;F[fi+2]=L[q+2]*A;F[fi+3]=A}}
+function smear(x,y){
+var R=FR,n=2*R+1,cx0=Math.round(x),cy0=Math.round(y),tis=me.tool==='pecete',st=tis?.28:.32,dx,dy,ex,ey,k,j,q,f,i,fi,A,lr,lg,lb,nr,ng,nb,na;
+if(!F)return;
+for(dy=-R;dy<=R;dy++)for(dx=-R;dx<=R;dx++){q=(dx*dx+dy*dy)/(R*R);if(q>1)continue;k=cx0+dx;j=cy0+dy;if(k<0||j<0||k>=gw||j>=gh)continue;
+f=(tis?(1-Math.sqrt(q))*rnd(.7,1.1):1-q*q)*st;i=(j*gw+k)*4;
+ex=dx;ey=dy;if(tis){ex=Math.max(-R,Math.min(R,dx+Math.round(rnd(-2.5,2.5))));ey=Math.max(-R,Math.min(R,dy+Math.round(rnd(-2.5,2.5))))}fi=((ey+R)*n+ex+R)*4;
+A=L[i+3]/255;lr=L[i]*A;lg=L[i+1]*A;lb=L[i+2]*A;
+nr=lr+(F[fi]-lr)*f;ng=lg+(F[fi+1]-lg)*f;nb=lb+(F[fi+2]-lb)*f;na=A+(F[fi+3]-A)*f;
+F[fi]+=(lr-F[fi])*f;F[fi+1]+=(lg-F[fi+1])*f;F[fi+2]+=(lb-F[fi+2])*f;F[fi+3]+=(A-F[fi+3])*f;
+if(tis)na*=.998;
+if(na>.004){L[i]=nr/na;L[i+1]=ng/na;L[i+2]=nb/na;L[i+3]=na*255}else L[i+3]=0}
+mark(cx0-R,cy0-R,cx0+R,cy0+R)}
+function erase(x,y){var r=RS[me.size]*2,j,k,q,f,i;
+for(j=Math.floor(y-r);j<=y+r;j++)for(k=Math.floor(x-r);k<=x+r;k++){if(k<0||j<0||k>=gw||j>=gh)continue;q=((k-x)*(k-x)+(j-y)*(j-y))/(r*r);if(q>1)continue;
+f=(1-q)*.3;i=(j*gw+k)*4+3;L[i]*=1-f}
+mark(x-r,y-r,x+r,y+r)}
+me={tool:'uc',size:1,press:1,col:'#d43d3a',
+init:alloc,rs:function(){full=1},
+snap:function(){SN.push(L.slice());if(SN.length>10)SN.shift()},
+undo:function(){var s=SN.pop();if(s&&s.length===L.length){L.set(s);full=1}},
+bg:function(g){g.save();g.setTransform(D,0,0,D,0,0);g.fillStyle=g.createPattern(me.paper,'repeat');g.fillRect(0,0,W,H);g.restore()},
+start:function(x,y){me.snap();me.c=rgb(me.col);var t=me.tool;
+if(t==='parmak'||t==='pecete')grab(x,y,Math.round(RS[me.size]*(t==='pecete'?3.2:2)));
+else if(t==='uc')stick(x,y,0)},
 move:function(x,y,a,b){
-var dx=x-a,dy=y-b;if(Math.abs(dx)+Math.abs(dy)<1)return;
-var r=34;bx.save();bx.beginPath();bx.arc(x,y,r,0,6.3);bx.clip();
-bx.drawImage(bs,(x-r)*D,(y-r)*D,2*r*D,2*r*D,x-r+dx*.9,y-r+dy*.9,2*r,2*r);bx.restore();
-if(!RM)rp.push({x:x,y:y,r:4,a:.5});
-if(rp.length>14)rp.shift();
-draw();},
-tick:function(){if(rp.length)draw()}}}
+var v=Math.hypot(x-a,y-b);if(v<1)return false;
+var t=me.tool,st=t==='yan'?1.2:t==='uc'?Math.max(1,RS[me.size]*.35):2,n=Math.ceil(v/st),i,qx,qy;
+for(i=1;i<=n;i++){qx=a+(x-a)*i/n;qy=b+(y-b)*i/n;
+if(t==='uc')stick(qx,qy,v);else if(t==='yan')side(qx,qy,(x-a)/v,(y-b)/v,v);else if(t==='silgi')erase(qx,qy);else smear(qx,qy)}},
+end:function(){F=null},
+tick:function(){
+if(!dirty&&!full)return;
+if(full){ox.putImageData(img,0,0);full=0}else ox.putImageData(img,0,0,dirty[0],dirty[1],dirty[2]-dirty[0]+1,dirty[3]-dirty[1]+1);
+dirty=null;
+cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingEnabled=true;cx.drawImage(off,0,0,gw*D,gh*D);cx.restore()}};
+return me},
+ebru:function(){
+/* Her boya damlası, kenarı noktalardan oluşan bir şekildir.
+   Yeni damla düşünce eski boyalar dışa itilir: P' = C + (P-C)·√(1 + r²/|P-C|²) (boya karışmaz, yer açar).
+   Biz ve tarak geçtikleri yerdeki suyu sürükler; etki uzaklıkla azalır. */
+var dr=[],SN=[],q=[],rp=[],hold=null,last=null,acc=0,dirty=1,me;
+var SZ=[[6,22],[10,45],[16,80]],TS=[10,16,24],KITRE='#e3dbc4';
+function circ(x,y,r){var n=Math.max(24,Math.round(2*Math.PI*r/3)),o=[],i,a;for(i=0;i<n;i++){a=i/n*6.2832;o.push(x+Math.cos(a)*r,y+Math.sin(a)*r)}return o}
+function edge(c){return 'rgb('+rgb(c).map(function(v){return Math.round(v*.62)})+')'}
+function push(x,y,dd,skip){
+dr.forEach(function(d){if(d===skip)return;var o=d.p,i,dx,dy,l2,k;
+for(i=0;i<o.length;i+=2){dx=o[i]-x;dy=o[i+1]-y;l2=dx*dx+dy*dy;if(l2<1e-6)continue;k=Math.sqrt(1+dd/l2);o[i]=x+dx*k;o[i+1]=y+dy*k}})}
+function drop(x,y,r,c){push(x,y,r*r);var d={c:c,e:edge(c),p:circ(x,y,r),x:x,y:y,r:r};dr.push(d);refine();if(!RM)rp.push({x:x,y:y,r:r,a:.4});dirty=1;return d}
+function grow(d,r2){push(d.x,d.y,r2*r2-d.r*d.r,d);d.r=r2;d.p=circ(d.x,d.y,r2);dirty=1}
+/* n diş, aralık sp, etki yarıçapı c. Biz = tek dişli tarak. */
+function comb(ax,ay,bx,by,n,sp,c){
+var mx=bx-ax,my=by-ay,L=Math.hypot(mx,my);if(L<.01)return;mx/=L;my/=L;
+var nx=-my,ny=mx,h=(n-1)/2,reach=c*5,ext=h*sp+reach,
+x0=Math.min(ax,bx)-ext,x1=Math.max(ax,bx)+ext,y0=Math.min(ay,by)-ext,y1=Math.max(ay,by)+ext;
+dr.forEach(function(d){var o=d.p,i,X,Y,s,t,j,dp,da,dist,f;
+for(i=0;i<o.length;i+=2){X=o[i];Y=o[i+1];if(X<x0||X>x1||Y<y0||Y>y1)continue;
+s=(X-ax)*nx+(Y-ay)*ny;j=Math.round(s/(sp||1)+h);if(j<0)j=0;if(j>n-1)j=n-1;dp=s-(j-h)*sp;
+t=(X-ax)*mx+(Y-ay)*my;da=t<0?-t:t>L?t-L:0;
+dist=Math.sqrt(dp*dp+da*da);if(dist>reach)continue;f=.85*Math.exp(-dist/c);
+o[i]=X+mx*L*f;o[i+1]=Y+my*L*f}});
+dirty=1}
+/* Uzayan kenarlara nokta ekle; tamamen dışarı itilen boyaları at */
+function refine(){
+var m=40;
+for(var j=0;j<dr.length;j++){var o=dr[j].p,n=o.length,out=[],i,ax,ay,bx,by,l,k,c;if(n>14000)continue;
+for(i=0;i<n;i+=2){ax=o[i];ay=o[i+1];bx=o[(i+2)%n];by=o[(i+3)%n];out.push(ax,ay);
+if((ax<-m&&bx<-m)||(ax>W+m&&bx>W+m)||(ay<-m&&by<-m)||(ay>H+m&&by>H+m))continue;
+l=Math.hypot(bx-ax,by-ay);if(l>3){c=Math.min(10,Math.ceil(l/3));for(k=1;k<c;k++)out.push(ax+(bx-ax)*k/c,ay+(by-ay)*k/c)}}
+dr[j].p=out}
+dr=dr.filter(function(d){var o=d.p;for(var i=0;i<o.length;i+=2)if(o[i]>-m&&o[i]<W+m&&o[i+1]>-m&&o[i+1]<H+m)return true;return false})}
+function inks(g){dr.forEach(function(d){var o=d.p;g.beginPath();g.moveTo(o[0],o[1]);for(var i=2;i<o.length;i+=2)g.lineTo(o[i],o[i+1]);g.closePath();
+g.fillStyle=d.c;g.fill();g.globalAlpha=.28;g.lineWidth=.8;g.strokeStyle=d.e;g.stroke();g.globalAlpha=1})}
+function render(){
+cx.fillStyle=KITRE;cx.fillRect(0,0,W,H);
+inks(cx);
+rp.forEach(function(r){r.r+=1.1;r.a-=.01;cx.strokeStyle='rgba(255,255,255,'+Math.max(r.a,0)+')';cx.lineWidth=1.5;cx.beginPath();cx.arc(r.x,r.y,r.r,0,6.3);cx.stroke()});
+rp=rp.filter(function(r){return r.a>0});
+var g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,'rgba(255,255,255,.13)');g.addColorStop(.3,'rgba(255,255,255,0)');g.addColorStop(.75,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.07)');
+cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+function sprinkle(x,y){var k=[.7,1,1.6][me.size],n=3+Math.floor(Math.random()*3);
+for(var i=0;i<n;i++){var a=rnd(0,6.3),d=Math.sqrt(Math.random())*45*k;drop(x+Math.cos(a)*d,y+Math.sin(a)*d,rnd(3,9)*k,me.col)}}
+me={tool:'damla',size:1,col:'#22396b',busy:0,
+init:function(){dr=[];q=[];rp=[];hold=null;dirty=1},rs:function(){dirty=1},
+snap:function(){SN.push(dr.map(function(d){return{c:d.c,e:d.e,x:d.x,y:d.y,r:d.r,p:d.p.slice()}}));if(SN.length>10)SN.shift()},
+undo:function(){var o=SN.pop();if(!o)return;dr=o;q=[];dirty=1},
+start:function(x,y){if(me.busy)return;me.snap();last=[x,y];acc=0;
+if(me.tool==='damla')hold=drop(x,y,SZ[me.size][0],me.col);
+else if(me.tool==='serp')sprinkle(x,y)},
+move:function(x,y,a,b){if(me.busy)return;var L=Math.hypot(x-a,y-b);if(L<1)return false;var t=me.tool;
+if(t==='biz')comb(a,b,x,y,1,0,6);
+else if(t==='tarak')comb(a,b,x,y,7,TS[me.size],5);
+else if(t==='serp'){acc+=L;if(acc>18){acc=0;sprinkle(x,y)}}
+else if(t==='damla'&&hold&&Math.hypot(x-hold.x,y-hold.y)>hold.r*1.4+6)hold=drop(x,y,SZ[me.size][0],me.col);
+if(t==='biz'||t==='tarak')refine()},
+end:function(){hold=null},
+/* Hazır hareketler: adım adım, birkaç karede bir oynatılır */
+zemin:function(){me.snap();var c=me.col,n=Math.round(W*H/2400);for(var i=0;i<n;i++)q.push(function(){drop(rnd(-10,W+10),rnd(-10,H+10),rnd(14,26),c)})},
+gelgit:function(){me.snap();var dir=1,y,x;for(y=14;y<H;y+=28){(function(y,dir){for(x=0;x<W;x+=8)(function(x){q.push(function(){var a=dir>0?x:W-x;comb(a,y,a+8*dir,y,1,0,6)})})(x)})(y,dir);dir=-dir}},
+tarakcek:function(){me.snap();var n=Math.ceil(H/16)+2;for(var x=0;x<W;x+=8)(function(x){q.push(function(){comb(x,H/2,x+8,H/2,n,16,5)})})(x)},
+/* Kâğıda baskı: ayna görüntüsü, kâğıt dokusu, birkaç hava kabarcığı */
+print:function(){
+var c=document.createElement('canvas');c.width=Math.round(W*D);c.height=Math.round(H*D);var g=c.getContext('2d'),i,r;
+g.setTransform(-D,0,0,D,W*D,0);g.fillStyle='#f6f1e4';g.fillRect(0,0,W,H);inks(g);
+g.setTransform(D,0,0,D,0,0);paper();
+g.globalCompositeOperation='multiply';g.globalAlpha=.7;g.fillStyle=g.createPattern(PAPER,'repeat');g.fillRect(0,0,W,H);
+g.globalAlpha=1;g.globalCompositeOperation='source-over';
+for(i=0;i<5;i++){var x=rnd(0,W),y=rnd(0,H);r=rnd(40,120);var gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.07)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+for(i=0;i<Math.round(rnd(4,10));i++){g.fillStyle='rgba(246,241,228,.85)';g.beginPath();g.arc(rnd(0,W),rnd(0,H),rnd(.8,2.6),0,6.3);g.fill()}
+return c},
+wipe:function(){dr=[];q=[];if(!RM)rp.push({x:W/2,y:H/2,r:10,a:.35});dirty=1},
+tick:function(){
+var n=0,o;
+if(hold){var mr=SZ[me.size][1];if(hold.r<mr-.2){grow(hold,Math.min(mr,hold.r+(mr-hold.r)*.035+.15));n=1}}
+while(q.length&&n<14){o=q.shift();o();n++}
+if(n)refine();
+if(rp.length)dirty=1;
+if(dirty){dirty=0;render()}}};
+return me}
 };
 
+var EBP=[];
 function loop(){if(!fx)return;if(fx.tick)fx.tick();raf=requestAnimationFrame(loop)}
-function stop(){cancelAnimationFrame(raf);fx=null;px=null;removeEventListener('resize',fit)}
+function stop(){cancelAnimationFrame(raf);fx=null;px=null;removeEventListener('resize',fit);removeEventListener('keydown',kz)}
+function mkHist(){var S=[];return{
+snap:function(){var s=document.createElement('canvas');s.width=cv.width;s.height=cv.height;s.getContext('2d').drawImage(cv,0,0);S.push(s);if(S.length>12)S.shift()},
+undo:function(){var s=S.pop();if(!s)return;cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(s,0,0);cx.restore()}}}
+function kz(e){if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')&&fx&&fx.undo){e.preventDefault();fx.undo()}}
 
 function atelier(t){
-var el=$('#at');col=null;PAL=t.pal||[];
-el.innerHTML='<div class="stage'+(t.dk?' dk':'')+'" style="--sb:'+t.sb+';--sc:'+t.sc+'"><canvas id="cv" aria-label="'+t.ad+' çizim alanı"></canvas>'
-+'<div class="tools"><button id="clr">Temizle</button>'+(t.id==='karakalem'?'<button id="alt">Silgiye geç</button>':'')+'</div>'
-+'<p class="hint">Fareye basılı tutarak boya, bırakınca boya durur. Telefonda parmağınla boya; kaydırmak için sahnenin dışına dokun.'+(PAL.length?' Aşağıdan bir renk seç, tek renkle boya.':'')+'</p>'
+var el=$('#at'),oil=t.id==='yagliboya',wc=t.id==='suluboya',ps=t.id==='pastel',eb=t.id==='ebru',kk=!!t.kal;if(kk)kpaper();var MAT=kk?{grafit:t.kal,komur:t.kom,fuzen:t.fuz}:null;if(wc)paper();var ptl=ps?ppaper(t.kag[0][1]):null;col=null;PAL=t.pal||[];ready=0;
+function chip(g,v,x,on,ti){return '<button class="chip" data-g="'+g+'" data-v="'+v+'" aria-pressed="'+!!on+'"'+(ti?' title="'+ti+'"':'')+'>'+x+'</button>'}
+var acts='<div class="grp"><button class="chip" id="und" title="Ctrl+Z">Geri al</button><button class="chip" id="clr">Temizle</button><button class="chip" id="sav">Kaydet</button></div>';
+function tubes(){return '<div class="grp" role="group" aria-label="Boyalar"><span>Renk</span>'+t.tub.map(function(c,i){return '<button class="sw'+(i===t.def?' on':'')+'" data-c="'+c[1]+'" data-n="'+c[0]+'" style="background:'+c[1]+'" title="'+c[0]+'" aria-label="'+c[0]+'"></button>'}).join('')+'<em id="cn">'+t.tub[t.def][0]+'</em></div>'}
+function gd(m,i){return MAT[m][i][0]+' · '+MAT[m][i][7]}
+function dgrp(m,def,on){return '<div class="grp" role="group" aria-label="'+(m==='fuzen'?'Çubuk kalınlığı':'Derece')+'" data-m="'+m+'"'+(on?'':' hidden')+'><span>'+(m==='fuzen'?'Çubuk':'Derece')+'</span>'+MAT[m].map(function(k,i){return chip('g_'+m,i,'<i class="tn" style="background:'+k[1]+'"></i>'+k[0],i===def,gd(m,i))}).join('')+'</div>'}
+var bar=kk?'<div class="bar" role="toolbar" aria-label="Karakalem araçları">'
++'<div class="grp" role="group" aria-label="Kalem"><span>Kalem</span>'+chip('tool','grafit','Kurşun kalem',1,'Grafit: parlak gri iz')+chip('tool','komur','Kömür kalem',0,'Mat, sıcak siyah iz')+chip('tool','fuzen','Füzen',0,'Yatırılmış kömür çubuk: geniş, yumuşak darbe')+'</div>'
++dgrp('grafit',3,1)+dgrp('komur',2)+dgrp('fuzen',1)+'<em id="cn">'+gd('grafit',3)+'</em>'
++'<div class="grp" role="group" aria-label="Baskı"><span>Baskı</span>'+chip('press',0,'Hafif',0,'Açık ton, kâğıt dokusu görünür')+chip('press',1,'Orta',1)+chip('press',2,'Sert',0,'Koyu ton, dişler dolar')+'</div>'
++'<div class="grp" role="group" aria-label="Düzeltme"><span>Düzelt</span>'+chip('tool','dagit','Dağıtıcı',0,'Kâğıt kalem: tonu yayar, yumuşatır')+chip('tool','hamur','Hamur silgi',0,'Yumuşak kaldırır, ışık açar')+chip('tool','plastik','Plastik silgi',0,'Keskin kenarla siler')+'</div>'
++'<div class="grp"><button class="chip" id="acm" title="Kalemi açacakla sivrilt">Kalemi aç</button><button class="chip" id="und" title="Ctrl+Z">Geri al</button><button class="chip" id="clr">Temizle</button><button class="chip" id="sav">Kaydet</button></div></div>':oil?'<div class="bar" role="toolbar" aria-label="Yağlıboya araçları">'
++'<div class="grp" role="group" aria-label="Araç"><span>Araç</span>'+chip('tool','firca','Fırça',1)+chip('tool','spatula','Spatula')+chip('tool','karistir','Karıştırıcı')+'</div>'
++'<div class="grp" role="group" aria-label="Kalınlık"><span>Kalınlık</span>'+chip('size',0,'İnce')+chip('size',1,'Orta',1)+chip('size',2,'Kalın')+'</div>'
++tubes()+acts+'</div>':wc?'<div class="bar" role="toolbar" aria-label="Suluboya araçları">'
++'<div class="grp" role="group" aria-label="Araç"><span>Araç</span>'+chip('tool','firca','Fırça',1,'Boyalı fırça')+chip('tool','su','Temiz su',0,'Kâğıdı ıslatır, kuru boyayı biraz çözer')+chip('tool','pecete','Peçete',0,'Islak boyayı emer, açık alan açar')+'</div>'
++'<div class="grp" role="group" aria-label="Su miktarı"><span>Su</span>'+chip('water',0,'Az',0,'Keskin kenar, kuru fırça dokusu')+chip('water',1,'Orta',1)+chip('water',2,'Çok',0,'Açık renk, geniş yayılma')+'</div>'
++'<div class="grp" role="group" aria-label="Fırça kalınlığı"><span>Fırça</span>'+chip('size',0,'İnce')+chip('size',1,'Orta',1)+chip('size',2,'Kalın')+'</div>'
++tubes()+'<div class="grp"><button class="chip" id="kur" title="Saç kurutma makinesi gibi: tüm ıslak boyayı hemen kurutur">Kurut</button><button class="chip" id="und" title="Ctrl+Z">Geri al</button><button class="chip" id="clr">Temizle</button><button class="chip" id="sav">Kaydet</button></div></div>':ps?'<div class="bar" role="toolbar" aria-label="Pastel araçları">'
++'<div class="grp" role="group" aria-label="Araç"><span>Araç</span>'+chip('tool','uc','Pastel ucu',1,'Çubuğun ucuyla çizgi')+chip('tool','yan','Yatırarak',0,'Çubuğu yatırıp geniş alan boya')+chip('tool','parmak','Parmakla yay',0,'Boyayı sürükler, boşlukları doldurur')+chip('tool','pecete','Peçeteyle yay',0,'Geniş ve yumuşak yayar, biraz boya alır')+chip('tool','silgi','Hamur silgi')+'</div>'
++'<div class="grp" role="group" aria-label="Baskı"><span>Baskı</span>'+chip('press',0,'Hafif',0,'Yalnızca kâğıdın tepelerine değer')+chip('press',1,'Orta',1)+chip('press',2,'Sert',0,'Kâğıdın çukurlarına da işler')+'</div>'
++'<div class="grp" role="group" aria-label="Kalınlık"><span>Kalınlık</span>'+chip('size',0,'İnce')+chip('size',1,'Orta',1)+chip('size',2,'Kalın')+'</div>'
++'<div class="grp" role="group" aria-label="Kâğıt rengi"><span>Kâğıt</span>'+t.kag.map(function(k,i){return '<button class="pk'+(i?'':' on')+'" data-i="'+i+'" style="background:'+k[1]+'" title="'+k[0]+' kâğıt" aria-label="'+k[0]+' kâğıt"></button>'}).join('')+'</div>'
++tubes()+acts+'</div>':eb?'<div class="bar" role="toolbar" aria-label="Ebru araçları">'
++'<div class="grp" role="group" aria-label="Araç"><span>Araç</span>'+chip('tool','damla','Damlat',1,'Basılı tuttukça damla büyür')+chip('tool','serp','Fırçayla serp',0,'Fırçayı silker gibi küçük damlalar serper')+chip('tool','biz','Biz',0,'İnce çubukla boyaları çek')+chip('tool','tarak','Tarak',0,'Sık dişlerle boyaları tara')+'</div>'
++'<div class="grp" role="group" aria-label="Boyut"><span>Boyut</span>'+chip('size',0,'Küçük')+chip('size',1,'Orta',1)+chip('size',2,'Büyük')+'</div>'
++'<div class="grp" role="group" aria-label="Hazır hareketler"><span>Desen</span><button class="chip" id="zem" title="Battal ebru: tekneyi seçili renkle kapla">Zemin at</button><button class="chip" id="gel" title="Bizle sağa sola giderek çekilir">Gelgit</button><button class="chip" id="tcek" title="Tarağı tekne boyunca çek">Tarak çek</button></div>'
++tubes()+'<div class="grp"><button class="chip pr" id="bas">Kâğıdı bas</button><button class="chip" id="und" title="Ctrl+Z">Geri al</button><button class="chip" id="clr">Suyu temizle</button><button class="chip" id="sav">Kaydet</button></div></div>':'';
+el.innerHTML=bar+'<div class="stage'+(eb?' eb':'')+(kk?' wc ps kk':'')+(t.dk?' dk':'')+(wc?' wc':'')+(ps?' wc ps':'')+'" style="--sb:'+t.sb+';--sc:'+t.sc+(oil?';background-image:url('+TILE.toDataURL()+')':wc?';background-image:url('+PAPER.toDataURL()+')':ps?';background-image:url('+ptl.toDataURL()+')':kk?';background-image:url('+KPAPER.toDataURL()+')':'')+'">'+(eb?'<div class="tekne"><div class="su"><canvas id="cv" aria-label="Ebru teknesi"></canvas></div></div>':'<canvas id="cv" aria-label="'+t.ad+' çizim alanı"></canvas>')
++(oil||kk||wc||ps||eb?'':'<div class="tools"><button id="clr">Temizle</button><button id="sav">Kaydet</button></div>')
++'<p class="hint">'+(eb?'Damlat: basılı tuttukça damla büyür. Biz ve tarakla boyaları çek. Bitince Kâğıdı bas.':ps?'Pastel kâğıdın pürüzlerine tutunur; hafif bastırınca kâğıdın dokusu görünür. Parmakla ya da peçeteyle yayarak boşlukları doldur ve renkleri karıştır.':wc?'Fırçayla boya. Islak boya kâğıtta kendiliğinden yayılır, kururken kenarları koyulaşır. Islak alana başka renk değdirirsen renkler birbirine akar.':kk?'Kalem elinde. Basılı tutup çiz: H kalemler sert ve açık, B kalemler yumuşak ve koyu, kömür mat siyah iz bırakır. Uç çizdikçe körelir; Kalemi aç ile sivrilt.':oil?'Basılı tutup sürükle. Her yeni darbede fırça boyaya yeniden batar. Islak boyanın üstünden geçersen renkler tuvalde karışır.':'Fareye basılı tutarak boya, bırakınca boya durur. Telefonda parmağınla boya; kaydırmak için sahnenin dışına dokun.'+(PAL.length?' Aşağıdan bir renk seç, tek renkle boya.':''))+'</p>'
 +(PAL.length?'<div class="pal" role="group" aria-label="Renk seç"><button class="sw on" data-c="" title="Karışık" aria-label="Karışık renkler"></button>'+PAL.map(function(c,i){return '<button class="sw" data-c="'+c+'" style="background:'+c+'" aria-label="Renk '+(i+1)+'"></button>'}).join('')+'</div>':'')
-+'</div><div class="wrap at"><h1>'+t.ad+'</h1><p class="lead">'+t.d+'</p><ol>'+t.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="ip">'+t.i+'</p></div>';
-cv=$('#cv');cx=cv.getContext('2d');
-fx=FX[t.id]();fit();
-addEventListener('resize',fit);
-var dn=false;
++'</div>'+(eb?'<div class="wrap ipw" id="ipler" hidden><h3>Kuruma ipi</h3><p class="lead">Bastığın ebrular burada kurur. Birine tıklarsan bilgisayarına indirilir.</p><div class="rope" id="rope"></div></div>':'')+'<div class="wrap at"><h1>'+t.ad+'</h1><p class="lead">'+t.d+'</p><ol>'+t.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="ip">'+t.i+'</p>'
++(kk?'<h3>Kalem dereceleri</h3><p>Kalemin üstündeki harf ve sayı, grafit ucun sertliğini gösterir. <b>H</b> (İngilizce <i>hard</i>, sert) kalemler açık ve ince, <b>B</b> (<i>black</i>, siyah) kalemler yumuşak ve koyu iz bırakır. <b>HB</b> tam ortadadır. Sayı büyüdükçe özellik artar: 6H çok açık, 8B çok koyudur.</p>'
++'<div class="scale">'+t.kal.map(function(k){return '<div style="--k:'+k[1]+'"><b>'+k[0]+'</b></div>'}).join('')+'</div><div class="scl"><span>← Sert, açık</span><span>Yumuşak, koyu →</span></div>'
++'<h3>Malzemeler</h3><dl class="gl"><dt>Kurşun kalem</dt><dd>İçindeki grafit ile kil karışımıdır; kil arttıkça kalem sertleşir (H). Grafit parlak, soğuk bir gri bırakır; en yumuşak kalem bile tam siyah olmaz.</dd><dt>Kömür kalem</dt><dd>Sıkıştırılmış kömür tozudur. Grafitten çok daha koyu ve mattır, parlamaz. Kâğıdın dişlerine takılır, taneli bir doku ve çevresine toz bırakır.</dd><dt>Füzen</dt><dd>Yanmış söğüt dalından yapılan kömür çubuktur. Çok yumuşaktır; kolay dağılır ve kolay silinir. Geniş alanları hızlıca tonlamak için kullanılır.</dd><dt>Baskı</dt><dd>Hafif bastırınca yalnızca kâğıdın tepeleri boyanır ve doku görünür. Sert bastırınca çukurlar da dolar, ton koyulaşır.</dd><dt>Uç</dt><dd>Kalem çizdikçe ucu körelir, çizgi kalınlaşır ve yumuşar. Yumuşak kalemler ve kömür daha çabuk körelir. İnce ayrıntı için kalemi aç.</dd><dt>Dağıtıcı</dt><dd>Sıkıca sarılmış kâğıttan yapılır. Tonu yayar, dişlerin arasını doldurur. Kömür grafitten daha kolay dağılır.</dd><dt>Hamur silgi</dt><dd>Yoğrulabilen yumuşak silgi. Kâğıdı yıpratmadan tonu kaldırır, ışık açmak için kullanılır.</dd><dt>Plastik silgi</dt><dd>Daha sert siler, keskin kenarlı beyaz alanlar açar.</dd></dl>':'')
++(eb?'<h3>Ebru malzemeleri</h3><dl class="gl"><dt>Tekne</dt><dd>Ebrunun yapıldığı sığ tepsi. İçine kitreli su konur.</dd><dt>Kitre</dt><dd>Geven bitkisinden elde edilen zamk. Suyu koyulaştırır, böylece boya batmadan yüzeyde kalır.</dd><dt>Öd</dt><dd>Sığır ödü. Boyaya birkaç damla katılır, boyanın suyun üstünde açılıp yayılmasını sağlar.</dd><dt>Boyalar</dt><dd>Suda çözünmeyen doğal toprak boyalardır. Bir damla düşünce önceki boyaları iter, onlarla karışmaz.</dd><dt>Fırça</dt><dd>Gül dalına bağlanan at kılından yapılır. Boya fırçayla silkelenerek serpilir.</dd><dt>Biz</dt><dd>İnce, sivri bir çubuk. Boyaları çekerek desen yapılır.</dd><dt>Tarak</dt><dd>Dişleri sıra sıra dizilmiş bir alet. Taraklı ebruda kullanılır.</dd></dl>'
++'<h3>Ebru çeşitleri</h3><dl class="gl"><dt>Battal</dt><dd>Boyaların serpilip hiç çekilmeden basıldığı en temel ebru. Diğer ebruların zemini olur.</dd><dt>Gelgit</dt><dd>Battal zeminin üstünden bizle sağa sola gidip gelerek yapılır.</dd><dt>Taraklı</dt><dd>Gelgitin üstünden tarak çekilerek yapılır.</dd><dt>Şal</dt><dd>Gelgitin üstünden biz kıvrılarak çekilir, şal kumaşına benzer desen çıkar.</dd><dt>Hatip</dt><dd>Damlaların iç içe damlatılıp bizle şekillendirilmesiyle yapılan süslemeler.</dd><dt>Çiçekli</dt><dd>Lale, karanfil, gül gibi çiçekler damla ve bizle çizilir.</dd></dl>'
++'<p class="ip">Kâğıt suya yüzü aşağı gelecek şekilde yatırıldığı için kâğıttaki desen, teknedekinin <b>ayna görüntüsüdür</b>. Türk ebru sanatı 2014 yılında UNESCO İnsanlığın Somut Olmayan Kültürel Mirası listesine alındı.</p>':'')
++(ps?'<h3>Pastel teknikleri</h3><dl class="gl"><dt>Kâğıt dişi</dt><dd>Pastel kâğıdının yüzeyi pürüzlüdür. Toz boya bu pürüzlerin tepelerine tutunur, çukurlarda kâğıdın rengi görünür.</dd><dt>Hafif ve sert baskı</dt><dd>Hafif bastırırsan yalnızca tepelere boya değer, dokulu bir iz kalır. Sert bastırırsan boya çukurlara da işler.</dd><dt>Yatırarak boyama</dt><dd>Çubuğu yan yatırıp sürersen geniş alanları hızlıca, taneli bir dokuyla boyarsın.</dd><dt>Parmakla yayma</dt><dd>Parmağınla sürttüğünde toz boya çukurlara dolar, renkler birbirine karışır ve yüzey pürüzsüzleşir.</dd><dt>Peçeteyle yayma</dt><dd>Peçete daha geniş ve yumuşak yayar, biraz da boya alır. Gökyüzü ve sis gibi yumuşak geçişler için idealdir.</dd><dt>Katmanlama</dt><dd>Yayılmış bir alanın üstüne hafifçe yeni renk ekle. İki renk dokunun arasından birlikte görünür.</dd><dt>Renkli kâğıt</dt><dd>Pastel genellikle renkli kâğıda yapılır. Koyu kâğıtta açık renkler parlar.</dd><dt>Sabitleme</dt><dd>Biten resme fiksatif sıkılır, böylece toz boya dökülmez.</dd></dl>':'')
++(wc?'<h3>Suluboya teknikleri</h3><dl class="gl"><dt>Islak üstüne ıslak</dt><dd>Kâğıdı önce temiz suyla ıslat, sonra boyayı değdir. Boya yumuşak kenarlarla kendiliğinden yayılır.</dd><dt>Kuru üstüne ıslak</dt><dd>Kuru kâğıda boya sür. Kenarlar keskin ve net olur.</dd><dt>Kuru fırça</dt><dd>Çok az suyla boya. Fırça kâğıdın pürüzlerine takılır, dokulu bir iz kalır.</dd><dt>Katman (lavi)</dt><dd>Kuruyan rengin üstüne ince bir renk daha sür. Suluboya şeffaf olduğu için alttaki renk görünür ve iki renk göz önünde karışır.</dd><dt>Peçeteyle açma</dt><dd>Islak boyaya kuru peçete bastır. Boya emilir, açık bir alan kalır. Bulut yapmak için idealdir.</dd><dt>Kenar koyulaşması</dt><dd>Su kururken boyayı kenarlara taşır. Bu yüzden kuruyan lekelerin kenarı daha koyu olur.</dd><dt>Tanecik (granülasyon)</dt><dd>Kuruyan boya kâğıdın çukurlarına çöker, yüzeyde ince bir benek dokusu oluşur.</dd></dl>':'')
++(t.g?'<h3>Atölye görevleri</h3><ol>'+t.g.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>':'')+'</div>';
+cv=$('#cv');cx=cv.getContext('2d',oil?{willReadFrequently:true}:undefined);
+fx=FX[t.id]();
+if(oil||wc||ps||eb)fx.col=t.tub[t.def][1];
+if(ps)fx.paper=ptl;
+if(kk)fx.M=MAT;
+fit();
+addEventListener('resize',fit);addEventListener('keydown',kz);
+var dn=false,hint=el.querySelector('.hint');
 function pt(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-cv.addEventListener('pointerdown',function(e){dn=true;var q=pt(e);px=q[0];py=q[1];try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-cv.addEventListener('pointermove',function(e){if(!dn||!fx)return;var q=pt(e);fx.move(q[0],q[1],px,py);px=q[0];py=q[1]});
-function up(){dn=false;px=null;if(fx&&fx.end)fx.end()}
+cv.addEventListener('pointerdown',function(e){dn=true;var q=pt(e);px=q[0];py=q[1];hint.classList.add('off');if(fx.start)fx.start(px,py);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',function(e){if(!dn||!fx)return;var es=e.getCoalescedEvents&&e.getCoalescedEvents();if(!es||!es.length)es=[e];
+es.forEach(function(v){var q=pt(v);if(fx.move(q[0],q[1],px,py)!==false){px=q[0];py=q[1]}})});
+function up(){if(!dn)return;dn=false;px=null;if(fx&&fx.end)fx.end()}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-$('#clr').onclick=function(){cx.clearRect(0,0,W,H);if(fx.init)fx.init()};
-var alt=$('#alt');
-if(alt)alt.onclick=function(){fx.mode=fx.mode==='silgi'?'kalem':'silgi';alt.textContent=fx.mode==='silgi'?'Kaleme geç':'Silgiye geç'};
+$('#clr').onclick=function(){if(fx.snap)fx.snap();cx.clearRect(0,0,W,H);if(fx.init)fx.init()};
+$('#sav').onclick=function(){
+var e=document.createElement('canvas');e.width=cv.width;e.height=cv.height;var g=e.getContext('2d');
+if(fx.bg)fx.bg(g);else{g.fillStyle=t.sb;g.fillRect(0,0,e.width,e.height)}
+if(fx.blend)g.globalCompositeOperation=fx.blend;
+g.drawImage(cv,0,0);
+var a=document.createElement('a');a.download=t.id+'-calismam.png';a.href=e.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()};
+var pks=el.querySelectorAll('.pk'),stg=el.querySelector('.stage');
+[].forEach.call(pks,function(b){b.onclick=function(){var k=t.kag[+b.dataset.i];fx.paper=ppaper(k[1]);stg.style.backgroundImage='url('+fx.paper.toDataURL()+')';stg.style.setProperty('--sc',k[2]);[].forEach.call(pks,function(x){x.classList.toggle('on',x===b)})}});
+if(eb){
+var tk=el.querySelector('.tekne');
+function dl(u){var a=document.createElement('a');a.download='ebru-'+Date.now()+'.png';a.href=u;document.body.appendChild(a);a.click();a.remove()}
+function rope(){var r=$('#rope');$('#ipler').hidden=!EBP.length;
+r.innerHTML=EBP.map(function(u,i){return '<a class="asili" href="'+u+'" download="ebru-'+(EBP.length-i)+'.png" style="--r:'+((i*37%7)-3)*.8+'deg"><img src="'+u+'" alt="Basılmış ebru '+(EBP.length-i)+'"></a>'}).join('')}
+rope();
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function an(e,k,o){var a=e.animate(k,Object.assign({fill:'forwards',easing:'cubic-bezier(.45,.05,.3,1)'},o));return a.finished||wait(o.duration)}
+function result(u){
+var so=document.createElement('div');so.className='sonuc';
+so.innerHTML='<figure><img src="'+u+'" alt="Basılan ebru"><figcaption>Ebrun hazır! Kâğıttaki desen, teknedekinin ayna görüntüsüdür.</figcaption></figure><div class="sb"><button class="chip pr" data-a="as">Kuruma ipine as</button><button class="chip" data-a="kay">Kaydet</button><button class="chip" data-a="don">Tekneye dön</button></div>';
+stg.appendChild(so);
+so.onclick=function(e){var a=e.target.getAttribute('data-a');if(!a)return;
+if(a==='kay'){dl(u);return}
+if(a==='as'){EBP.unshift(u);rope()}
+so.remove();fx.busy=0}}
+$('#bas').onclick=function(){
+if(fx.busy)return;fx.busy=1;
+var pc=fx.print(),u=pc.toDataURL('image/png');
+if(RM||!tk.animate){fx.snap();fx.wipe();result(u);return}
+var kg=document.createElement('div');kg.className='kg';
+kg.innerHTML='<div class="ar"><img src="'+u+'" alt=""></div><div class="on"><img src="'+u+'" alt=""></div>';
+stg.classList.add('p3');tk.appendChild(kg);
+wait(950)
+.then(function(){return an(kg,[{transform:'translateZ(260px) rotateX(-10deg)',opacity:0},{transform:'translateZ(140px) rotateX(-28deg)',opacity:1,offset:.35},{transform:'translateZ(3px) rotateX(-38deg)',opacity:1,offset:.65},{transform:'translateZ(1px) rotateX(0deg)',opacity:1}],{duration:1900})})
+.then(function(){return an(kg.querySelector('.ar img'),[{opacity:0},{opacity:.4}],{duration:1000})})
+.then(function(){fx.snap();fx.wipe();return wait(300)})
+.then(function(){return an(kg,[{transform:'translateZ(1px) rotateX(0deg)',opacity:1},{transform:'translateZ(60px) rotateX(-70deg)',opacity:1,offset:.5},{transform:'translateZ(320px) rotateX(-95deg)',opacity:1,offset:.85},{transform:'translateZ(420px) rotateX(-100deg)',opacity:0}],{duration:1800})})
+.then(function(){kg.remove();stg.classList.remove('p3');return wait(500)})
+.then(function(){result(u)})};
+$('#zem').onclick=function(){fx.zemin()};$('#gel').onclick=function(){fx.gelgit()};$('#tcek').onclick=function(){fx.tarakcek()};
+}
+/* ---- Elde tutulan kalem: imlecin yerine geçer, gölgesi kâğıda bastırınca yaklaşır ---- */
+var klDraw=null;
+if(kk){
+var kl=document.createElement('div'),kd=null,lean=0,lx=null,kx=0,ky=0;kl.className='kl';kl.hidden=true;kl.setAttribute('aria-hidden','true');stg.appendChild(kl);
+klDraw=function(){var t=fx.tool,k={grafit:'kalem',komur:'komur',fuzen:'fuzen',dagit:'dagit',hamur:'hamur',plastik:'plastik'}[t],
+lab=t==='grafit'?MAT.grafit[fx.g_grafit][0]:t==='komur'?'KÖMÜR '+MAT.komur[fx.g_komur][0]:'',
+d=tsvg(k,lab,fx.wr[t]||0),st='position:absolute;left:0;top:'+(-d[2]/2)+'px;transform-origin:0 '+(d[2]/2)+'px;';
+kd=d;kl.innerHTML='<div class="gol" style="'+st+'">'+d[0]+'</div><div class="ob" style="'+st+'">'+d[0]+'</div>';place()};
+function place(){if(!kd)return;var a=kd[3]+lean,o=dn?[3,4]:[15,17];
+kl.style.transform='translate('+kx+'px,'+ky+'px)';
+kl.firstChild.style.transform='translate('+o[0]+'px,'+o[1]+'px) rotate('+a+'deg)';
+kl.lastChild.style.transform='rotate('+a+'deg)'+(dn?' scale(.985)':'')}
+function track(e){var q=pt(e);kl.hidden=false;if(lx!=null)lean=lean*.85+Math.max(-10,Math.min(10,(q[0]-lx)*.7))*.15;lx=q[0];kx=q[0];ky=q[1];
+fx.pen=e.pointerType==='pen'&&dn?e.pressure:null;place()}
+cv.addEventListener('pointermove',track);
+cv.addEventListener('pointerdown',function(e){track(e);setTimeout(place)});
+cv.addEventListener('pointerup',function(){setTimeout(place)});
+cv.addEventListener('pointerleave',function(){if(!dn){kl.hidden=true;lx=null}});
+fx.onwear=klDraw;
+$('#acm').onclick=function(){fx.sharpen();klDraw()};
+klDraw()}
+var kur=$('#kur');if(kur)kur.onclick=function(){fx.snap();fx.dry()};
+var und=$('#und');if(und)und.onclick=function(){fx.undo()};
+function press(g,b){[].forEach.call(el.querySelectorAll('.chip[data-g='+g+']'),function(x){x.setAttribute('aria-pressed',x===b)})}
+[].forEach.call(el.querySelectorAll('.chip[data-g]'),function(b){b.onclick=function(){var g=b.dataset.g,v=b.dataset.v;fx[g]=isNaN(+v)?v:+v;press(g,b);
+if(kk){
+if(g.indexOf('g_')===0){var m=g.slice(2);if(fx.tool!==m){fx.tool=m;press('tool',el.querySelector('.chip[data-v='+m+']'))}}
+if(MAT[fx.tool]){[].forEach.call(el.querySelectorAll('.grp[data-m]'),function(x){x.hidden=x.getAttribute('data-m')!==fx.tool});$('#cn').textContent=gd(fx.tool,fx['g_'+fx.tool])}
+if(klDraw)klDraw()}}});
 var sws=el.querySelectorAll('.sw');
-[].forEach.call(sws,function(b){b.onclick=function(){col=b.dataset.c||null;[].forEach.call(sws,function(x){x.classList.toggle('on',x===b)})}});
+[].forEach.call(sws,function(b){b.onclick=function(){col=b.dataset.c||null;
+if(t.tub){fx.col=b.dataset.c;$('#cn').textContent=b.dataset.n;var dw=t.draw||(oil?['firca','spatula']:['firca']);if(dw.indexOf(fx.tool)<0){fx.tool=dw[0];press('tool',el.querySelector('.chip[data-v='+dw[0]+']'))}}
+[].forEach.call(sws,function(x){x.classList.toggle('on',x===b)})}});
 loop();
 }
 
