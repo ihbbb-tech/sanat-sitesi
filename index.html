@@ -430,8 +430,12 @@ tab(0);
 
 /* ---- Canvas efektleri ---- */
 var cv,cx,W,H,D,fx,raf,px,py,ready;
+function DPR(){return Math.min(devicePixelRatio||1,2)}
 function fit(){
-var r=cv.parentNode.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),nw=Math.round(r.width*d),nh=Math.round(r.height*d);
+var r=cv.parentNode.getBoundingClientRect(),d=DPR();
+/* mp: ağır motorların nokta sınırı; tuval bu ölçüde çizilir, ekrana tarayıcı büyütür */
+if(fx&&fx.mp)d=ready?D:fx.mp==='css'?1:Math.min(d,Math.sqrt(fx.mp/(r.width*r.height)));
+var nw=Math.round(r.width*d),nh=Math.round(r.height*d);
 if(ready&&nw===cv.width&&nh===cv.height)return;
 var old=null;
 if(ready&&cv.width&&cv.height){old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0)}
@@ -449,77 +453,101 @@ var DN=[[3.25,0.379,3.86,0.0567],[2.23,1.47,3.17,0.157],[0.738,3.69,1.65,0.542],
 var C=9,TS=16,RS=[4,9,18],WA=[.26,.62,1],CC=[1.15,.72,.34],E=.004;
 /* g genişlik, d düz uç, s boyanın yettiği yol, t incelen uç, y kıl aralığı, w su çarpanı */
 var TIP={yuvarlak:{g:1,s:1100,t:1,w:1},duz:{g:1.25,d:.28,s:1000,w:1},mop:{g:2,s:2600,w:1.15},cizgi:{g:.24,s:3200,t:1,w:.9},yelpaze:{g:1.9,d:.2,s:650,y:1,w:.6},hake:{g:3,d:.2,s:1900,w:1}};
-var Q,gw,gh,N,A,B,F,hh,cn,sid,sa,tw,th,act,proc,dirt,off,ox,img,lut,ex,SN=[],pend=null,sno=0,br=null,path=null,fr=0,ms=4,me;
+var Q,gw,gh,N,A,F,hh,cn,sid,sa,tw,th,act,proc,dirt,img,lut,ex,SN=[],sno=0,br=null,path=null,fr=0,me;
 function cl(v,a,b){return v<a?a:v>b?b:v}
 function init(){
 if(!lut){var i;lut=new Uint8ClampedArray(4097);for(i=0;i<4097;i++){var v=i/4096;lut[i]=255*(v<.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055)}ex=new Float32Array(4097);for(i=0;i<4097;i++)ex[i]=Math.exp(-i/512)}
-if(!A){Q=Math.min(D,Math.sqrt(9e5/(W*H)));alloc(Math.ceil(W*Q),Math.ceil(H*Q))}
-else{A.fill(0);act.fill(0);pend=[0,0,gw-1,gh-1];dirt.fill(1)}}
-function alloc(w,h){gw=w;gh=h;N=gw*gh;A=new Float32Array(N*C);B=new Float32Array(N*C);F=new Float32Array(N*5);hh=new Float32Array(N);cn=new Float32Array(N);sid=new Int32Array(N);sa=new Float32Array(N);
-tw=Math.ceil(gw/TS);th=Math.ceil(gh/TS);act=new Uint8Array(tw*th);proc=new Uint8Array(tw*th);dirt=new Uint8Array(tw*th).fill(1);
-off=document.createElement('canvas');off.width=gw;off.height=gh;ox=off.getContext('2d');img=ox.createImageData(gw,gh);relief()}
-function relief(){var h=me.pap.h,x,y,i=0,k=D/Q,p=me.pap.p;for(y=0;y<gh;y++)for(x=0;x<gw;x++,i++){hh[i]=h[((y*k)&511)*512+((x*k)&511)];
+if(!A){Q=D;alloc(Math.ceil(W*Q),Math.ceil(H*Q))}
+else{hepsi();ph=0;A.fill(0);act.fill(0);dirt.fill(1)}}
+function alloc(w,h){gw=w;gh=h;N=gw*gh;A=new Float32Array(N*C);F=new Float32Array(N*5);hh=new Float32Array(N);cn=new Float32Array(N);sid=new Int32Array(N);sa=new Float32Array(N);
+tw=Math.ceil(gw/TS);th=Math.ceil(gh/TS);act=new Uint8Array(tw*th);proc=new Uint8Array(tw*th);dirt=new Uint8Array(tw*th).fill(1);ph=0;
+img=cx.createImageData(gw,gh);relief()}
+function relief(){var h=me.pap.h,x,y,i=0,k=DPR()/Q,p=me.pap.p;for(y=0;y<gh;y++)for(x=0;x<gw;x++,i++){hh[i]=h[((y*k)&511)*512+((x*k)&511)];
 /* Suyun kâğıtta ilerleme kolaylığı: lif ve pürüzlere göre değişir */
 cn[i]=cl(.45+p.lif*(h[((y*k*.5+90)&511)*512+((x*k*.5+40)&511)]-.5)*2+.5*(hh[i]-.5)+.3*(Math.random()-.5),.04,1)}}
-function rs(){var w=Math.max(gw,Math.ceil(W*Q)),h=Math.max(gh,Math.ceil(H*Q));if(w>gw||h>gh){var o=A,ow=gw,oh=gh,y;alloc(w,h);for(y=0;y<oh;y++)A.set(o.subarray(y*ow*C,(y+1)*ow*C),y*gw*C);B.set(A);SN=[];pend=null;wake()}dirt.fill(1)}
+function rs(){var w=Math.max(gw,Math.ceil(W*Q)),h=Math.max(gh,Math.ceil(H*Q));if(w>gw||h>gh){var o=A,ow=gw,oh=gh,y;alloc(w,h);for(y=0;y<oh;y++)A.set(o.subarray(y*ow*C,(y+1)*ow*C),y*gw*C);SN=[];top=null;yer=0;sv=new Uint8Array(0);wake()}dirt.fill(1)}
 function wake(){act.fill(0);for(var i=0;i<N;i++)if(A[i*C]>0)act[((i/gw|0)>>4)*tw+((i%gw)>>4)]=1}
 function grow(b,x0,y0,x1,y1){if(!b)return[x0,y0,x1,y1];if(x0<b[0])b[0]=x0;if(y0<b[1])b[1]=y0;if(x1>b[2])b[2]=x1;if(y1>b[3])b[3]=y1;return b}
-function copy(b,s,d){for(var y=b[1];y<=b[3];y++)d.set(s.subarray((y*gw+b[0])*C,(y*gw+b[2]+1)*C),(y*gw+b[0])*C)}
-/* ist: son kayıttan beri kullanıcı bir şey yaptı mı, yoksa yalnızca ıslak boya mı aktı */
-var ist=0;
-function commit(){var u=ist;ist=1;if(!pend)return;if(!u){copy(pend,A,B);pend=null;return}var b=pend,w=(b[2]-b[0]+1)*C,a=new Float32Array(w*(b[3]-b[1]+1)),y,t=0,k;
-for(y=b[1];y<=b[3];y++)a.set(B.subarray((y*gw+b[0])*C,(y*gw+b[0])*C+w),(y-b[1])*w);
-SN.push([b,a]);copy(b,A,B);pend=null;
-for(k=SN.length-1;k>=0;k--){t+=SN[k][1].length;if(k<SN.length-1&&(t>2.4e7||SN.length-k>25)){SN.splice(0,k+1);break}}}
-/* Islak boya çizgiden sonra da aktığı için geri alma, son çizgiden önceki kaydedilmiş hâle döner */
-function undo(){if(path)return;var u=ist;ist=0;if(pend){copy(pend,B,A);pend=null}else u=0;if(!u){var s=SN.pop();if(!s){wake();dirt.fill(1);return}var b=s[0],w=(b[2]-b[0]+1)*C,y;
-for(y=b[1];y<=b[3];y++)A.set(s[1].subarray((y-b[1])*w,(y-b[1]+1)*w),(y*gw+b[0])*C);copy(b,A,B)}
+/* Geri alma: bir kare, kayıttan sonra ilk değiştiği anda saklanır (bekletmez, az yer tutar) */
+var sv=new Uint8Array(0),top=null,TC=TS*TS*C,yer=0;
+function tut(t){if(!top||sv[t])return;sv[t]=1;var a=new Float32Array(TC),x0=(t%tw)*TS,y0=(t/tw|0)*TS,w=Math.min(TS,gw-x0)*C,y1=Math.min(gh,y0+TS),y,o,k=0;
+for(y=y0;y<y1;y++,k+=TS*C){o=(y*gw+x0)*C;a.set(A.subarray(o,o+w),k)}top.push(t,a);yer+=TC}
+function hepsi(){for(var t=0;t<tw*th;t++)tut(t)}
+function commit(){top=[];SN.push(top);if(sv.length!==tw*th)sv=new Uint8Array(tw*th);sv.fill(0);
+while(SN.length>26||(yer>1.8e7&&SN.length>2))yer-=SN.shift().length/2*TC}
+function undo(){if(path)return;var s=SN.pop(),i,t,a,x0,y0,w,y1,y,k;if(!s)return;ph=0;
+for(i=0;i<s.length;i+=2){t=s[i];a=s[i+1];x0=(t%tw)*TS;y0=(t/tw|0)*TS;w=Math.min(TS,gw-x0)*C;y1=Math.min(gh,y0+TS);for(y=y0,k=0;y<y1;y++,k+=TS*C)A.set(a.subarray(k,k+w),(y*gw+x0)*C)}
+yer-=s.length/2*TC;top=SN[SN.length-1]||null;sv.fill(0);if(top)for(i=0;i<top.length;i+=2)sv[top[i]]=1;
 wake();dirt.fill(1)}
 
 /* ---- Akış ---- */
-function pair(i,j){
-var p=i*C,q=j*C,a=A[p],b=A[q],P=me.pap.p,s,m,k,f=i*5,g=j*5,c=(cn[i]+cn[j])*.5,TH=P.th;
-if(a<E){if(b<E||b<TH)return;s=-.34*(b-TH)*Math.max(0,c-P.ac)}
-else if(b<E){if(a<TH)return;s=.34*(a-TH)*Math.max(0,c-P.ac)}
-else{s=.2*(a-b);m=a<b?a:b;k=P.yay*(m<.5?m:.5)*(.35+c);
-for(var n=1;n<5;n++){var u=k*(A[p+n]-A[q+n]);F[f+n]-=u;F[g+n]+=u}}
-if(s===0)return;
+var kTH,kAC,kY,kU,UZ=7;
+/* İki hücre arasında dört boya bandını taşır */
+function mix4(p,q,f,g,k){var u=k*(A[p+1]-A[q+1]);F[f+1]-=u;F[g+1]+=u;u=k*(A[p+2]-A[q+2]);F[f+2]-=u;F[g+2]+=u;u=k*(A[p+3]-A[q+3]);F[f+3]-=u;F[g+3]+=u;u=k*(A[p+4]-A[q+4]);F[f+4]-=u;F[g+4]+=u}
+function mov4(p,f,g,m){var u=A[p+1]*m;F[f+1]-=u;F[g+1]+=u;u=A[p+2]*m;F[f+2]-=u;F[g+2]+=u;u=A[p+3]*m;F[f+3]-=u;F[g+3]+=u;u=A[p+4]*m;F[f+4]-=u;F[g+4]+=u}
+function pair(i,j,a,b){
+var p=i*C,q=j*C,f=i*5,g=j*5,c=(cn[i]+cn[j])*.5,s,m,h;
+if(a<E){if(b<kTH||c<=kAC)return;s=-.5*(b-kTH)*(c-kAC)}
+else if(b<E){if(a<kTH||c<=kAC)return;s=.5*(a-kTH)*(c-kAC)}
+else{s=.22*(a-b);m=a<b?a:b;h=A[p+2]+A[q+2];if(h>1e-5)mix4(p,q,f,g,kY*(m<.5?m:.5)*(.35+c))}
+if(s<1e-5&&s>-1e-5)return;
 F[f]-=s;F[g]+=s;
-if(s>0){m=s/a;if(m>.22)m=.22;for(n=1;n<5;n++){u=A[p+n]*m;F[f+n]-=u;F[g+n]+=u}}
-else{m=-s/b;if(m>.22)m=.22;for(n=1;n<5;n++){u=A[q+n]*m;F[g+n]-=u;F[f+n]+=u}}}
+if(s>0){if(A[p+2]>1e-5){m=s/a;mov4(p,f,g,m>.22?.22:m)}}else if(A[q+2]>1e-5){m=-s/b;mov4(q,g,f,m>.22?.22:m)}}
 /* Islak alanda boya daha uzağa da sıçrar: ıslak üstüne ıslak yayılma */
-var UZ=7;
-function uzak(i,j,o){var a=A[i*C],b=A[j*C],m=a<b?a:b;if(m<.2||A[o*C]<.2)return;var c=cn[o],k=me.pap.p.uz*(m<.7?m:.7)*c,p=i*C,q=j*C,f=i*5,g=j*5,n,u;
-for(n=1;n<5;n++){u=k*(A[p+n]-A[q+n]);F[f+n]-=u;F[g+n]+=u}}
-function step(){
-var tx,ty,t,x,y,i,p,f,a,k,n,u,any=0,P=me.pap.p,x0,x1,y0,y1,wet,ed;
-proc.fill(0);
+function uzak(i,j,o,a){var b=A[j*C],m=a<b?a:b,p=i*C,q=j*C;if(m<.2||A[o*C]<.2||A[p+2]+A[q+2]<1e-5)return;mix4(p,q,i*5,j*5,kU*(m<.7?m:.7)*cn[o])}
+/* Bir akış adımı süreye göre dilimlenir: kalan iş sonraki karede sürer, böylece fırça hiç beklemez */
+var LT=new Int32Array(0),LN=0,ph=0,zi=0,son=0,dt=1;
+function step(lim){
+var tx,ty,t,x,y,i,p,f,a,b,k,n,u,P=me.pap.p,x0,x1,y0,y1,wet,t0=performance.now(),KUR,KEN=P.ken,SET,U,any=0;
+if(ph===0){
+if(LT.length<tw*th)LT=new Int32Array(tw*th);
+proc.fill(0);LN=0;
 for(ty=0,t=0;ty<th;ty++)for(tx=0;tx<tw;tx++,t++)if(act[t]){any=1;proc[t]=1;if(tx)proc[t-1]=1;if(tx<tw-1)proc[t+1]=1;if(ty)proc[t-tw]=1;if(ty<th-1)proc[t+tw]=1}
-if(!any)return;
-function each(fn){for(ty=0,t=0;ty<th;ty++)for(tx=0;tx<tw;tx++,t++)if(proc[t]){x0=tx*TS;y0=ty*TS;x1=Math.min(gw,x0+TS);y1=Math.min(gh,y0+TS);fn()}}
-each(function(){for(y=y0;y<y1;y++)F.fill(0,(y*gw+x0)*5,(y*gw+x1)*5)});
-each(function(){for(y=y0;y<y1;y++)for(x=x0,i=y*gw+x0;x<x1;x++,i++){a=A[i*C]>=E;
-if(x<gw-1&&(a||A[i*C+C]>=E))pair(i,i+1);if(y<gh-1&&(a||A[(i+gw)*C]>=E))pair(i,i+gw);if(a){if(x<gw-UZ)uzak(i,i+UZ,i+3);if(y<gh-UZ)uzak(i,i+UZ*gw,i+3*gw)}}});
-/* Kuru komşu sayısı için suyun önceki hâli gerekir: F'nin ilk kanalına yeni su yazılır */
-each(function(){for(y=y0;y<y1;y++)for(x=x0,i=y*gw+x0;x<x1;x++,i++){f=i*5;a=A[i*C]+F[f];
-if(a>E){n=0;if(x>0&&A[(i-1)*C]<E)n++;if(x<gw-1&&A[(i+1)*C]<E)n++;if(y>0&&A[(i-gw)*C]<E)n++;if(y<gh-1&&A[(i+gw)*C]<E)n++;a-=P.kur*(1+n*P.ken*(a<.5?a*2:1))}F[f]=a>E?a:0}});
-each(function(){wet=0;for(y=y0;y<y1;y++)for(x=x0,i=y*gw+x0;x<x1;x++,i++){p=i*C;f=i*5;a=F[f];
-if(a===0&&A[p]===0&&F[f+1]===0&&F[f+2]===0)continue;
-k=a>0?.0025+.045*Math.max(0,.28-a):1;
+if(!any)return 0;
+for(t=0;t<tw*th;t++)if(proc[t])LT[LN++]=t;
+dt=cl((t0-son)/33,.6,8);son=t0;ph=1;zi=0}
+KUR=P.kur*2*dt;SET=Math.min(3,dt);U=UZ=Math.round(Math.min(10,7*Math.sqrt(dt)));var o3=U>>1;
+kTH=P.th;kAC=P.ac;kY=P.yay*1.15;kU=P.uz*1.5;
+while(ph){
+if(zi>=LN){zi=0;if(++ph===5){ph=0;return 2}}
+if((zi&3)===3&&performance.now()-t0>lim){zi+=0;return 1}
+t=LT[zi++];x0=(t%tw)*TS;y0=(t/tw|0)*TS;x1=Math.min(gw,x0+TS);y1=Math.min(gh,y0+TS);
+if(ph===1){for(y=y0;y<y1;y++)F.fill(0,(y*gw+x0)*5,(y*gw+x1)*5)}
+else if(ph===2){for(y=y0;y<y1;y++)for(x=x0,i=y*gw+x0;x<x1;x++,i++){a=A[i*C];
+if(x<gw-1&&(x<x1-1||proc[t+1])){b=A[i*C+C];if(a>=E||b>=E)pair(i,i+1,a,b)}
+if(y<gh-1&&(y<y1-1||proc[t+tw])){b=A[(i+gw)*C];if(a>=E||b>=E)pair(i,i+gw,a,b)}
+if(a>=.2){if(x<gw-U&&(x+U<x1||proc[t+1]))uzak(i,i+U,i+o3,a);if(y<gh-U&&(y+U<y1||proc[t+tw]))uzak(i,i+U*gw,i+o3*gw,a)}}}
+/* Kuru komşu sayısı için suyun önceki hâli gerekir: F'nin ilk kanalına suyun değişimi yazılır */
+else if(ph===3){for(y=y0;y<y1;y++)for(x=x0,i=y*gw+x0;x<x1;x++,i++){f=i*5;p=i*C;a=A[p]+F[f];
+if(a>E){n=0;if(x>0&&A[p-C]<E)n++;if(x<gw-1&&A[p+C]<E)n++;if(y>0&&A[p-gw*C]<E)n++;if(y<gh-1&&A[p+gw*C]<E)n++;a-=KUR*(n?1+n*KEN*(a<.5?a*2:1):1)}F[f]=(a>E?a:0)-A[p]}}
+else{tut(t);wet=0;b=0;
+for(y=y0;y<y1;y++)for(x=x0,i=y*gw+x0;x<x1;x++,i++){p=i*C;f=i*5;
+if(A[p]===0&&F[f]===0&&F[f+1]===0&&F[f+2]===0&&A[p+2]===0)continue;
+a=A[p]+F[f];if(a<E)a=0;
+b=1;k=a>0?(.004+(a<.28?.08*(.28-a):0))*SET:1;
 for(n=1;n<5;n++){u=A[p+n]+F[f+n];if(u<0)u=0;A[p+4+n]+=u*k;A[p+n]=u*(1-k)}
 A[p]=a;if(a>0)wet=1}
-act[t]=wet;dirt[t]=1;pend=grow(pend,x0,y0,x1-1,y1-1)})}
+act[t]=wet;if(b&&!dirt[t])dirt[t]=2}}
+return 2}
 
 /* ---- Görünüm ---- */
-function render(){
-var o=img.data,any=0,g=me.pap.p.tan,tx,ty,t,x,y,i,p,q,x0,y0,x1,y1,r,v,e=[0,0,0,0],n,d,a;
-for(ty=0,t=0;ty<th;ty++)for(tx=0;tx<tw;tx++,t++){if(!dirt[t])continue;dirt[t]=0;any=1;x0=tx*TS;y0=ty*TS;x1=Math.min(gw,x0+TS);y1=Math.min(gh,y0+TS);
-for(y=y0;y<y1;y++)for(x=x0,i=y*gw+x0;x<x1;x++,i++){p=i*C;q=i*4;r=1+g*(.5-hh[i]);a=A[p];v=1-.1*(a<1?a:1);
-for(n=0;n<4;n++){d=(A[p+5+n]*r+A[p+1+n]*(1+(r-1)*.35))*512;e[n]=ex[d>4096?4096:d|0]}
-for(n=0;n<3;n++){d=(WM[n][0]*e[0]+WM[n][1]*e[1]+WM[n][2]*e[2]+WM[n][3]*e[3])*v;o[q+n]=lut[d<=0?0:d>=1?4096:d*4096|0]}
-o[q+3]=255}
-ox.putImageData(img,0,0,x0,y0,x1-x0,y1-y0)}
-return any}
+function paint1(t){
+var o=img.data,g=me.pap.p.tan,x,y,i,p,q,x0=(t%tw)*TS,y0=(t/tw|0)*TS,x1=Math.min(gw,x0+TS),y1=Math.min(gh,y0+TS),r,w,v,e0,e1,e2,e3,d,a;
+for(y=y0;y<y1;y++)for(x=x0,i=y*gw+x0;x<x1;x++,i++){p=i*C;q=i*4;a=A[p];
+if(a===0&&A[p+6]===0&&A[p+2]===0){o[q]=o[q+1]=o[q+2]=o[q+3]=255;continue}
+r=1+g*(.5-hh[i]);w=(1+(r-1)*.35)*512;r*=512;v=1-.1*(a<1?a:1);
+d=A[p+5]*r+A[p+1]*w;e0=ex[d>4096?4096:d|0];d=A[p+6]*r+A[p+2]*w;e1=ex[d>4096?4096:d|0];d=A[p+7]*r+A[p+3]*w;e2=ex[d>4096?4096:d|0];d=A[p+8]*r+A[p+4]*w;e3=ex[d>4096?4096:d|0];
+d=(m00*e0+m01*e1+m02*e2+m03*e3)*v;o[q]=lut[d<=0?0:d>=1?4096:d*4096|0];
+d=(m10*e0+m11*e1+m12*e2+m13*e3)*v;o[q+1]=lut[d<=0?0:d>=1?4096:d*4096|0];
+d=(m20*e0+m21*e1+m22*e2+m23*e3)*v;o[q+2]=lut[d<=0?0:d>=1?4096:d*4096|0];o[q+3]=255}}
+var m00=WM[0][0],m01=WM[0][1],m02=WM[0][2],m03=WM[0][3],m10=WM[1][0],m11=WM[1][1],m12=WM[1][2],m13=WM[1][3],m20=WM[2][0],m21=WM[2][1],m22=WM[2][2],m23=WM[2][3],sira=0;
+/* Fırçanın değdiği kareler hemen, kendiliğinden akan alanlar süre yettikçe sırayla çizilir. Ekrana tek parça basılır. */
+function render(lim){
+var t,n=tw*th,b=null,t0=performance.now(),k,c;
+function ok(){dirt[t]=0;paint1(t);var x=t%tw,y=t/tw|0;b=grow(b,x,y,x,y)}
+for(t=0;t<n;t++)if(dirt[t]===1)ok();
+for(k=0,c=0;k<n;k++){t=sira;if(dirt[t]===2){if((++c&7)===0&&performance.now()-t0>lim)break;ok()}sira=sira+1<n?sira+1:0}
+if(b)cx.putImageData(img,0,0,b[0]*TS,b[1]*TS,(b[2]-b[0]+1)*TS,(b[3]-b[1]+1)*TS)}
 
 /* ---- Fırça ---- */
 function noise1(n,p){var g=[],a=[],i;for(i=0;i<=n/p+2;i++)g.push(Math.random());for(i=0;i<n;i++){var u=i/p,k=Math.floor(u),t=u-k;t=t*t*(3-2*t);a.push(g[k]*(1-t)+g[k+1]*t)}return a}
@@ -527,10 +555,11 @@ function dip(){var t=me.tool,b=t==='firca'?TIP[me.tip]:t==='su'?{g:1.5,s:1e9,w:1
 T.forEach(function(k){if(k.id==='suluboya')k.tub.forEach(function(c,j){if(c[1]===me.col)i=j})});
 sno++;br={b:b,R:R,w:1,l:1,d:0,n:n,dn:DN[i],kl:noise1(n,1.8*Q),gt:b.y?noise1(n,2.2*Q):null}}
 function stamp(cx0,cy0,dx,dy){
-var b=br,R=b.R*b.w,ft=b.b.d,H2=ft?R*ft+1:R,M=R+2,x0=Math.max(0,Math.floor(cx0-M)),x1=Math.min(gw-1,Math.ceil(cx0+M)),y0=Math.max(0,Math.floor(cy0-M)),y1=Math.min(gh-1,Math.ceil(cy0+M)),
+var b=br,R=b.R*b.w,ft=b.b.d,H2=ft?R*ft+1:R,M=2+me.pap.p.kenar*Q*.5,MX=(ft?Math.abs(dy)*R+Math.abs(dx)*H2:R)+M,MY=(ft?Math.abs(dx)*R+Math.abs(dy)*H2:R)+M,x0=Math.max(0,Math.floor(cx0-MX)),x1=Math.min(gw-1,Math.ceil(cx0+MX)),y0=Math.max(0,Math.floor(cy0-MY)),y1=Math.min(gh-1,Math.ceil(cy0+MY)),
 t=me.tool,wa=t==='su'?WA[Math.max(1,me.water)]:Math.min(1,WA[me.water]*b.b.w),con=CC[me.water],P=me.pap.p,az=me.water===0||b.b.y,mid=(b.n-1)/2,
 x,y,i,p,u,v,e,f,k,n,c,s,dry=az?.5:b.l<.45?.5-b.l*1.1:0;
 if(x1<x0||y1<y0)return;
+for(y=y0>>4;y<=y1>>4;y++)for(x=x0>>4;x<=x1>>4;x++)tut(y*tw+x);
 for(y=y0;y<=y1;y++)for(x=x0,i=y*gw+x0;x<=x1;x++,i++){
 u=x-cx0;v=y-cy0;
 if(ft){s=-u*dy+v*dx;c=u*dx+v*dy;e=Math.min(R-Math.abs(s),H2-Math.abs(c))}else{s=-u*dy+v*dx;e=R-Math.sqrt(u*u+v*v)}
@@ -547,8 +576,7 @@ if(t==='su'){for(n=5;n<9;n++){u=A[p+n]*.012*P.sil*f;A[p+n]-=u;A[p+n-4]+=u}u=x-cx
 /* Aynı fırça darbesi üst üste binince koyulaşmaz: her hücre hedefe kadar boya alır */
 k=con*f*(.55+.45*b.l)*(.94+.12*b.kl[cl(Math.round(s+mid),0,b.n-1)]);
 if(k>sa[i]){c=k-sa[i];sa[i]=k;for(n=0;n<4;n++)A[p+1+n]+=b.dn[n]*c}}
-for(y=y0>>4;y<=y1>>4;y++)for(x=x0>>4;x<=x1>>4;x++){act[y*tw+x]=1;dirt[y*tw+x]=1}
-pend=grow(pend,x0,y0,x1,y1)}
+for(y=y0>>4;y<=y1>>4;y++)for(x=x0>>4;x<=x1>>4;x++){t=y*tw+x;act[t]=1;dirt[t]=1}}
 function walk(x,y){var p=path,L=Math.hypot(x-p.x,y-p.y);if(L<.01)return;var b=br,sp=Math.max(.7,Math.min(b.R*(b.b.d?.18:.16),4)),n=Math.max(1,Math.ceil(L/sp)),i,tx=(x-p.x)/L,ty=(y-p.y)/L,sx=p.x,sy=p.y,q=L/n,m,f=1-Math.exp(-q/(b.R*.35+1));
 if(p.dx==null||p.dx*tx+p.dy*ty<-.75){p.dx=tx;p.dy=ty}
 for(i=1;i<=n;i++){p.dx+=(tx-p.dx)*f;p.dy+=(ty-p.dy)*f;m=Math.hypot(p.dx,p.dy)||1;p.dx/=m;p.dy/=m;
@@ -556,10 +584,10 @@ m=me.pen!=null?.3+.95*me.pen:1;if(b.b.t&&me.tool==='firca')m*=Math.min(1,.4+b.d/
 b.d+=q;b.l=Math.max(0,b.l-q/(Q*b.b.s));stamp(sx+(x-sx)*i/n,sy+(y-sy)*i/n,p.dx,p.dy)}
 p.x=x;p.y=y}
 function curve(x0,y0,x1,y1,x2,y2){var n=Math.max(1,Math.ceil((Math.hypot(x1-x0,y1-y0)+Math.hypot(x2-x1,y2-y1))/5)),i,t,s;for(i=1;i<=n;i++){t=i/n;s=1-t;walk(s*s*x0+2*s*t*x1+t*t*x2,s*s*y0+2*s*t*y1+t*t*y2)}}
-me={tool:'firca',tip:'yuvarlak',size:1,water:1,pen:null,col:'#2f97d4',blend:'multiply',pap:wpaper(0),
+me={mp:7e5,tool:'firca',tip:'yuvarlak',size:1,water:1,pen:null,col:'#2f97d4',blend:'multiply',pap:wpaper(0),
 init:init,rs:rs,snap:commit,undo:undo,
 setPaper:function(i){me.pap=wpaper(i);relief();dirt.fill(1)},
-dry:function(){for(var i=0,p=0,n;i<N;i++,p+=C){A[p]=0;for(n=1;n<5;n++){A[p+4+n]+=A[p+n];A[p+n]=0}}act.fill(0);pend=[0,0,gw-1,gh-1];dirt.fill(1)},
+dry:function(){hepsi();for(var i=0,p=0,n;i<N;i++,p+=C){A[p]=0;for(n=1;n<5;n++){A[p+4+n]+=A[p+n];A[p+n]=0}}act.fill(0);ph=0;dirt.fill(1)},
 bg:function(g){g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=g.createPattern(me.pap.c,'repeat');g.fillRect(0,0,g.canvas.width,g.canvas.height);g.restore()},
 start:function(x,y){commit();dip();br.w=br.b.t&&me.tool==='firca'?.4:1;if(me.pen!=null)br.w=Math.min(br.w,.3+.95*me.pen);path={x:x*Q,y:y*Q,a:x*Q,b:y*Q,dx:null,dy:null,mv:0};if(!br.b.t||me.tool!=='firca')stamp(x*Q,y*Q,.8,.6)},
 move:function(x,y,a,b){if(!path||Math.hypot(x-a,y-b)<1.2)return false;var p=path,X=x*Q,Y=y*Q;curve(p.x,p.y,p.a,p.b,(p.a+X)/2,(p.b+Y)/2);p.a=X;p.b=Y;p.mv=1},
@@ -567,18 +595,19 @@ end:function(){if(!path)return;var p=path,i,n;
 if(p.mv){walk(p.a,p.b);if(br.b.t&&me.tool==='firca'&&p.dx!=null){n=Math.round(br.R*1.6);for(i=1;i<=n;i++){var w=br.w;br.w*=1-.9*i/n;stamp(p.x+p.dx*i,p.y+p.dy*i,p.dx,p.dy);br.w=w}}}
 else if(br.b.t&&me.tool==='firca'){br.w=.85;stamp(p.a,p.b,1,0)}
 path=null},
-/* Cihaz yavaşsa akış adımları seyrelir, çizim akıcı kalır */
-tick:function(){fr++;if(fr%Math.max(1,Math.ceil(ms/11))===0){var t0=performance.now();step();ms=ms*.9+(performance.now()-t0)*.1}
-if(render()){cx.save();cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(off,0,0,gw/Q*D,gh/Q*D);cx.restore()}}};
+/* Akış saniyede en çok 30 kez hesaplanır; cihaz yavaşsa seyrelir, fırça hep önceliklidir */
+tick:function(){var t0=performance.now();
+if(ph||t0-fr>30){if(!ph)fr=t0;step(path?4:7)}
+render(path?3:6)}};
 return me},
 karakalem:function(){
 /* Kalem izi piksel piksel tutulur: renk = malzemenin tonu (grafit soğuk gri, kömür sıcak siyah), örtme = koyuluk.
    Her derecenin ulaşabileceği bir en koyu tonu vardır; iz yalnızca koyulaşır, sert kalem yumuşağın üstünü açmaz.
    Uç kâğıdın dişlerine tutunur; yumuşak kalem ve kömür daha taneli, sert kalem daha düzgün iz bırakır.
    Uç çizdikçe körelir, çizgi kalınlaşır ve yumuşar. */
-var gw,gh,img,L,off,ox,dirty=null,full=1,SN=[],F=null,FR=0,lw=-1,me;
+var gw,gh,img,L,dirty=null,full=1,SN=[],F=null,FR=0,lw=-1,me;
 var TN={grafit:[42,44,49],komur:[20,18,16],fuzen:[28,26,24]},PR=[.25,.55,.85];
-function alloc(){gw=Math.ceil(W);gh=Math.ceil(H);off=document.createElement('canvas');off.width=gw;off.height=gh;ox=off.getContext('2d');img=ox.createImageData(gw,gh);L=img.data;full=1}
+function alloc(){gw=Math.ceil(W);gh=Math.ceil(H);img=cx.createImageData(gw,gh);L=img.data;full=1}
 function mark(a,b,c,d){a=Math.max(0,Math.floor(a));b=Math.max(0,Math.floor(b));c=Math.min(gw-1,Math.ceil(c));d=Math.min(gh-1,Math.ceil(d));if(c<a||d<b)return;
 if(!dirty)dirty=[a,b,c,d];else{if(a<dirty[0])dirty[0]=a;if(b<dirty[1])dirty[1]=b;if(c>dirty[2])dirty[2]=c;if(d>dirty[3])dirty[3]=d}}
 function th(k,j){return KPH[((j&255)<<8)|(k&255)]}
@@ -620,12 +649,13 @@ L[i+3]*=1-Math.min(1,f)}
 mark(x-r-1,y-r-1,x+r+1,y+r+1)}
 function wear(dist){var t=me.tool,g=me['g_'+t],rt=t==='grafit'?(.15+.85*g/7)/2600:t==='komur'?1/1300:1/900;
 me.wr[t]=Math.min(1,me.wr[t]+dist*rt);var q=Math.round(me.wr[t]*12);if(q!==lw){lw=q;if(me.onwear)me.onwear()}}
-me={tool:'grafit',g_grafit:3,g_komur:2,g_fuzen:1,press:1,pen:null,wr:{grafit:0,komur:0,fuzen:0},
-init:alloc,rs:function(){full=1},
+me={mp:'css',tool:'grafit',g_grafit:3,g_komur:2,g_fuzen:1,press:1,pen:null,wr:{grafit:0,komur:0,fuzen:0},
+init:alloc,rs:function(){/* Tablet çevrilince kâğıt genişler, resim yerinde kalır */
+var w=gw,h=gh,o=L,y;if(Math.ceil(W)>w||Math.ceil(H)>h){img=cx.createImageData(Math.max(w,Math.ceil(W)),Math.max(h,Math.ceil(H)));L=img.data;gw=img.width;gh=img.height;for(y=0;y<h;y++)L.set(o.subarray(y*w*4,(y+1)*w*4),y*gw*4);SN=[]}full=1},
 snap:function(){SN.push(L.slice());if(SN.length>10)SN.shift()},
 undo:function(){var s=SN.pop();if(s&&s.length===L.length){L.set(s);full=1}},
 sharpen:function(){if(me.wr[me.tool]!=null)me.wr[me.tool]=0;lw=-1},
-bg:function(g){g.save();g.setTransform(D,0,0,D,0,0);g.fillStyle=g.createPattern(KPAPER,'repeat');g.fillRect(0,0,W,H);g.restore()},
+bg:function(g){g.save();g.setTransform(DPR(),0,0,DPR(),0,0);g.fillStyle=g.createPattern(KPAPER,'repeat');g.fillRect(0,0,W,H);g.restore()},
 start:function(x,y){me.snap();var t=me.tool;if(t==='dagit')grab(x,y,9);else if(TN[t])tip(x,y,0);else erase(x,y)},
 move:function(x,y,a,b){
 var v=Math.hypot(x-a,y-b);if(v<.5)return false;
@@ -636,9 +666,9 @@ if(TN[t])wear(v)},
 end:function(){F=null},
 tick:function(){
 if(!dirty&&!full)return;
-if(full){ox.putImageData(img,0,0);full=0}else ox.putImageData(img,0,0,dirty[0],dirty[1],dirty[2]-dirty[0]+1,dirty[3]-dirty[1]+1);
+if(full){cx.putImageData(img,0,0);full=0}else cx.putImageData(img,0,0,dirty[0],dirty[1],dirty[2]-dirty[0]+1,dirty[3]-dirty[1]+1);
 dirty=null;
-cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingEnabled=true;cx.drawImage(off,0,0,gw*D,gh*D);cx.restore()}};
+}};
 return me},
 yagliboya:function(){
 /* Her noktada boyanın bileşimi (6 ışık bandında emilim K, saçılma S), kalınlığı ve altındaki kuru katman tutulur.
@@ -646,7 +676,7 @@ yagliboya:function(){
    Fırçanın her kılı boya taşır, tuvaldeki ıslak boyayı alır, sürükler ve iz bırakır. Kalınlık, sol üstten gelen ışıkla gölgelendirilir. */
 var PG=[[0.208,0.0792,0.104,0.0438,0.0438,0.0438,6.51],[15.7,14.0,0.0109,0.783,0.0109,0.0109,1.62],[31.9,4.94,19.9,1.23,0.0432,0.182,1.42],[1.79,9.98,24.2,6.24,0.137,0.0384,0.363],[0.502,2.51,13.8,5.2,11.1,2.17,1.25],[0.514,0.986,1.98,19.1,7.1,18.4,0.951],[0.108,0.328,0.486,1.83,26.8,2.63,1.35],[10.3,2.38,0.382,1.28,2.34,5.01,0.674],[6.68,5.74,3.23,0.802,0.771,0.127,1.13],[11.4,11.3,11.5,3.26,8.27,0.669,0.642],[15.6,5.13,3.81,14.9,12.3,3.57,0.234]];
 var MX=[[0.055,-0.0418,-0.2315,0.0708,0.63,0.5176],[-0.0639,0.016,0.359,0.6384,0.098,-0.0474],[0.5236,0.5488,0.045,-0.0799,-0.0299,-0.0077]];
-var C=12,RS=[5,12,25],gw,gh,N,Q,P,B,Z,WV,LS,img,off,ox,lut,SN=[],pend=null,dirty=null,stp=0,me;
+var C=12,RS=[5,12,25],gw,gh,N,Q,P,B,Z,WV,LS,img,lut,SN=[],pend=null,dirty=null,stp=0,me;
 var br=null,path=null;
 /* Fırçalar: g genişlik, u uç yuvarlaklığı, s boyanın yettiği yol, k boya kalınlığı, t uç incelmesi, y yelpaze aralıkları */
 var TIP={kedi:{g:1,u:.62,s:900,k:1},duz:{g:1.05,u:.04,s:850,k:1.05},yuvarlak:{g:.72,u:.95,s:1000,k:1.1,t:1},yelpaze:{g:1.75,u:.5,s:700,k:.75,y:1},cizgi:{g:.26,u:1,s:2600,k:.8,t:1},zemin:{g:2.1,u:.08,s:1700,k:.95}};
@@ -657,11 +687,11 @@ var PH0=vnoise([[2,.3],[8,.3],[32,.4]]),LOW=vnoise([[16,.5],[32,.3],[8,.2]]);
 function blank(){for(var i=0,q=0;i<N;i++,q+=C){for(var k=0;k<8;k++)P[q+k]=0;P[q+8]=.86;P[q+9]=.82;P[q+10]=.73;P[q+11]=WV[i]*.17}}
 function alloc(w,h){gw=w;gh=h;N=gw*gh;P=new Float32Array(N*C);B=new Float32Array(N*C);Z=new Float32Array(N);WV=new Float32Array(N);LS=new Int32Array(N);
 for(var y=0,i=0;y<gh;y++)for(var x=0;x<gw;x++,i++){WV[i]=weave(x,y);LS[i]=-1e6}
-off=document.createElement('canvas');off.width=gw;off.height=gh;ox=off.getContext('2d');img=ox.createImageData(gw,gh);
+img=cx.createImageData(gw,gh);
 blank();B.set(P);pend=null;dirty=[0,0,gw-1,gh-1]}
 function init(){
 if(!lut){lut=new Uint8ClampedArray(4097);for(var i=0;i<4097;i++){var v=i/4096;lut[i]=255*(v<.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055)}}
-if(!P){Q=Math.min(D,Math.sqrt(8e5/(W*H)));alloc(Math.ceil(W*Q),Math.ceil(H*Q))}
+if(!P){Q=D;alloc(Math.ceil(W*Q),Math.ceil(H*Q))}
 else{blank();pend=[0,0,gw-1,gh-1];dirty=pend.slice()}}
 /* Pencere büyürse tuval de büyür, resim yerinde kalır */
 function rs(){var w=Math.max(gw,Math.ceil(W*Q)),h=Math.max(gh,Math.ceil(H*Q));if(w>gw||h>gh){var o=P,ow=gw,oh=gh,y;alloc(w,h);for(y=0;y<oh;y++)P.set(o.subarray(y*ow*C,(y+1)*ow*C),y*gw*C);B.set(P);SN=[]}dirty=[0,0,gw-1,gh-1]}
@@ -693,7 +723,7 @@ m=s>0?1+.42*s:1+.62*s;
 sp=s>.2?(s-.2)*(s-.2)*(.12+.5*cv2):0;
 r=r*m+sp;g=g*m+sp;l=l*m+sp;
 a=i*4;o[a]=lut[(r>1?1:r)*4096|0];o[a+1]=lut[(g>1?1:g)*4096|0];o[a+2]=lut[(l>1?1:l)*4096|0];o[a+3]=255}
-ox.putImageData(img,0,0,x0,y0,x1-x0+1,y1-y0+1)}
+cx.putImageData(img,0,0,x0,y0,x1-x0+1,y1-y0+1)}
 
 /* Kıl dizisi: yumuşak gürültüyle öbek öbek */
 function noise1(n,p){var g=[],a=[],i;for(i=0;i<=n/p+2;i++)g.push(Math.random());for(i=0;i<n;i++){var u=i/p,k=Math.floor(u),t=u-k;t=t*t*(3-2*t);a.push(g[k]*(1-t)+g[k+1]*t)}return a}
@@ -755,7 +785,7 @@ for(i=1;i<=n;i++){p.dx+=(tx-p.dx)*f;p.dy+=(ty-p.dy)*f;m=Math.hypot(p.dx,p.dy)||1
 p.x=x;p.y=y}
 function curve(x0,y0,x1,y1,x2,y2){var n=Math.max(1,Math.ceil((Math.hypot(x1-x0,y1-y0)+Math.hypot(x2-x1,y2-y1))/4)),i,t,s;
 for(i=1;i<=n;i++){t=i/n;s=1-t;walk(s*s*x0+2*s*t*x1+t*t*x2,s*s*y0+2*s*t*y1+t*t*y2)}}
-me={tool:'firca',tip:'kedi',kil:'sert',boya:1,pen:null,size:1,col:'#cc2d2d',mixc:null,parts:[],
+me={mp:8e5,tool:'firca',tip:'kedi',kil:'sert',boya:1,pen:null,size:1,col:'#cc2d2d',mixc:null,parts:[],
 init:init,rs:rs,snap:commit,undo:undo,
 /* Karışım kâsesi: tüplerden eklenen boyaların ortalaması */
 mixAdd:function(i){me.parts.push(i);return me.mixNow()},
@@ -771,15 +801,15 @@ var p=path,X=x*Q,Y=y*Q,mx=(p.a+X)/2,my=(p.b+Y)/2;curve(p.x,p.y,p.a,p.b,mx,my);p.
 end:function(){if(!path)return;var p=path,r=br.R;
 if(p.mv){walk(p.a,p.b);if(br.bt.t&&p.dx!=null&&!br.mx&&!br.sp){/* Yuvarlak uç kalkarken sivrilir */var n=Math.round(br.R*3),w0=br.w,ux=p.dx,uy=p.dy;for(var i=1;i<=n;i++){br.w=w0*(1-.85*i/n);touch(p.x+ux*i*.5,p.y+uy*i*.5,ux,uy)}}}else if(!br.mx){p.x-=r*.35;p.y-=r*.25;walk(p.a+r*.75,p.b+r*.55)}
 path=null},
-tick:function(){if(!dirty)return;render(dirty);dirty=null;cx.save();cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(off,0,0,gw/Q*D,gh/Q*D);cx.restore()}};
+tick:function(){if(!dirty)return;render(dirty);dirty=null}};
 return me},
 pastel:function(){
 /* Boya katmanı piksel piksel tutulur (renk + örtme). Pastel çubuğu yalnızca kâğıdın yüksek
    dişlerine tutunur; baskı arttıkça ve katman kalınlaştıkça çukurlara da iner.
    Parmak ve peçete, altındaki boyayı alıp sürükler: çukurları doldurur, renkleri karıştırır. */
-var gw,gh,img,L,off,ox,dirty=null,full=1,SN=[],F=null,FR=0,me;
+var gw,gh,img,L,dirty=null,full=1,SN=[],F=null,FR=0,me;
 var RS=[3,6,11],PR=[.25,.5,.8];
-function alloc(){gw=Math.ceil(W);gh=Math.ceil(H);off=document.createElement('canvas');off.width=gw;off.height=gh;ox=off.getContext('2d');img=ox.createImageData(gw,gh);L=img.data;full=1}
+function alloc(){gw=Math.ceil(W);gh=Math.ceil(H);img=cx.createImageData(gw,gh);L=img.data;full=1}
 function mark(a,b,c,d){a=Math.max(0,Math.floor(a));b=Math.max(0,Math.floor(b));c=Math.min(gw-1,Math.ceil(c));d=Math.min(gh-1,Math.ceil(d));if(c<a||d<b)return;
 if(!dirty)dirty=[a,b,c,d];else{if(a<dirty[0])dirty[0]=a;if(b<dirty[1])dirty[1]=b;if(c>dirty[2])dirty[2]=c;if(d>dirty[3])dirty[3]=d}}
 function th(k,j){return PPH[((j&255)<<8)|(k&255)]}
@@ -817,11 +847,12 @@ function erase(x,y){var r=RS[me.size]*2,j,k,q,f,i;
 for(j=Math.floor(y-r);j<=y+r;j++)for(k=Math.floor(x-r);k<=x+r;k++){if(k<0||j<0||k>=gw||j>=gh)continue;q=((k-x)*(k-x)+(j-y)*(j-y))/(r*r);if(q>1)continue;
 f=(1-q)*.3;i=(j*gw+k)*4+3;L[i]*=1-f}
 mark(x-r,y-r,x+r,y+r)}
-me={tool:'uc',size:1,press:1,col:'#d43d3a',
-init:alloc,rs:function(){full=1},
+me={mp:'css',tool:'uc',size:1,press:1,col:'#d43d3a',
+init:alloc,rs:function(){/* Tablet çevrilince kâğıt genişler, resim yerinde kalır */
+var w=gw,h=gh,o=L,y;if(Math.ceil(W)>w||Math.ceil(H)>h){img=cx.createImageData(Math.max(w,Math.ceil(W)),Math.max(h,Math.ceil(H)));L=img.data;gw=img.width;gh=img.height;for(y=0;y<h;y++)L.set(o.subarray(y*w*4,(y+1)*w*4),y*gw*4);SN=[]}full=1},
 snap:function(){SN.push(L.slice());if(SN.length>10)SN.shift()},
 undo:function(){var s=SN.pop();if(s&&s.length===L.length){L.set(s);full=1}},
-bg:function(g){g.save();g.setTransform(D,0,0,D,0,0);g.fillStyle=g.createPattern(me.paper,'repeat');g.fillRect(0,0,W,H);g.restore()},
+bg:function(g){g.save();g.setTransform(DPR(),0,0,DPR(),0,0);g.fillStyle=g.createPattern(me.paper,'repeat');g.fillRect(0,0,W,H);g.restore()},
 start:function(x,y){me.snap();me.c=rgb(me.col);var t=me.tool;
 if(t==='parmak'||t==='pecete')grab(x,y,Math.round(RS[me.size]*(t==='pecete'?3.2:2)));
 else if(t==='uc')stick(x,y,0)},
@@ -833,9 +864,9 @@ if(t==='uc')stick(qx,qy,v);else if(t==='yan')side(qx,qy,(x-a)/v,(y-b)/v,v);else 
 end:function(){F=null},
 tick:function(){
 if(!dirty&&!full)return;
-if(full){ox.putImageData(img,0,0);full=0}else ox.putImageData(img,0,0,dirty[0],dirty[1],dirty[2]-dirty[0]+1,dirty[3]-dirty[1]+1);
+if(full){cx.putImageData(img,0,0);full=0}else cx.putImageData(img,0,0,dirty[0],dirty[1],dirty[2]-dirty[0]+1,dirty[3]-dirty[1]+1);
 dirty=null;
-cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingEnabled=true;cx.drawImage(off,0,0,gw*D,gh*D);cx.restore()}};
+}};
 return me},
 ebru:function(){
 /* Her boya damlası, kenarı noktalardan oluşan bir şekildir.
@@ -1053,10 +1084,10 @@ function upe(e){if(e.pointerId!==pid)return;if(ptp==='pen')pent=e.timeStamp;up()
 cv.addEventListener('pointerup',upe);cv.addEventListener('pointercancel',upe);
 $('#clr').onclick=function(){if(fx.snap)fx.snap();cx.clearRect(0,0,W,H);if(fx.init)fx.init()};
 $('#sav').onclick=function(){
-var e=document.createElement('canvas');e.width=cv.width;e.height=cv.height;var g=e.getContext('2d');
+var e=document.createElement('canvas'),ks=fx.mp?DPR()/D:1;e.width=Math.round(cv.width*ks);e.height=Math.round(cv.height*ks);var g=e.getContext('2d');g.imageSmoothingQuality='high';
 if(fx.bg)fx.bg(g);else{g.fillStyle=t.sb;g.fillRect(0,0,e.width,e.height)}
 if(fx.blend)g.globalCompositeOperation=fx.blend;
-g.drawImage(cv,0,0);
+g.drawImage(cv,0,0,e.width,e.height);
 kaydet(e.toDataURL('image/png'),t.id+'-calismam.png')};
 var pks=el.querySelectorAll('.pk'),stg=el.querySelector('.stage');
 [].forEach.call(pks,function(b){b.onclick=function(){var k=t.kag[+b.dataset.i];fx.paper=ppaper(k[1]);stg.style.backgroundImage='url('+fx.paper.toDataURL()+')';stg.style.setProperty('--sc',k[2]);[].forEach.call(pks,function(x){x.classList.toggle('on',x===b)})}});
