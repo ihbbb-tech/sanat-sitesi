@@ -150,7 +150,9 @@ dialog p{color:#fff;text-align:center;margin:10px 0 0}
 .at h3{font-size:1.7rem;margin-top:1.2em}
 .at>p{max-width:40em}
 .stage.wc{background-size:256px 256px}
-.stage.wc::after{display:none}
+.stage.wc::after,.stage.oil::after{display:none}
+.bar .mixb{width:40px;height:40px;border-radius:50%;border:2px dashed #b9b2a5;background:#f6f2ea;cursor:pointer;padding:0;font-size:.7rem;color:#777}
+.bar .mixb.dolu{border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}.bar .mixb.on{box-shadow:0 0 0 3px #2b2d31}
 .stage.wc canvas{mix-blend-mode:multiply}
 .stage.ps canvas{mix-blend-mode:normal}
 .pk{width:28px;height:28px;border-radius:5px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer;padding:0;transition:transform .2s}
@@ -590,53 +592,135 @@ dirty=null;
 cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingEnabled=true;cx.drawImage(off,0,0,gw*D,gh*D);cx.restore()}};
 return me},
 yagliboya:function(){
-var bz=[],snaps=[],SZ=[6,12,22],moved=0,sx=0,sy=0,me;
-function mix(a,b,t){return[0,1,2].map(function(i){return Math.round(Math.pow(Math.max(a[i],1),1-t)*Math.pow(Math.max(b[i],1),t))})}
-function ln(a,b,x,y,ox,oy){cx.beginPath();cx.moveTo(a+ox,b+oy);cx.lineTo(x+ox,y+oy);cx.stroke()}
+/* Her noktada boyanın bileşimi (6 ışık bandında emilim K, saçılma S), kalınlığı ve altındaki kuru katman tutulur.
+   Renkler gerçek pigmentler gibi Kubelka-Munk yöntemiyle karışır: sarı + mavi = yeşil, kırmızı + beyaz = pembe.
+   Fırçanın her kılı boya taşır, tuvaldeki ıslak boyayı alır, sürükler ve iz bırakır. Kalınlık, sol üstten gelen ışıkla gölgelendirilir. */
+var PG=[[0.208,0.0792,0.104,0.0438,0.0438,0.0438,6.51],[15.7,14.0,0.0109,0.783,0.0109,0.0109,1.62],[31.9,4.94,19.9,1.23,0.0432,0.182,1.42],[1.79,9.98,24.2,6.24,0.137,0.0384,0.363],[0.502,2.51,13.8,5.2,11.1,2.17,1.25],[0.514,0.986,1.98,19.1,7.1,18.4,0.951],[0.108,0.328,0.486,1.83,26.8,2.63,1.35],[10.3,2.38,0.382,1.28,2.34,5.01,0.674],[6.68,5.74,3.23,0.802,0.771,0.127,1.13],[11.4,11.3,11.5,3.26,8.27,0.669,0.642],[15.6,5.13,3.81,14.9,12.3,3.57,0.234]];
+var MX=[[0.055,-0.0418,-0.2315,0.0708,0.63,0.5176],[-0.0639,0.016,0.359,0.6384,0.098,-0.0474],[0.5236,0.5488,0.045,-0.0799,-0.0299,-0.0077]];
+var C=12,RS=[5,12,25],gw,gh,N,Q,P,B,Z,WV,LS,img,off,ox,lut,SN=[],pend=null,dirty=null,stp=0,me;
+var br=null,path=null;
+function clampi(v,a,b){return v<a?a:v>b?b:v}
+function weave(x,y){var X=x/Q,Y=y/Q,p=3.1,u=X/p,v=Y/p,a=Math.abs(Math.sin(u*Math.PI)),b=Math.abs(Math.sin(v*Math.PI)),o=(Math.floor(u)+Math.floor(v))&1;
+return (o?a*(.55+.45*b):b*(.55+.45*a))*.8+.2*PH0[((y&255)<<8)|(x&255)]}
+var PH0=vnoise([[2,.3],[8,.3],[32,.4]]),LOW=vnoise([[16,.5],[32,.3],[8,.2]]);
+function blank(){for(var i=0,q=0;i<N;i++,q+=C){for(var k=0;k<8;k++)P[q+k]=0;P[q+8]=.86;P[q+9]=.82;P[q+10]=.73;P[q+11]=WV[i]*.17}}
+function alloc(w,h){gw=w;gh=h;N=gw*gh;P=new Float32Array(N*C);B=new Float32Array(N*C);Z=new Float32Array(N);WV=new Float32Array(N);LS=new Int32Array(N);
+for(var y=0,i=0;y<gh;y++)for(var x=0;x<gw;x++,i++){WV[i]=weave(x,y);LS[i]=-1e6}
+off=document.createElement('canvas');off.width=gw;off.height=gh;ox=off.getContext('2d');img=ox.createImageData(gw,gh);
+blank();B.set(P);pend=null;dirty=[0,0,gw-1,gh-1]}
+function init(){
+if(!lut){lut=new Uint8ClampedArray(4097);for(var i=0;i<4097;i++){var v=i/4096;lut[i]=255*(v<.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055)}}
+if(!P){Q=Math.min(D,Math.sqrt(8e5/(W*H)));alloc(Math.ceil(W*Q),Math.ceil(H*Q))}
+else{blank();pend=[0,0,gw-1,gh-1];dirty=pend.slice()}}
+/* Pencere büyürse tuval de büyür, resim yerinde kalır */
+function rs(){var w=Math.max(gw,Math.ceil(W*Q)),h=Math.max(gh,Math.ceil(H*Q));if(w>gw||h>gh){var o=P,ow=gw,oh=gh,y;alloc(w,h);for(y=0;y<oh;y++)P.set(o.subarray(y*ow*C,(y+1)*ow*C),y*gw*C);B.set(P);SN=[]}dirty=[0,0,gw-1,gh-1]}
+function grow(b,x0,y0,x1,y1){x0=clampi(Math.floor(x0),0,gw-1);y0=clampi(Math.floor(y0),0,gh-1);x1=clampi(Math.ceil(x1),0,gw-1);y1=clampi(Math.ceil(y1),0,gh-1);
+if(!b)return[x0,y0,x1,y1];if(x0<b[0])b[0]=x0;if(y0<b[1])b[1]=y0;if(x1>b[2])b[2]=x1;if(y1>b[3])b[3]=y1;return b}
+function copy(b,s,d){for(var y=b[1];y<=b[3];y++)d.set(s.subarray((y*gw+b[0])*C,(y*gw+b[2]+1)*C),(y*gw+b[0])*C)}
+/* Geri alma: yalnızca değişen bölge saklanır */
+function commit(){if(!pend)return;var b=pend,w=(b[2]-b[0]+1)*C,a=new Float32Array(w*(b[3]-b[1]+1)),y,t=0,k;
+for(y=b[1];y<=b[3];y++)a.set(B.subarray((y*gw+b[0])*C,(y*gw+b[0])*C+w),(y-b[1])*w);
+SN.push([b,a]);copy(b,P,B);pend=null;
+for(k=SN.length-1;k>=0;k--){t+=SN[k][1].length;if(k<SN.length-1&&(t>2.4e7||SN.length-k>25)){SN.splice(0,k+1);break}}}
+function undo(){commit();var s=SN.pop();if(!s)return;var b=s[0],w=(b[2]-b[0]+1)*C,y;
+for(y=b[1];y<=b[3];y++)P.set(s[1].subarray((y-b[1])*w,(y-b[1]+1)*w),(y*gw+b[0])*C);
+copy(b,P,B);dirty=grow(dirty,b[0],b[1],b[2],b[3])}
+/* K ve S'den görünen renk (doğrusal RGB) */
+var RB=new Float64Array(3);
+function shade(A,q){var s=A[q+6]||1e-6,r=0,g=0,b=0,k,v,f;for(k=0;k<6;k++){v=A[q+k]/s;f=1+v-Math.sqrt(v*v+2*v);r+=MX[0][k]*f;g+=MX[1][k]*f;b+=MX[2][k]*f}RB[0]=r<0?0:r;RB[1]=g<0?0:g;RB[2]=b<0?0:b}
+function cover(h){return 1-Math.exp(-h*13)}
+function render(b){
+var x0=Math.max(0,b[0]-2),y0=Math.max(0,b[1]-2),x1=Math.min(gw-1,b[2]+2),y1=Math.min(gh-1,b[3]+2),x,y,i,q,o=img.data,h,a,gx,gy,s,m,sp,r,g,l,cv2;
+for(y=y0;y<=y1;y++)for(x=x0,i=y*gw+x0;x<=x1;x++,i++){q=i*C;h=P[q+7];Z[i]=P[q+11]*(.25+.75*Math.exp(-h*1.3))+h}
+for(y=y0;y<=y1;y++)for(x=x0,i=y*gw+x0;x<=x1;x++,i++){
+q=i*C;h=P[q+7];r=P[q+8];g=P[q+9];l=P[q+10];cv2=0;
+if(h>.002){shade(P,q);a=cv2=cover(h);r+=(RB[0]-r)*a;g+=(RB[1]-g)*a;l+=(RB[2]-l)*a}
+var xl=x>0?i-1:i,xr=x<gw-1?i+1:i,yu=y>0?i-gw:i,yd=y<gh-1?i+gw:i;
+gx=(Z[xr]-Z[xl])*Q;gy=(Z[yd]-Z[yu])*Q;
+s=(gx*.8+gy)*1.5;s=s/(1+Math.abs(s));
+m=s>0?1+.42*s:1+.62*s;
+sp=s>.2?(s-.2)*(s-.2)*(.12+.5*cv2):0;
+r=r*m+sp;g=g*m+sp;l=l*m+sp;
+a=i*4;o[a]=lut[(r>1?1:r)*4096|0];o[a+1]=lut[(g>1?1:g)*4096|0];o[a+2]=lut[(l>1?1:l)*4096|0];o[a+3]=255}
+ox.putImageData(img,0,0,x0,y0,x1-x0+1,y1-y0+1)}
+
+/* Kıl dizisi: yumuşak gürültüyle öbek öbek */
+function noise1(n,p){var g=[],a=[],i;for(i=0;i<=n/p+2;i++)g.push(Math.random());for(i=0;i<n;i++){var u=i/p,k=Math.floor(u),t=u-k;t=t*t*(3-2*t);a.push(g[k]*(1-t)+g[k+1]*t)}return a}
+function paintOf(){if(me.mixc)return me.mixc;var i=0;T.forEach(function(t){if(t.id==='yagliboya')t.tub.forEach(function(c,j){if(c[1]===me.col)i=j})});return PG[i]}
 function dip(){
-var sp=me.tool==='spatula',mx=me.tool==='karistir',R=SZ[me.size]*(sp?1.35:1),n=sp?Math.round(R*1.5):Math.max(7,Math.round(R*1.1)),c=rgb(me.col);
-me.R=R;bz=[];
-for(var i=0;i<n;i++)bz.push({o:-1+2*i/(n-1)+(sp?0:rnd(-.1,.1)),w:R*2/n*(sp?1.5:rnd(1.2,2)),l:mx?0:rnd(.8,1),
-c:mx?null:c.map(function(v){return Math.max(0,Math.min(255,Math.round(v+rnd(-12,12))))})});
-}
-function seg(x,y,a,b){
-var dx=x-a,dy=y-b,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,R=me.R,sp=me.tool==='spatula',mx=me.tool==='karistir';
-var x0=Math.max(0,Math.floor((a-R-2)*D)),y0=Math.max(0,Math.floor((b-R-2)*D)),
-w=Math.min(cv.width,Math.ceil((a+R+2)*D))-x0,h=Math.min(cv.height,Math.ceil((b+R+2)*D))-y0,
-im=w>0&&h>0?cx.getImageData(x0,y0,w,h).data:null;
-function under(p,q){var i=Math.round(p*D)-x0,j=Math.round(q*D)-y0;if(!im||i<0||j<0||i>=w||j>=h)return null;var k=(j*w+i)*4;return im[k+3]>90?[im[k],im[k+1],im[k+2]]:null}
-cx.lineCap=sp?'square':'round';
-bz.forEach(function(s){
-var ox=nx*s.o*R,oy=ny*s.o*R,u=under(a+ox,b+oy);
-if(u)s.c=s.c?mix(s.c,u,mx?.35:sp?.1:.12+.3*(1-s.l)):u;
-if(!s.c||(!mx&&Math.random()>s.l*1.8+.04))return;
-var al=mx?.55:Math.min(1,.35+s.l),wd=s.w;
-cx.lineWidth=wd;
-if(!mx){cx.globalAlpha=.15*al;cx.strokeStyle='#000';ln(a,b,x,y,ox+.8,oy+1.2)}
-cx.globalAlpha=al;cx.strokeStyle='rgb('+s.c+')';ln(a,b,x,y,ox,oy);
-if(!mx){cx.globalAlpha=(sp?.28:.18)*al;cx.lineWidth=wd*.3;cx.strokeStyle='#fff';ln(a,b,x,y,ox-wd*.22,oy-wd*.28);
-s.l=Math.max(0,s.l-L/(sp?1600:700)*rnd(.6,1.4))}
-});
-if(sp){cx.lineWidth=1.2;cx.globalAlpha=.22;cx.strokeStyle='#000';ln(a,b,x,y,nx*R+.6,ny*R+.9);cx.globalAlpha=.35;cx.strokeStyle='#fff';ln(a,b,x,y,-nx*R,-ny*R)}
-cx.globalAlpha=1;
-}
-me={tool:'firca',size:1,col:'#cc2d2d',R:12,
-snap:function(){var s=document.createElement('canvas');s.width=cv.width;s.height=cv.height;s.getContext('2d').drawImage(cv,0,0);snaps.push(s);if(snaps.length>12)snaps.shift()},
-undo:function(){var s=snaps.pop();if(!s)return;cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(s,0,0);cx.restore()},
-bg:function(g){g.save();g.setTransform(D,0,0,D,0,0);g.fillStyle=g.createPattern(TILE,'repeat');g.fillRect(0,0,W,H);g.restore()},
-start:function(x,y){me.snap();dip();moved=0;sx=x;sy=y},
+var sp=me.tool==='spatula',mx=me.tool==='karistir',R=RS[me.size]*Q*(sp?1.25:1),n=Math.ceil(R)*2+3,j,k,c=paintOf(),
+f=noise1(n,1.9*Q),m=noise1(n,4.5*Q),w=noise1(n,14*Q),v=noise1(n,2.5*Q);
+br={R:R,n:n,sp:sp,mx:mx,l:mx?0:1,pr:[],jt:[],c:new Float32Array(n*7),o:new Float32Array(n*7),h:new Float32Array(n),has:new Uint8Array(n),d:0,sd:Math.random()*256|0};
+for(j=0;j<n;j++){
+br.pr.push(sp?.86+.2*w[j]+.07*f[j]:mx?.85+.3*m[j]:.3+.55*f[j]+.75*m[j]);
+br.jt.push((f[j]-.5)*R*.12+(m[j]-.5)*R*.2);
+for(k=0;k<7;k++)br.o[j*7+k]=br.c[j*7+k]=mx?0:c[k]*(k<6?.9+.2*v[j]:1);
+br.has[j]=mx?0:1;br.h[j]=mx?0:.5}}
+/* Fırçanın değdiği çizgi: her piksel bir geçişte yalnızca bir kez işlenir */
+function touch(cx0,cy0,dx,dy){
+stp++;
+var b=br,R=b.R,nx=-dy,ny=dx,sp=b.sp,mx=b.mx,mid=(b.n-1)/2,t,u,x,y,i,q,j,k,tt,e,l=b.l,pr,ct,d,h,pk,a,f,hr,q7,H2,tg,o,
+skip=Math.max(5,R*.5),cs=b.d<R*1.3?1-2*b.d/(R*1.3):-1,ramp=mx?1:Math.min(1,.45+b.d/(R*.8+1));
+for(t=-R;t<=R;t+=.5){
+tt=t/R;u=sp?0:(1-Math.sqrt(Math.max(0,1-tt*tt)))*R*.62*cs+b.jt[clampi(Math.round(t+mid),0,b.n-1)];
+x=Math.round(cx0+nx*t+dx*u);y=Math.round(cy0+ny*t+dy*u);if(x<0||y<0||x>=gw||y>=gh)continue;
+i=y*gw+x;if(stp-LS[i]<skip){LS[i]=Math.max(LS[i],stp-skip+3);continue}LS[i]=stp;
+tt=((x-cx0)*nx+(y-cy0)*ny);e=R-Math.abs(tt);e=e>=1?1:e<=0?.15:.15+.85*e;
+j=clampi(Math.round(tt+mid),0,b.n-1);q7=j*7;q=i*C;h=P[q+7];pr=b.pr[j]*(1+(sp?.25:.7)*(LOW[(((j*3/Q+b.sd)&255)<<8)|((b.d*.22/Q)&255)]-.5));
+/* Temas: boya azalınca yalnızca dokunun tepelerine ve dolu kıllara değer (kuru fırça) */
+ct=1;
+if(!mx){
+if(sp){if(l<.75){ct=(LOW[(((y+b.sd)&255)<<8)|((x+b.sd)&255)]*.6+WV[i]*.4-(.62-l*.85))*7;ct=ct<0?0:ct>1?1:ct}}
+else if(l<.62){ct=(WV[i]*.65+pr*.35-(.86-l*1.25))*5;ct=ct<0?0:ct>1?1:ct}}
+d=mx?0:(sp?.75:.5)*Math.min(1,l*1.6)*pr*ct*e*ramp;
+pk=h*(sp?.2:mx?.16:.14)*e*(mx?1:Math.max(ct,.25));
+/* Kıl, tuvaldeki ıslak boyadan alır */
+if(h>.02){
+if(!b.has[j]){for(k=0;k<7;k++)b.c[q7+k]=P[q+k];b.has[j]=1}
+else{f=(mx?.11:sp?.012:.022)*Math.min(1,h*3)/Math.sqrt(Q);for(k=0;k<7;k++)b.c[q7+k]+=(P[q+k]-b.c[q7+k])*f}}
+if(!mx&&l>0){f=.007*l;for(k=0;k<7;k++)b.c[q7+k]+=(b.o[q7+k]-b.c[q7+k])*f}
+if(!b.has[j])continue;
+/* Bırakılan boya alttakiyle karışır */
+hr=h-pk;a=d>0?d/(d+Math.min(hr,1)*(sp?.05:.17)):0;f=h>.02?(mx?.42:sp?.2:.22)*e*(mx?1:Math.max(ct,.2)):0;if(a<f)a=f;
+if(h<.004)a=1;
+if(d<=0&&h<=.02)continue;
+for(k=0;k<7;k++)P[q+k]+=(b.c[q7+k]-P[q+k])*a;
+/* Kalınlık: kıllar boyayı iter, oluk ve sırt bırakır */
+H2=hr+d+(d>0?0:pk);
+b.h[j]+=(H2-b.h[j])*(sp?.05:.1);
+tg=b.h[j]*(sp?pr:mx?.94+.12*(pr-1):.3+.78*pr);
+o=R-Math.abs(tt);if(sp){if(o<2.6*Q)tg+=.5*l*ct+.1}else if(!mx&&o<2*Q&&o>.6*Q)tg+=.16*l;
+H2+=(tg-H2)*(sp?.75:mx?.5:.6)*e*(mx?1:Math.max(ct,.15));
+P[q+7]=H2>2.6?2.6:H2<0?0:H2}
+var g=R*1.6+3;dirty=grow(dirty,cx0-g,cy0-g,cx0+g,cy0+g);pend=grow(pend,cx0-g,cy0-g,cx0+g,cy0+g);
+b.d+=.5;b.l=Math.max(0,b.l-.5/(Q*(sp?620:900)))}
+/* Yol: noktalar yumuşak bir eğriyle birleştirilir, fırça yönü yavaşça döner */
+function walk(x,y){
+var p=path,L=Math.hypot(x-p.x,y-p.y);if(L<.01)return;
+var n=Math.max(1,Math.round(L/.5)),i,tx=(x-p.x)/L,ty=(y-p.y)/L,f=1-Math.exp(-.5/(br.R*.3+1)),m,sx=p.x,sy=p.y;
+if(p.dx==null){p.dx=tx;p.dy=ty}
+if(p.dx*tx+p.dy*ty<-.75){p.dx=tx;p.dy=ty}
+for(i=1;i<=n;i++){p.dx+=(tx-p.dx)*f;p.dy+=(ty-p.dy)*f;m=Math.hypot(p.dx,p.dy)||1;p.dx/=m;p.dy/=m;touch(sx+(x-sx)*i/n,sy+(y-sy)*i/n,p.dx,p.dy)}
+p.x=x;p.y=y}
+function curve(x0,y0,x1,y1,x2,y2){var n=Math.max(1,Math.ceil((Math.hypot(x1-x0,y1-y0)+Math.hypot(x2-x1,y2-y1))/4)),i,t,s;
+for(i=1;i<=n;i++){t=i/n;s=1-t;walk(s*s*x0+2*s*t*x1+t*t*x2,s*s*y0+2*s*t*y1+t*t*y2)}}
+me={tool:'firca',size:1,col:'#cc2d2d',mixc:null,parts:[],
+init:init,rs:rs,snap:commit,undo:undo,
+/* Karışım kâsesi: tüplerden eklenen boyaların ortalaması */
+mixAdd:function(i){me.parts.push(i);return me.mixNow()},
+mixNow:function(){if(!me.parts.length){me.mixc=null;return null}var c=[0,0,0,0,0,0,0];me.parts.forEach(function(i){for(var k=0;k<7;k++)c[k]+=PG[i][k]/me.parts.length});me.mixc=c;return me.mixHex()},
+mixHex:function(){shade(me.mixc,0);return'rgb('+[0,1,2].map(function(k){return lut[Math.min(1,RB[k])*4096|0]})+')'},
+/* Kurut: ıslak katman sertleşir, üstüne sürülen renk artık alttakiyle karışmaz */
+dry:function(){for(var i=0,q=0;i<N;i++,q+=C){var h=P[q+7];if(h>.002){shade(P,q);var a=cover(h);for(var k=0;k<3;k++)P[q+8+k]+=(RB[k]-P[q+8+k])*a;P[q+11]=P[q+11]*(.25+.75*Math.exp(-h*1.3))+h*.9;for(k=0;k<8;k++)P[q+k]=0}}
+pend=[0,0,gw-1,gh-1];dirty=pend.slice()},
+start:function(x,y){commit();dip();path={x:x*Q,y:y*Q,a:x*Q,b:y*Q,dx:null,dy:null,mv:0}},
 move:function(x,y,a,b){
-var L=Math.hypot(x-a,y-b);if(L<1.5)return false;
-var n=Math.ceil(L/Math.max(3,me.R*.5)),pa=a,pb=b;
-for(var i=1;i<=n;i++){var qx=a+(x-a)*i/n,qy=b+(y-b)*i/n;seg(qx,qy,pa,pb);pa=qx;pb=qy}
-moved=1},
-end:function(){
-if(moved||me.tool==='karistir'||!bz.length)return;
-var c=bz[bz.length>>1].c,r=me.R*.8;
-cx.globalAlpha=.15;cx.fillStyle='#000';cx.beginPath();cx.arc(sx+.8,sy+1.2,r,0,6.3);cx.fill();
-cx.globalAlpha=.97;cx.fillStyle='rgb('+c+')';cx.beginPath();cx.arc(sx,sy,r,0,6.3);cx.fill();
-cx.globalAlpha=.3;cx.strokeStyle='#fff';cx.lineWidth=1.3;cx.beginPath();cx.arc(sx,sy,r*.6,3.4,5);cx.stroke();
-cx.globalAlpha=1;moved=1}};
+if(!path||Math.hypot(x-a,y-b)<1.5)return false;
+var p=path,X=x*Q,Y=y*Q,mx=(p.a+X)/2,my=(p.b+Y)/2;curve(p.x,p.y,p.a,p.b,mx,my);p.a=X;p.b=Y;p.mv=1},
+end:function(){if(!path)return;var p=path,r=br.R;
+if(p.mv)walk(p.a,p.b);else if(!br.mx){p.x-=r*.35;p.y-=r*.25;walk(p.a+r*.75,p.b+r*.55)}
+path=null},
+tick:function(){if(!dirty)return;render(dirty);dirty=null;cx.save();cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(off,0,0,gw/Q*D,gh/Q*D);cx.restore()}};
 return me},
 pastel:function(){
 /* Boya katmanı piksel piksel tutulur (renk + örtme). Pastel çubuğu yalnızca kâğıdın yüksek
@@ -809,7 +893,8 @@ var bar=kk?'<div class="bar" role="toolbar" aria-label="Karakalem araçları">'
 +'<div class="grp"><button class="chip" id="acm" title="Kalemi açacakla sivrilt">Kalemi aç</button><button class="chip" id="und" title="Ctrl+Z">Geri al</button><button class="chip" id="clr">Temizle</button><button class="chip" id="sav">Kaydet</button></div></div>':oil?'<div class="bar" role="toolbar" aria-label="Yağlıboya araçları">'
 +'<div class="grp" role="group" aria-label="Araç"><span>Araç</span>'+chip('tool','firca','Fırça',1)+chip('tool','spatula','Spatula')+chip('tool','karistir','Karıştırıcı')+'</div>'
 +'<div class="grp" role="group" aria-label="Kalınlık"><span>Kalınlık</span>'+chip('size',0,'İnce')+chip('size',1,'Orta',1)+chip('size',2,'Kalın')+'</div>'
-+tubes()+acts+'</div>':wc?'<div class="bar" role="toolbar" aria-label="Suluboya araçları">'
++tubes()+'<div class="grp" role="group" aria-label="Karışım"><span>Karışım</span><button class="mixb" id="mxb" title="Karışımı kullan" aria-label="Karışım rengi">boş</button><button class="chip" id="mxe" title="Seçili rengi karışıma bir ölçü ekler">+ Seçili rengi ekle</button><button class="chip" id="mxs">Boşalt</button></div>'
++'<div class="grp"><button class="chip" id="kur" title="Boyayı kurutur: üstüne sürdüğün renk artık alttakiyle karışmaz">Kurut</button><button class="chip" id="und" title="Ctrl+Z">Geri al</button><button class="chip" id="clr">Temizle</button><button class="chip" id="sav">Kaydet</button></div></div>':wc?'<div class="bar" role="toolbar" aria-label="Suluboya araçları">'
 +'<div class="grp" role="group" aria-label="Araç"><span>Araç</span>'+chip('tool','firca','Fırça',1,'Boyalı fırça')+chip('tool','su','Temiz su',0,'Kâğıdı ıslatır, kuru boyayı biraz çözer')+chip('tool','pecete','Peçete',0,'Islak boyayı emer, açık alan açar')+'</div>'
 +'<div class="grp" role="group" aria-label="Su miktarı"><span>Su</span>'+chip('water',0,'Az',0,'Keskin kenar, kuru fırça dokusu')+chip('water',1,'Orta',1)+chip('water',2,'Çok',0,'Açık renk, geniş yayılma')+'</div>'
 +'<div class="grp" role="group" aria-label="Fırça kalınlığı"><span>Fırça</span>'+chip('size',0,'İnce')+chip('size',1,'Orta',1)+chip('size',2,'Kalın')+'</div>'
@@ -823,9 +908,9 @@ var bar=kk?'<div class="bar" role="toolbar" aria-label="Karakalem araçları">'
 +'<div class="grp" role="group" aria-label="Boyut"><span>Boyut</span>'+chip('size',0,'Küçük')+chip('size',1,'Orta',1)+chip('size',2,'Büyük')+'</div>'
 +'<div class="grp" role="group" aria-label="Hazır hareketler"><span>Desen</span><button class="chip" id="zem" title="Battal ebru: tekneyi seçili renkle kapla">Zemin at</button><button class="chip" id="gel" title="Bizle sağa sola giderek çekilir">Gelgit</button><button class="chip" id="tcek" title="Tarağı tekne boyunca çek">Tarak çek</button></div>'
 +tubes()+'<div class="grp"><button class="chip pr" id="bas">Kâğıdı bas</button><button class="chip" id="und" title="Ctrl+Z">Geri al</button><button class="chip" id="clr">Suyu temizle</button><button class="chip" id="sav">Kaydet</button></div></div>':'';
-el.innerHTML=bar+'<div class="stage'+(eb?' eb':'')+(kk?' wc ps kk':'')+(t.dk?' dk':'')+(wc?' wc':'')+(ps?' wc ps':'')+'" style="--sb:'+t.sb+';--sc:'+t.sc+(oil?';background-image:url('+TILE.toDataURL()+')':wc?';background-image:url('+PAPER.toDataURL()+')':ps?';background-image:url('+ptl.toDataURL()+')':kk?';background-image:url('+KPAPER.toDataURL()+')':'')+'">'+(eb?'<div class="tekne"><div class="su"><canvas id="cv" aria-label="Ebru teknesi"></canvas></div></div>':'<canvas id="cv" aria-label="'+t.ad+' çizim alanı"></canvas>')
+el.innerHTML=bar+'<div class="stage'+(oil?' oil':'')+(eb?' eb':'')+(kk?' wc ps kk':'')+(t.dk?' dk':'')+(wc?' wc':'')+(ps?' wc ps':'')+'" style="--sb:'+t.sb+';--sc:'+t.sc+(oil?';background-image:url('+TILE.toDataURL()+')':wc?';background-image:url('+PAPER.toDataURL()+')':ps?';background-image:url('+ptl.toDataURL()+')':kk?';background-image:url('+KPAPER.toDataURL()+')':'')+'">'+(eb?'<div class="tekne"><div class="su"><canvas id="cv" aria-label="Ebru teknesi"></canvas></div></div>':'<canvas id="cv" aria-label="'+t.ad+' çizim alanı"></canvas>')
 +(oil||kk||wc||ps||eb?'':'<div class="tools"><button id="clr">Temizle</button><button id="sav">Kaydet</button></div>')
-+'<p class="hint">'+(eb?'Damlat: basılı tuttukça damla büyür. Biz ve tarakla boyaları çek. Bitince Kâğıdı bas.':ps?'Pastel kâğıdın pürüzlerine tutunur; hafif bastırınca kâğıdın dokusu görünür. Parmakla ya da peçeteyle yayarak boşlukları doldur ve renkleri karıştır.':wc?'Fırçayla boya. Islak boya kâğıtta kendiliğinden yayılır, kururken kenarları koyulaşır. Islak alana başka renk değdirirsen renkler birbirine akar.':kk?'Kalem elinde. Basılı tutup çiz: H kalemler sert ve açık, B kalemler yumuşak ve koyu, kömür mat siyah iz bırakır. Uç çizdikçe körelir; Kalemi aç ile sivrilt.':oil?'Basılı tutup sürükle. Her yeni darbede fırça boyaya yeniden batar. Islak boyanın üstünden geçersen renkler tuvalde karışır.':'Fareye basılı tutarak boya, bırakınca boya durur. Telefonda parmağınla boya; kaydırmak için sahnenin dışına dokun.'+(PAL.length?' Aşağıdan bir renk seç, tek renkle boya.':''))+'</p>'
++'<p class="hint">'+(eb?'Damlat: basılı tuttukça damla büyür. Biz ve tarakla boyaları çek. Bitince Kâğıdı bas.':ps?'Pastel kâğıdın pürüzlerine tutunur; hafif bastırınca kâğıdın dokusu görünür. Parmakla ya da peçeteyle yayarak boşlukları doldur ve renkleri karıştır.':wc?'Fırçayla boya. Islak boya kâğıtta kendiliğinden yayılır, kururken kenarları koyulaşır. Islak alana başka renk değdirirsen renkler birbirine akar.':kk?'Kalem elinde. Basılı tutup çiz: H kalemler sert ve açık, B kalemler yumuşak ve koyu, kömür mat siyah iz bırakır. Uç çizdikçe körelir; Kalemi aç ile sivrilt.':oil?'Basılı tutup sürükle. Her darbede fırça boyaya yeniden batar, boya bittikçe iz kurulaşır. Islak boyanın üstünden geçersen renkler karışır; karışmasın istersen önce Kurut.':'Fareye basılı tutarak boya, bırakınca boya durur. Telefonda parmağınla boya; kaydırmak için sahnenin dışına dokun.'+(PAL.length?' Aşağıdan bir renk seç, tek renkle boya.':''))+'</p>'
 +(PAL.length?'<div class="pal" role="group" aria-label="Renk seç"><button class="sw on" data-c="" title="Karışık" aria-label="Karışık renkler"></button>'+PAL.map(function(c,i){return '<button class="sw" data-c="'+c+'" style="background:'+c+'" aria-label="Renk '+(i+1)+'"></button>'}).join('')+'</div>':'')
 +'</div>'+(eb?'<div class="wrap ipw" id="ipler" hidden><h3>Kuruma ipi</h3><p class="lead">Bastığın ebrular burada kurur. Birine tıklarsan bilgisayarına indirilir.</p><div class="rope" id="rope"></div></div>':'')+'<div class="wrap at"><h1>'+t.ad+'</h1><p class="lead">'+t.d+'</p><ol>'+t.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="ip">'+t.i+'</p>'
 +(kk?'<h3>Kalem dereceleri</h3><p>Kalemin üstündeki harf ve sayı, grafit ucun sertliğini gösterir. <b>H</b> (İngilizce <i>hard</i>, sert) kalemler açık ve ince, <b>B</b> (<i>black</i>, siyah) kalemler yumuşak ve koyu iz bırakır. <b>HB</b> tam ortadadır. Sayı büyüdükçe özellik artar: 6H çok açık, 8B çok koyudur.</p>'
@@ -837,7 +922,7 @@ el.innerHTML=bar+'<div class="stage'+(eb?' eb':'')+(kk?' wc ps kk':'')+(t.dk?' d
 +(ps?'<h3>Pastel teknikleri</h3><dl class="gl"><dt>Kâğıt dişi</dt><dd>Pastel kâğıdının yüzeyi pürüzlüdür. Toz boya bu pürüzlerin tepelerine tutunur, çukurlarda kâğıdın rengi görünür.</dd><dt>Hafif ve sert baskı</dt><dd>Hafif bastırırsan yalnızca tepelere boya değer, dokulu bir iz kalır. Sert bastırırsan boya çukurlara da işler.</dd><dt>Yatırarak boyama</dt><dd>Çubuğu yan yatırıp sürersen geniş alanları hızlıca, taneli bir dokuyla boyarsın.</dd><dt>Parmakla yayma</dt><dd>Parmağınla sürttüğünde toz boya çukurlara dolar, renkler birbirine karışır ve yüzey pürüzsüzleşir.</dd><dt>Peçeteyle yayma</dt><dd>Peçete daha geniş ve yumuşak yayar, biraz da boya alır. Gökyüzü ve sis gibi yumuşak geçişler için idealdir.</dd><dt>Katmanlama</dt><dd>Yayılmış bir alanın üstüne hafifçe yeni renk ekle. İki renk dokunun arasından birlikte görünür.</dd><dt>Renkli kâğıt</dt><dd>Pastel genellikle renkli kâğıda yapılır. Koyu kâğıtta açık renkler parlar.</dd><dt>Sabitleme</dt><dd>Biten resme fiksatif sıkılır, böylece toz boya dökülmez.</dd></dl>':'')
 +(wc?'<h3>Suluboya teknikleri</h3><dl class="gl"><dt>Islak üstüne ıslak</dt><dd>Kâğıdı önce temiz suyla ıslat, sonra boyayı değdir. Boya yumuşak kenarlarla kendiliğinden yayılır.</dd><dt>Kuru üstüne ıslak</dt><dd>Kuru kâğıda boya sür. Kenarlar keskin ve net olur.</dd><dt>Kuru fırça</dt><dd>Çok az suyla boya. Fırça kâğıdın pürüzlerine takılır, dokulu bir iz kalır.</dd><dt>Katman (lavi)</dt><dd>Kuruyan rengin üstüne ince bir renk daha sür. Suluboya şeffaf olduğu için alttaki renk görünür ve iki renk göz önünde karışır.</dd><dt>Peçeteyle açma</dt><dd>Islak boyaya kuru peçete bastır. Boya emilir, açık bir alan kalır. Bulut yapmak için idealdir.</dd><dt>Kenar koyulaşması</dt><dd>Su kururken boyayı kenarlara taşır. Bu yüzden kuruyan lekelerin kenarı daha koyu olur.</dd><dt>Tanecik (granülasyon)</dt><dd>Kuruyan boya kâğıdın çukurlarına çöker, yüzeyde ince bir benek dokusu oluşur.</dd></dl>':'')
 +(t.g?'<h3>Atölye görevleri</h3><ol>'+t.g.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>':'')+'</div>';
-cv=$('#cv');cx=cv.getContext('2d',oil?{willReadFrequently:true}:undefined);
+cv=$('#cv');cx=cv.getContext('2d');
 fx=FX[t.id]();
 if(oil||wc||ps||eb)fx.col=t.tub[t.def][1];
 if(ps)fx.paper=ptl;
@@ -914,6 +999,13 @@ fx.onwear=klDraw;
 $('#acm').onclick=function(){fx.sharpen();klDraw()};
 klDraw()}
 var kur=$('#kur');if(kur)kur.onclick=function(){fx.snap();fx.dry()};
+if(oil){
+var mb=$('#mxb'),sonT=t.def,kull=function(h){if(!h)return;mb.style.background=h;mb.textContent='';mb.classList.add('dolu','on');[].forEach.call(el.querySelectorAll('.sw'),function(x){x.classList.remove('on')});
+var say={};fx.parts.forEach(function(i){say[i]=(say[i]||0)+1});$('#cn').textContent=Object.keys(say).map(function(i){return say[i]+' '+t.tub[i][0]}).join(' + ');
+if(fx.tool==='karistir'){fx.tool='firca';press('tool',el.querySelector('.chip[data-v=firca]'))}};
+$('#mxe').onclick=function(){t.tub.forEach(function(c,i){if(c[1]===fx.col)sonT=i});kull(fx.mixAdd(sonT))};
+mb.onclick=function(){kull(fx.mixNow())};
+$('#mxs').onclick=function(){fx.parts=[];fx.mixc=null;mb.style.background='';mb.textContent='boş';mb.classList.remove('dolu','on');var b=el.querySelectorAll('.sw')[sonT];if(b)b.click()}}
 var und=$('#und');if(und)und.onclick=function(){fx.undo()};
 function press(g,b){[].forEach.call(el.querySelectorAll('.chip[data-g='+g+']'),function(x){x.setAttribute('aria-pressed',x===b)})}
 [].forEach.call(el.querySelectorAll('.chip[data-g]'),function(b){b.onclick=function(){var g=b.dataset.g,v=b.dataset.v;fx[g]=isNaN(+v)?v:+v;press(g,b);
@@ -923,7 +1015,7 @@ if(MAT[fx.tool]){[].forEach.call(el.querySelectorAll('.grp[data-m]'),function(x)
 if(klDraw)klDraw()}}});
 var sws=el.querySelectorAll('.sw');
 [].forEach.call(sws,function(b){b.onclick=function(){col=b.dataset.c||null;
-if(t.tub){fx.col=b.dataset.c;$('#cn').textContent=b.dataset.n;var dw=t.draw||(oil?['firca','spatula']:['firca']);if(dw.indexOf(fx.tool)<0){fx.tool=dw[0];press('tool',el.querySelector('.chip[data-v='+dw[0]+']'))}}
+if(t.tub){fx.col=b.dataset.c;if(oil){fx.mixc=null;$('#mxb').classList.remove('on')}$('#cn').textContent=b.dataset.n;var dw=t.draw||(oil?['firca','spatula']:['firca']);if(dw.indexOf(fx.tool)<0){fx.tool=dw[0];press('tool',el.querySelector('.chip[data-v='+dw[0]+']'))}}
 [].forEach.call(sws,function(x){x.classList.toggle('on',x===b)})}});
 loop();
 }
