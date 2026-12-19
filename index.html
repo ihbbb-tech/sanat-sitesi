@@ -166,10 +166,7 @@ dialog p{color:#fff;text-align:center;margin:10px 0 0}
 .pk.on{box-shadow:0 0 0 3px #2b2d31;transform:scale(1.1)}
 .chip.pr{background:var(--ac);color:#fff;border-color:var(--ac)}
 .grp[hidden]{display:none}
-.stage.kk canvas{cursor:none}
-.kl{position:absolute;left:0;top:0;z-index:3;pointer-events:none;will-change:transform}
-.kl .gol{filter:brightness(0) blur(3px);opacity:.22;transition:transform .12s}
-.kl .ob{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.stage.kk canvas{cursor:crosshair}
 .chip.pr:hover{background:#8f3d20}
 /* Ebru teknesi */
 .stage.eb{background:radial-gradient(ellipse at 50% 35%,#5d4634,#2b2019 75%);perspective:1500px;perspective-origin:50% 30%}
@@ -388,26 +385,6 @@ function paper(){if(PAPER)return;PH=vnoise([[4,.42],[8,.32],[16,.18],[64,.08]]);
 /* ---- Resim kâğıdı: ince diş ---- */
 var KPH=null,KPAPER=null;
 function kpaper(){if(KPAPER)return;KPH=vnoise([[2,.45],[4,.3],[8,.15],[32,.1]]);KPAPER=ptile(KPH,[244,241,234],.1,.05)}
-/* ---- Elde tutulan araçların çizimi (uç noktası 0, h/2) ---- */
-function tsvg(k,lab,wr){
-var f='font-family="Jost,sans-serif"';
-if(k==='kalem'||k==='komur'){
-var ko=k==='komur',g=ko?3:1.5,bw=Math.min(g,.3+wr*g*1.1),
-body=ko?['#47474a','#2b2b2e','#19191b']:['#5d9a6b','#3d7550','#285238'];
-return['<svg width="172" height="16" viewBox="0 0 172 16"><defs><linearGradient id="b'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+body[0]+'"/><stop offset=".34" stop-color="'+body[0]+'"/><stop offset=".35" stop-color="'+body[1]+'"/><stop offset=".66" stop-color="'+body[1]+'"/><stop offset=".67" stop-color="'+body[2]+'"/><stop offset="1" stop-color="'+body[2]+'"/></linearGradient>'
-+'<linearGradient id="w'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d9b2"/><stop offset=".5" stop-color="#dcb986"/><stop offset="1" stop-color="#b98f5c"/></linearGradient>'
-+'<linearGradient id="g'+k+'" x1="0" y1="0" x2="0" y2="1">'+(ko?'<stop offset="0" stop-color="#2a2826"/><stop offset="1" stop-color="#0f0e0d"/>':'<stop offset="0" stop-color="#8a8e95"/><stop offset=".45" stop-color="#555960"/><stop offset="1" stop-color="#33363b"/>')+'</linearGradient></defs>'
-+'<polygon points="30,1 30,15 9,'+(8+g)+' 9,'+(8-g)+'" fill="url(#w'+k+')"/>'
-+'<path d="M14 6.5 L28 3 M14 9.5 L28 13" stroke="#c49a66" stroke-width=".5"/>'
-+'<polygon points="9,'+(8-g)+' 9,'+(8+g)+' 0,'+(8+bw)+' 0,'+(8-bw)+'" fill="url(#g'+k+')"/>'
-+'<path d="M30 1 q2.2 2.3 0 4.6 q2.2 2.3 0 4.6 q2.2 2.4 0 4.8 L164 15 L164 1 Z" fill="url(#b'+k+')"/>'
-+'<rect x="164" y="1" width="5" height="14" fill="#dcbf92"/><circle cx="169" cy="8" r="'+(ko?2.6:1.3)+'" fill="#1d1d1f"/>'
-+'<text x="112" y="10.7" font-size="6.6" '+f+' fill="'+(ko?'#e6e6e6':'#ecd27c')+'" letter-spacing=".7">'+lab+'</text></svg>',172,16,-35]}
-if(k==='fuzen')return['<svg width="124" height="12" viewBox="0 0 124 12"><path d="M0 5 L7 1.5 Q40 .4 70 1.9 T122 1.4 Q124 6 122 10.6 Q90 11.7 60 10.3 T8 11 Z" fill="#23211e"/><path d="M14 3.6 Q50 2.6 110 3.3" stroke="#45403a" stroke-width=".9" fill="none"/><path d="M20 8.6 Q60 9.5 115 8.7" stroke="#121110" stroke-width=".9" fill="none"/><polygon points="0,5 7,1.5 8,11 0,7" fill="#4c4844"/></svg>',124,12,-38];
-if(k==='dagit')return['<svg width="130" height="14" viewBox="0 0 130 14"><path d="M0 7 L26 1 L104 1 L130 7 L104 13 L26 13 Z" fill="#ddd9d0"/><path d="M0 7 L11 4.5 L11 9.5 Z" fill="#6c6c70"/><path d="M34 1 l-6 12 M48 1 l-6 12 M62 1 l-6 12 M76 1 l-6 12 M90 1 l-6 12 M104 1 l-6 12" stroke="#bdb7ab" stroke-width=".8"/><path d="M26 1 L104 1" stroke="#fff" stroke-opacity=".6"/></svg>',130,14,-35];
-if(k==='hamur')return['<svg width="46" height="30" viewBox="0 0 46 30"><path d="M1 15 C2 6 14 1 26 2 C38 3 45 9 44 17 C43 26 30 29 19 28 C8 27 0 23 1 15 Z" fill="#8e9298"/><path d="M9 10 C15 6 24 5 32 7" stroke="#b6bac0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M2 16 C4 20 7 22 10 23" stroke="#5c5f65" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',46,30,-20];
-return['<svg width="58" height="22" viewBox="0 0 58 22"><rect x="0" y="2" width="56" height="18" rx="2" fill="#f6f5f0"/><rect x="0" y="2" width="5" height="18" rx="1" fill="#dcd8cd"/><rect x="20" y="1" width="38" height="20" rx="1" fill="#2f5fa5"/><text x="26" y="14.4" font-size="7" '+f+' fill="#fff" letter-spacing=".6">SİLGİ</text></svg>',58,22,-25]}
-
 var PPH=null;
 function ppaper(c){if(!PPH)PPH=vnoise([[2,.22],[4,.36],[8,.26],[32,.16]]);return ptile(PPH,rgb(c),.16,.1)}
 
@@ -604,29 +581,35 @@ karakalem:function(){
 /* Kalem izi piksel piksel tutulur: renk = malzemenin tonu (grafit soğuk gri, kömür sıcak siyah), örtme = koyuluk.
    Her derecenin ulaşabileceği bir en koyu tonu vardır; iz yalnızca koyulaşır, sert kalem yumuşağın üstünü açmaz.
    Uç kâğıdın dişlerine tutunur; yumuşak kalem ve kömür daha taneli, sert kalem daha düzgün iz bırakır.
+   Çizgi yumuşatılmış bir eğri üstünde kesintisiz ilerler; kâğıt dokusu izi koparmaz, yalnızca tonunu kırar.
+   Aynı geçişte üst üste binen izler koyulaşmaz (boncuklanma olmaz), geri dönüp tarayınca koyulaşır.
    Uç çizdikçe körelir, çizgi kalınlaşır ve yumuşar. */
-var gw,gh,img,L,dirty=null,full=1,SN=[],F=null,FR=0,lw=-1,me;
+var gw,gh,img,L,dirty=null,full=1,SN=[],F=null,FR=0,Q=1,KS=1,LS,SA,no=0,path=null,pn=.5,me;
+var TB={grafit:.78,komur:.7,fuzen:.5},GC={grafit:[.84,.15],komur:[.88,.11],fuzen:[.74,.24]};
 var TN={grafit:[42,44,49],komur:[20,18,16],fuzen:[28,26,24]},PR=[.25,.55,.85];
-function alloc(){gw=Math.ceil(W);gh=Math.ceil(H);img=cx.createImageData(gw,gh);L=img.data;full=1}
+function dizi(){LS=new Int32Array(gw*gh).fill(-1e6);SA=new Float32Array(gw*gh);KS=DPR()/Q}
+function alloc(){Q=D;gw=Math.ceil(W*Q);gh=Math.ceil(H*Q);img=cx.createImageData(gw,gh);L=img.data;full=1;dizi()}
 function mark(a,b,c,d){a=Math.max(0,Math.floor(a));b=Math.max(0,Math.floor(b));c=Math.min(gw-1,Math.ceil(c));d=Math.min(gh-1,Math.ceil(d));if(c<a||d<b)return;
 if(!dirty)dirty=[a,b,c,d];else{if(a<dirty[0])dirty[0]=a;if(b<dirty[1])dirty[1]=b;if(c>dirty[2])dirty[2]=c;if(d>dirty[3])dirty[3]=d}}
-function th(k,j){return KPH[((j&255)<<8)|(k&255)]}
+function th(k,j){return KPH[((j*KS&255)<<8)|(k*KS&255)]}
 function dep(i,tn,lim,a){var q=i*4,A=L[q+3]/255;if(A>=lim||a<=0)return;var na=A+(lim-A)*Math.min(1,a),k=(na-A)/na;
 L[q]+=(tn[0]-L[q])*k;L[q+1]+=(tn[1]-L[q+1])*k;L[q+2]+=(tn[2]-L[q+2])*k;L[q+3]=na*255}
 function G(t){return me.M[t][me['g_'+t]]}
-function P(){return me.pen!=null?Math.max(.1,me.pen):PR[me.press]}
-function tip(x,y,v){
-var t=me.tool,g=G(t),p=P(),tn=TN[t],w=me.wr[t],
-lim=Math.min(.98,g[2]*(.5+.55*p)),rate=g[3]*(.55+.8*p)*Math.max(.45,1-v/70),r=g[4]*(1+1.6*w)*(.85+.3*p)/2,T=g[5]-p*.25,K=g[6]*(1-.35*w),
-j,k,d,f,i,A,c;
-for(j=Math.floor(y-r-1);j<=y+r+1;j++)for(k=Math.floor(x-r-1);k<=x+r+1;k++){if(k<0||j<0||k>=gw||j>=gh)continue;
-d=Math.hypot(k+.5-x,j+.5-y);f=r+.5-d;if(f<=0)continue;if(f>1)f=1;
-i=j*gw+k;A=L[i*4+3]/255;c=(th(k,j)-T+A*.12)*K;if(c<=0)continue;if(c>1)c=1;
-dep(i,tn,lim,rate*f*c)}
-/* Kömür tozu: çizginin çevresine dağılan kırıntılar */
-if(t!=='grafit'&&Math.random()<(t==='fuzen'?.5:.3)){k=Math.floor(x+rnd(-4,4)*(r+1));j=Math.floor(y+rnd(-3,5)*(r+1));
-if(k>=0&&j>=0&&k<gw&&j<gh&&th(k,j)>.45)dep(j*gw+k,tn,lim*.6,rnd(.2,.6))}
-mark(x-r*5-2,y-r*5-2,x+r*5+2,y+r*5+2)}
+function P(){return me.pen!=null?Math.max(.08,pn):PR[me.press]}
+function tip(x,y){
+var t=me.tool,g=G(t),p=P(),tn=TN[t],w=me.wr[t],base=TB[t],
+lim=Math.min(.98,g[2]*(.76+.46*p)),gec=GC[t][0]+GC[t][1]*p,r=Math.max(.55,g[4]*(1+1.2*w)*(.8+.4*p)/2*Q),T=g[5]-p*.25,K=g[6]*(1-.35*w),
+x0=Math.max(0,Math.floor(x-r-1)),x1=Math.min(gw-1,Math.ceil(x+r+1)),y0=Math.max(0,Math.floor(y-r-1)),y1=Math.min(gh-1,Math.ceil(y+r+1)),ara=Math.max(8,r*6/(.45*Q)),
+j,k,f,i,c,s;no++;
+for(j=y0;j<=y1;j++)for(k=x0;k<=x1;k++){
+f=r+.5-Math.sqrt((k-x)*(k-x)+(j-y)*(j-y));if(f<=0)continue;if(f>1)f=1;
+i=j*gw+k;if(no-LS[i]>ara)SA[i]=0;LS[i]=no;
+c=(th(k,j)-T)*K;c=base+(1-base)*(c<0?0:c>1?1:c);
+s=f*c*gec;if(s>SA[i]){dep(i,tn,lim,(s-SA[i])/(1-SA[i]));SA[i]=s}}
+/* Kömür tozu: çizginin hemen çevresinde ince kırıntılar */
+if(t!=='grafit'&&Math.random()<.1){k=Math.floor(x+rnd(-2.5,2.5)*(r+1));j=Math.floor(y+rnd(-2,3)*(r+1));
+if(k>=0&&j>=0&&k<gw&&j<gh&&th(k,j)>.5)dep(j*gw+k,tn,lim*.4,rnd(.15,.4))}
+mark(x-r*4-4,y-r*4-4,x+r*4+4,y+r*4+4)}
 function grab(x,y,R){FR=R;var n=2*R+1,x0=Math.round(x),y0=Math.round(y),dx,dy,k,j,q,fi,A;F=new Float32Array(n*n*4);
 for(dy=-R;dy<=R;dy++)for(dx=-R;dx<=R;dx++){k=x0+dx;j=y0+dy;if(k<0||j<0||k>=gw||j>=gh)continue;q=(j*gw+k)*4;fi=((dy+R)*n+dx+R)*4;A=L[q+3]/255;
 F[fi]=L[q]*A;F[fi+1]=L[q+1]*A;F[fi+2]=L[q+2]*A;F[fi+3]=A}}
@@ -641,29 +624,28 @@ F[fi]+=(lr-F[fi])*f;F[fi+1]+=(lg-F[fi+1])*f;F[fi+2]+=(lb-F[fi+2])*f;F[fi+3]+=(A-
 if(na>.004){L[i]=nr/na;L[i+1]=ng/na;L[i+2]=nb/na;L[i+3]=na*255}else L[i+3]=0}
 mark(x0-R,y0-R,x0+R,y0+R)}
 /* Hamur silgi yumuşak ve geniş kaldırır (kömürü daha kolay); plastik silgi keskin kenarla siler */
-function erase(x,y){var h=me.tool==='hamur',r=h?11:6,j,k,d,f,i,ch;
+function erase(x,y){var h=me.tool==='hamur',r=(h?11:6)*Q,j,k,d,f,i,ch;
 for(j=Math.floor(y-r-1);j<=y+r+1;j++)for(k=Math.floor(x-r-1);k<=x+r+1;k++){if(k<0||j<0||k>=gw||j>=gh)continue;d=Math.hypot(k+.5-x,j+.5-y);
 i=(j*gw+k)*4;ch=L[i]<32?1.5:1;
-if(h){if(d>r)continue;f=(1-d/r)*.22*ch}else{f=r+.5-d;if(f<=0)continue;if(f>1)f=1;f*=.55}
+if(h){if(d>r)continue;f=(1-d/r)*.16*ch}else{f=r+.5-d;if(f<=0)continue;if(f>1)f=1;f*=.55}
 L[i+3]*=1-Math.min(1,f)}
 mark(x-r-1,y-r-1,x+r+1,y+r+1)}
-function wear(dist){var t=me.tool,g=me['g_'+t],rt=t==='grafit'?(.15+.85*g/7)/2600:t==='komur'?1/1300:1/900;
-me.wr[t]=Math.min(1,me.wr[t]+dist*rt);var q=Math.round(me.wr[t]*12);if(q!==lw){lw=q;if(me.onwear)me.onwear()}}
-me={mp:'css',tool:'grafit',g_grafit:3,g_komur:2,g_fuzen:1,press:1,pen:null,wr:{grafit:0,komur:0,fuzen:0},
+function wear(dist){var t=me.tool,g=me['g_'+t],rt=t==='grafit'?(.15+.85*g/7)/5200:t==='komur'?1/2600:1/1800;me.wr[t]=Math.min(1,me.wr[t]+dist*rt)}
+function walk(x,y){var p=path,t=me.tool,l=Math.hypot(x-p.x,y-p.y),st=(t==='dagit'?1.2:TN[t]?.45:.8)*Q,u=l,ux,uy;if(l<1e-4)return;ux=(x-p.x)/l;uy=(y-p.y)/l;
+/* Adımlar parçalar arasında taşınır: aralık hep eşit kalır */
+var d=st-p.art;while(d<=l){var qx=p.x+ux*d,qy=p.y+uy*d;if(me.pen!=null)pn+=(me.pen-pn)*.06;if(TN[t])tip(qx,qy);else if(t==='dagit')smear(qx,qy);else erase(qx,qy);d+=st}
+p.art=l-(d-st);p.x=x;p.y=y;if(TN[t])wear(l/Q)}
+function curve(x0,y0,x1,y1,x2,y2){var n=Math.max(1,Math.ceil((Math.hypot(x1-x0,y1-y0)+Math.hypot(x2-x1,y2-y1))/(2*Q))),i,t,s;for(i=1;i<=n;i++){t=i/n;s=1-t;walk(s*s*x0+2*s*t*x1+t*t*x2,s*s*y0+2*s*t*y1+t*t*y2)}}
+me={mp:1.5e6,tool:'grafit',g_grafit:3,g_komur:2,g_fuzen:1,press:1,pen:null,wr:{grafit:0,komur:0,fuzen:0},
 init:alloc,rs:function(){/* Tablet çevrilince kâğıt genişler, resim yerinde kalır */
-var w=gw,h=gh,o=L,y;if(Math.ceil(W)>w||Math.ceil(H)>h){img=cx.createImageData(Math.max(w,Math.ceil(W)),Math.max(h,Math.ceil(H)));L=img.data;gw=img.width;gh=img.height;for(y=0;y<h;y++)L.set(o.subarray(y*w*4,(y+1)*w*4),y*gw*4);SN=[]}full=1},
+var w=gw,h=gh,o=L,y;if(Math.ceil(W*Q)>w||Math.ceil(H*Q)>h){img=cx.createImageData(Math.max(w,Math.ceil(W*Q)),Math.max(h,Math.ceil(H*Q)));L=img.data;gw=img.width;gh=img.height;for(y=0;y<h;y++)L.set(o.subarray(y*w*4,(y+1)*w*4),y*gw*4);SN=[];dizi()}full=1},
 snap:function(){SN.push(L.slice());if(SN.length>10)SN.shift()},
 undo:function(){var s=SN.pop();if(s&&s.length===L.length){L.set(s);full=1}},
-sharpen:function(){if(me.wr[me.tool]!=null)me.wr[me.tool]=0;lw=-1},
-bg:function(g){g.save();g.setTransform(DPR(),0,0,DPR(),0,0);g.fillStyle=g.createPattern(KPAPER,'repeat');g.fillRect(0,0,W,H);g.restore()},
-start:function(x,y){me.snap();var t=me.tool;if(t==='dagit')grab(x,y,9);else if(TN[t])tip(x,y,0);else erase(x,y)},
-move:function(x,y,a,b){
-var v=Math.hypot(x-a,y-b);if(v<.5)return false;
-var t=me.tool,st=t==='dagit'?1.5:.6,n=Math.ceil(v/st),i,qx,qy;
-for(i=1;i<=n;i++){qx=a+(x-a)*i/n;qy=b+(y-b)*i/n;
-if(TN[t])tip(qx,qy,v);else if(t==='dagit')smear(qx,qy);else erase(qx,qy)}
-if(TN[t])wear(v)},
-end:function(){F=null},
+sharpen:function(){if(me.wr[me.tool]!=null)me.wr[me.tool]=0},
+bg:function(g){g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=g.createPattern(KPAPER,'repeat');g.fillRect(0,0,g.canvas.width,g.canvas.height);g.restore()},
+start:function(x,y){me.snap();var t=me.tool;x*=Q;y*=Q;if(me.pen!=null)pn=me.pen*.6;path={x:x,y:y,a:x,b:y,art:0};if(t==='dagit')grab(x,y,Math.round(9*Q));else if(TN[t])tip(x,y);else erase(x,y)},
+move:function(x,y,a,b){if(!path||Math.hypot(x-a,y-b)<.6)return false;var p=path,X=p.a+(x*Q-p.a)*.7,Y=p.b+(y*Q-p.b)*.7;curve(p.x,p.y,p.a,p.b,(p.a+X)/2,(p.b+Y)/2);p.a=X;p.b=Y;p.sx=x*Q;p.sy=y*Q},
+end:function(){if(path&&path.sx!=null){walk(path.a,path.b);walk(path.sx,path.sy)}path=null;F=null},
 tick:function(){
 if(!dirty&&!full)return;
 if(full){cx.putImageData(img,0,0);full=0}else cx.putImageData(img,0,0,dirty[0],dirty[1],dirty[2]-dirty[0]+1,dirty[3]-dirty[1]+1);
@@ -1040,9 +1022,9 @@ var bar=kk?'<div class="bar" role="toolbar" aria-label="Karakalem araçları">'
 +'<div class="grp" role="group" aria-label="Boyut"><span>Boyut</span>'+chip('size',0,'Küçük')+chip('size',1,'Orta',1)+chip('size',2,'Büyük')+'</div>'
 +'<div class="grp" role="group" aria-label="Hazır hareketler"><span>Desen</span><button class="chip" id="zem" title="Battal ebru: tekneyi seçili renkle kapla">Zemin at</button><button class="chip" id="gel" title="Bizle sağa sola giderek çekilir">Gelgit</button><button class="chip" id="tcek" title="Tarağı tekne boyunca çek">Tarak çek</button></div>'
 +tubes()+'<div class="grp"><button class="chip pr" id="bas">Kâğıdı bas</button><button class="chip" id="und" title="Ctrl+Z">Geri al</button><button class="chip" id="clr">Suyu temizle</button><button class="chip" id="sav">Kaydet</button></div></div>':'';
-el.innerHTML=bar+'<div class="stage'+(oil?' oil':'')+(eb?' eb':'')+(kk?' wc ps kk':'')+(t.dk?' dk':'')+(wc?' wc':'')+(ps?' wc ps':'')+'" style="--sb:'+t.sb+';--sc:'+t.sc+(oil?';background-image:url('+TILE.toDataURL()+')':wc?';background-image:url('+wp.u+');background-size:'+wp.css:ps?';background-image:url('+ptl.toDataURL()+')':kk?';background-image:url('+KPAPER.toDataURL()+')':'')+'">'+(eb?'<div class="tekne"><div class="su"><canvas id="cv" aria-label="Ebru teknesi"></canvas></div></div>':'<canvas id="cv" aria-label="'+t.ad+' çizim alanı"></canvas>')
+el.innerHTML=bar+'<div class="stage'+(oil?' oil':'')+(eb?' eb':'')+(kk?' wc ps kk':'')+(t.dk?' dk':'')+(wc?' wc':'')+(ps?' wc ps':'')+'" style="--sb:'+t.sb+';--sc:'+t.sc+(oil?';background-image:url('+TILE.toDataURL()+')':wc?';background-image:url('+wp.u+');background-size:'+wp.css:ps?';background-image:url('+ptl.toDataURL()+')':kk?';background-image:url('+KPAPER.toDataURL()+');background-size:'+256/DPR()+'px':'')+'">'+(eb?'<div class="tekne"><div class="su"><canvas id="cv" aria-label="Ebru teknesi"></canvas></div></div>':'<canvas id="cv" aria-label="'+t.ad+' çizim alanı"></canvas>')
 +(oil||kk||wc||ps||eb?'':'<div class="tools"><button id="clr">Temizle</button><button id="sav">Kaydet</button></div>')
-+'<p class="hint">'+(eb?'Damlat: basılı tuttukça damla büyür. Biz ve tarakla boyaları çek. Bitince Kâğıdı bas.':ps?'Pastel kâğıdın pürüzlerine tutunur; hafif bastırınca kâğıdın dokusu görünür. Parmakla ya da peçeteyle yayarak boşlukları doldur ve renkleri karıştır.':wc?'Fırçayla boya. Islak boya kâğıtta kendiliğinden yayılır, kururken kenarları koyulaşır. Islak alana başka renk değdirirsen renkler birbirine akar.':kk?'Kalem elinde. Basılı tutup çiz: H kalemler sert ve açık, B kalemler yumuşak ve koyu, kömür mat siyah iz bırakır. Uç çizdikçe körelir; Kalemi aç ile sivrilt.':oil?'Basılı tutup sürükle. Her darbede fırça boyaya yeniden batar, boya bittikçe iz kurulaşır. Islak boyanın üstünden geçersen renkler karışır; karışmasın istersen önce Kurut.':'Fareye basılı tutarak boya, bırakınca boya durur. Telefonda parmağınla boya; kaydırmak için sahnenin dışına dokun.'+(PAL.length?' Aşağıdan bir renk seç, tek renkle boya.':''))+'</p>'
++'<p class="hint">'+(eb?'Damlat: basılı tuttukça damla büyür. Biz ve tarakla boyaları çek. Bitince Kâğıdı bas.':ps?'Pastel kâğıdın pürüzlerine tutunur; hafif bastırınca kâğıdın dokusu görünür. Parmakla ya da peçeteyle yayarak boşlukları doldur ve renkleri karıştır.':wc?'Fırçayla boya. Islak boya kâğıtta kendiliğinden yayılır, kururken kenarları koyulaşır. Islak alana başka renk değdirirsen renkler birbirine akar.':kk?'Basılı tutup çiz: H kalemler sert ve açık, B kalemler yumuşak ve koyu, kömür mat siyah iz bırakır. Uç çizdikçe körelir; Kalemi aç ile sivrilt.':oil?'Basılı tutup sürükle. Her darbede fırça boyaya yeniden batar, boya bittikçe iz kurulaşır. Islak boyanın üstünden geçersen renkler karışır; karışmasın istersen önce Kurut.':'Fareye basılı tutarak boya, bırakınca boya durur. Telefonda parmağınla boya; kaydırmak için sahnenin dışına dokun.'+(PAL.length?' Aşağıdan bir renk seç, tek renkle boya.':''))+'</p>'
 +(PAL.length?'<div class="pal" role="group" aria-label="Renk seç"><button class="sw on" data-c="" title="Karışık" aria-label="Karışık renkler"></button>'+PAL.map(function(c,i){return '<button class="sw" data-c="'+c+'" style="background:'+c+'" aria-label="Renk '+(i+1)+'"></button>'}).join('')+'</div>':'')
 +'</div>'+(eb?'<div class="wrap ipw" id="ipler" hidden><h3>Kuruma ipi</h3><p class="lead">Bastığın ebrular burada kurur. Kaydetmek istediğine dokun.</p><div class="rope" id="rope"></div></div>':'')+'<div class="wrap at"><h1>'+t.ad+'</h1><p class="lead">'+t.d+'</p><ol>'+t.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="ip">'+t.i+'</p>'
 +(kk?'<h3>Kalem dereceleri</h3><p>Kalemin üstündeki harf ve sayı, grafit ucun sertliğini gösterir. <b>H</b> (İngilizce <i>hard</i>, sert) kalemler açık ve ince, <b>B</b> (<i>black</i>, siyah) kalemler yumuşak ve koyu iz bırakır. <b>HB</b> tam ortadadır. Sayı büyüdükçe özellik artar: 6H çok açık, 8B çok koyudur.</p>'
@@ -1074,11 +1056,11 @@ if(e.pointerType==='mouse'&&e.button)return;
 if(e.pointerType==='pen'){if(dn&&ptp==='touch')up()}else if(e.pointerType==='touch'&&e.timeStamp-pent<1000)return;
 if(dn)return;
 var se=window.getSelection&&getSelection();if(se&&se.rangeCount)se.removeAllRanges();
-if(oil||wc)fx.pen=e.pointerType==='pen'&&e.pressure>0?e.pressure:null;
+if(oil||wc||kk)fx.pen=e.pointerType==='pen'&&e.pressure>0?e.pressure:null;
 pid=e.pointerId;ptp=e.pointerType;if(ptp==='pen')pent=e.timeStamp;
 dn=true;var q=pt(e);px=q[0];py=q[1];hint.classList.add('off');if(fx.start)fx.start(px,py);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',function(e){if(!dn||!fx||e.pointerId!==pid)return;if(ptp==='pen')pent=e.timeStamp;var es=e.getCoalescedEvents&&e.getCoalescedEvents();if(!es||!es.length)es=[e];
-es.forEach(function(v){if((oil||wc)&&ptp==='pen'&&v.pressure>0)fx.pen=v.pressure;var q=pt(v);if(fx.move(q[0],q[1],px,py)!==false){px=q[0];py=q[1]}})});
+es.forEach(function(v){if((oil||wc||kk)&&ptp==='pen'&&v.pressure>0)fx.pen=v.pressure;var q=pt(v);if(fx.move(q[0],q[1],px,py)!==false){px=q[0];py=q[1]}})});
 function up(){if(!dn)return;dn=false;px=null;if(fx&&fx.end)fx.end()}
 function upe(e){if(e.pointerId!==pid)return;if(ptp==='pen')pent=e.timeStamp;up()}
 cv.addEventListener('pointerup',upe);cv.addEventListener('pointercancel',upe);
@@ -1124,27 +1106,7 @@ wait(950)
 .then(function(){result(u)})};
 $('#zem').onclick=function(){fx.zemin()};$('#gel').onclick=function(){fx.gelgit()};$('#tcek').onclick=function(){fx.tarakcek()};
 }
-/* ---- Elde tutulan kalem: imlecin yerine geçer, gölgesi kâğıda bastırınca yaklaşır ---- */
-var klDraw=null;
-if(kk){
-var kl=document.createElement('div'),kd=null,lean=0,lx=null,kx=0,ky=0;kl.className='kl';kl.hidden=true;kl.setAttribute('aria-hidden','true');stg.appendChild(kl);
-klDraw=function(){var t=fx.tool,k={grafit:'kalem',komur:'komur',fuzen:'fuzen',dagit:'dagit',hamur:'hamur',plastik:'plastik'}[t],
-lab=t==='grafit'?MAT.grafit[fx.g_grafit][0]:t==='komur'?'KÖMÜR '+MAT.komur[fx.g_komur][0]:'',
-d=tsvg(k,lab,fx.wr[t]||0),st='position:absolute;left:0;top:'+(-d[2]/2)+'px;transform-origin:0 '+(d[2]/2)+'px;';
-kd=d;kl.innerHTML='<div class="gol" style="'+st+'">'+d[0]+'</div><div class="ob" style="'+st+'">'+d[0]+'</div>';place()};
-function place(){if(!kd)return;var a=kd[3]+lean,o=dn?[3,4]:[15,17];
-kl.style.transform='translate('+kx+'px,'+ky+'px)';
-kl.firstChild.style.transform='translate('+o[0]+'px,'+o[1]+'px) rotate('+a+'deg)';
-kl.lastChild.style.transform='rotate('+a+'deg)'+(dn?' scale(.985)':'')}
-function track(e){var q=pt(e);kl.hidden=false;if(lx!=null)lean=lean*.85+Math.max(-10,Math.min(10,(q[0]-lx)*.7))*.15;lx=q[0];kx=q[0];ky=q[1];
-fx.pen=e.pointerType==='pen'&&dn?e.pressure:null;place()}
-cv.addEventListener('pointermove',track);
-cv.addEventListener('pointerdown',function(e){track(e);setTimeout(place)});
-cv.addEventListener('pointerup',function(){setTimeout(place)});
-cv.addEventListener('pointerleave',function(){if(!dn){kl.hidden=true;lx=null}});
-fx.onwear=klDraw;
-$('#acm').onclick=function(){fx.sharpen();klDraw()};
-klDraw()}
+if(kk)$('#acm').onclick=function(){fx.sharpen()};
 var kur=$('#kur');if(kur)kur.onclick=function(){fx.snap();fx.dry()};
 if(oil){
 var mb=$('#mxb'),sonT=t.def,kull=function(h){if(!h)return;mb.style.background=h;mb.textContent='';mb.classList.add('dolu','on');[].forEach.call(el.querySelectorAll('.sw'),function(x){x.classList.remove('on')});
@@ -1161,8 +1123,7 @@ if((oil||wc)&&(g==='tip'||g==='kil')&&fx.tool!=='firca'){fx.tool='firca';press('
 if(g==='tip')$('#fac').textContent=b.title;
 if(kk){
 if(g.indexOf('g_')===0){var m=g.slice(2);if(fx.tool!==m){fx.tool=m;press('tool',el.querySelector('.chip[data-v='+m+']'))}}
-if(MAT[fx.tool]){[].forEach.call(el.querySelectorAll('.grp[data-m]'),function(x){x.hidden=x.getAttribute('data-m')!==fx.tool});$('#cn').textContent=gd(fx.tool,fx['g_'+fx.tool])}
-if(klDraw)klDraw()}}});
+if(MAT[fx.tool]){[].forEach.call(el.querySelectorAll('.grp[data-m]'),function(x){x.hidden=x.getAttribute('data-m')!==fx.tool});$('#cn').textContent=gd(fx.tool,fx['g_'+fx.tool])}}}});
 var sws=el.querySelectorAll('.sw');
 [].forEach.call(sws,function(b){b.onclick=function(){col=b.dataset.c||null;
 if(t.tub){fx.col=b.dataset.c;if(oil){fx.mixc=null;$('#mxb').classList.remove('on')}$('#cn').textContent=b.dataset.n;var dw=t.draw||(oil?['firca','spatula']:['firca']);if(dw.indexOf(fx.tool)<0){fx.tool=dw[0];press('tool',el.querySelector('.chip[data-v='+dw[0]+']'))}}
