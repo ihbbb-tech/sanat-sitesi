@@ -151,6 +151,8 @@ dialog p{color:#fff;text-align:center;margin:10px 0 0}
 .at>p{max-width:40em}
 .bar,.bar *,.stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .bar{touch-action:manipulation}
+.bar .fs{vertical-align:middle;margin:-7px 6px -5px -4px}
+.bar .fr2{flex-wrap:wrap}.bar #fac{font-size:.85rem;opacity:.75}
 .stage.wc{background-size:256px 256px}
 .stage.wc::after,.stage.oil::after{display:none}
 .bar .mixb{width:40px;height:40px;border-radius:50%;border:2px dashed #b9b2a5;background:#f6f2ea;cursor:pointer;padding:0;font-size:.7rem;color:#777}
@@ -601,6 +603,8 @@ var PG=[[0.208,0.0792,0.104,0.0438,0.0438,0.0438,6.51],[15.7,14.0,0.0109,0.783,0
 var MX=[[0.055,-0.0418,-0.2315,0.0708,0.63,0.5176],[-0.0639,0.016,0.359,0.6384,0.098,-0.0474],[0.5236,0.5488,0.045,-0.0799,-0.0299,-0.0077]];
 var C=12,RS=[5,12,25],gw,gh,N,Q,P,B,Z,WV,LS,img,off,ox,lut,SN=[],pend=null,dirty=null,stp=0,me;
 var br=null,path=null;
+/* Fırçalar: g genişlik, u uç yuvarlaklığı, s boyanın yettiği yol, k boya kalınlığı, t uç incelmesi, y yelpaze aralıkları */
+var TIP={kedi:{g:1,u:.62,s:900,k:1},duz:{g:1.05,u:.04,s:850,k:1.05},yuvarlak:{g:.72,u:.95,s:1000,k:1.1,t:1},yelpaze:{g:1.75,u:.5,s:700,k:.75,y:1},cizgi:{g:.26,u:1,s:2600,k:.8,t:1},zemin:{g:2.1,u:.08,s:1700,k:.95}};
 function clampi(v,a,b){return v<a?a:v>b?b:v}
 function weave(x,y){var X=x/Q,Y=y/Q,p=3.1,u=X/p,v=Y/p,a=Math.abs(Math.sin(u*Math.PI)),b=Math.abs(Math.sin(v*Math.PI)),o=(Math.floor(u)+Math.floor(v))&1;
 return (o?a*(.55+.45*b):b*(.55+.45*a))*.8+.2*PH0[((y&255)<<8)|(x&255)]}
@@ -650,40 +654,40 @@ ox.putImageData(img,0,0,x0,y0,x1-x0+1,y1-y0+1)}
 function noise1(n,p){var g=[],a=[],i;for(i=0;i<=n/p+2;i++)g.push(Math.random());for(i=0;i<n;i++){var u=i/p,k=Math.floor(u),t=u-k;t=t*t*(3-2*t);a.push(g[k]*(1-t)+g[k+1]*t)}return a}
 function paintOf(){if(me.mixc)return me.mixc;var i=0;T.forEach(function(t){if(t.id==='yagliboya')t.tub.forEach(function(c,j){if(c[1]===me.col)i=j})});return PG[i]}
 function dip(){
-var sp=me.tool==='spatula',mx=me.tool==='karistir',R=RS[me.size]*Q*(sp?1.25:1),n=Math.ceil(R)*2+3,j,k,c=paintOf(),
-f=noise1(n,1.9*Q),m=noise1(n,4.5*Q),w=noise1(n,14*Q),v=noise1(n,2.5*Q);
-br={R:R,n:n,sp:sp,mx:mx,l:mx?0:1,pr:[],jt:[],c:new Float32Array(n*7),o:new Float32Array(n*7),h:new Float32Array(n),has:new Uint8Array(n),d:0,sd:Math.random()*256|0};
+var sp=me.tool==='spatula',mx=me.tool==='karistir',bt=sp||mx?TIP.kedi:TIP[me.tip],yu=!sp&&!mx&&me.kil==='yumusak',R=Math.max(1.3,RS[me.size]*Q*(sp?1.25:bt.g)),n=Math.ceil(R)*2+3,j,k,c=paintOf(),
+f=noise1(n,(bt===TIP.zemin?2.6:1.9)*Q),m=noise1(n,4.5*Q),w=noise1(n,14*Q),v=noise1(n,2.5*Q);
+br={R:R,n:n,sp:sp,mx:mx,l:mx?0:[.6,1,1][me.boya],bt:bt,yu:yu,w:1,km:bt.k*[.75,1,1.4][me.boya],sy:(sp?620:bt.s)*[.75,1,1.7][me.boya],gt:bt.y?noise1(n,2*Q):null,pr:[],jt:[],c:new Float32Array(n*7),o:new Float32Array(n*7),h:new Float32Array(n),has:new Uint8Array(n),d:0,sd:Math.random()*256|0};
 for(j=0;j<n;j++){
-br.pr.push(sp?.86+.2*w[j]+.07*f[j]:mx?.85+.3*m[j]:.3+.55*f[j]+.75*m[j]);
+br.pr.push(sp?.86+.2*w[j]+.07*f[j]:mx?.85+.3*m[j]:yu?.82+.2*f[j]+.2*m[j]:.3+.55*f[j]+.75*m[j]);
 br.jt.push((f[j]-.5)*R*.12+(m[j]-.5)*R*.2);
 for(k=0;k<7;k++)br.o[j*7+k]=br.c[j*7+k]=mx?0:c[k]*(k<6?.9+.2*v[j]:1);
 br.has[j]=mx?0:1;br.h[j]=mx?0:.5}}
 /* Fırçanın değdiği çizgi: her piksel bir geçişte yalnızca bir kez işlenir */
 function touch(cx0,cy0,dx,dy){
 stp++;
-var b=br,R=b.R,nx=-dy,ny=dx,sp=b.sp,mx=b.mx,mid=(b.n-1)/2,t,u,x,y,i,q,j,k,tt,e,l=b.l,pr,ct,d,h,pk,a,f,hr,q7,H2,tg,o,
+var b=br,R=b.R*b.w,nx=-dy,ny=dx,sp=b.sp,mx=b.mx,mid=(b.n-1)/2,t,u,x,y,i,q,j,k,tt,e,l=b.l,pr,ct,d,h,pk,a,f,hr,q7,H2,tg,o,
 skip=Math.max(5,R*.5),cs=b.d<R*1.3?1-2*b.d/(R*1.3):-1,ramp=mx?1:Math.min(1,.45+b.d/(R*.8+1));
 for(t=-R;t<=R;t+=.5){
-tt=t/R;u=sp?0:(1-Math.sqrt(Math.max(0,1-tt*tt)))*R*.62*cs+b.jt[clampi(Math.round(t+mid),0,b.n-1)];
+tt=t/R;u=sp?0:(1-Math.sqrt(Math.max(0,1-tt*tt)))*R*b.bt.u*cs+b.jt[clampi(Math.round(t+mid),0,b.n-1)];
 x=Math.round(cx0+nx*t+dx*u);y=Math.round(cy0+ny*t+dy*u);if(x<0||y<0||x>=gw||y>=gh)continue;
 i=y*gw+x;if(stp-LS[i]<skip){LS[i]=Math.max(LS[i],stp-skip+3);continue}LS[i]=stp;
-tt=((x-cx0)*nx+(y-cy0)*ny);e=R-Math.abs(tt);e=e>=1?1:e<=0?.15:.15+.85*e;
-j=clampi(Math.round(tt+mid),0,b.n-1);q7=j*7;q=i*C;h=P[q+7];pr=b.pr[j]*(1+(sp?.25:.7)*(LOW[(((j*3/Q+b.sd)&255)<<8)|((b.d*.22/Q)&255)]-.5));
+tt=((x-cx0)*nx+(y-cy0)*ny);if(b.gt&&b.gt[clampi(Math.round(tt+mid),0,b.n-1)]<.48)continue;e=R-Math.abs(tt);e=e>=1?1:e<=0?.15:.15+.85*e;
+j=clampi(Math.round(tt+mid),0,b.n-1);q7=j*7;q=i*C;h=P[q+7];pr=b.pr[j]*(1+(sp?.25:b.yu?.25:.7)*(LOW[(((j*3/Q+b.sd)&255)<<8)|((b.d*.22/Q)&255)]-.5));
 /* Temas: boya azalınca yalnızca dokunun tepelerine ve dolu kıllara değer (kuru fırça) */
 ct=1;
 if(!mx){
 if(sp){if(l<.75){ct=(LOW[(((y+b.sd)&255)<<8)|((x+b.sd)&255)]*.6+WV[i]*.4-(.62-l*.85))*7;ct=ct<0?0:ct>1?1:ct}}
 else if(l<.62){ct=(WV[i]*.65+pr*.35-(.86-l*1.25))*5;ct=ct<0?0:ct>1?1:ct}}
-d=mx?0:(sp?.75:.5)*Math.min(1,l*1.6)*pr*ct*e*ramp;
+d=mx?0:(sp?.75:.5)*b.km*Math.min(1,l*1.6)*pr*ct*e*ramp;
 pk=h*(sp?.2:mx?.16:.14)*e*(mx?1:Math.max(ct,.25));
 /* Kıl, tuvaldeki ıslak boyadan alır */
 if(h>.02){
 if(!b.has[j]){for(k=0;k<7;k++)b.c[q7+k]=P[q+k];b.has[j]=1}
-else{f=(mx?.11:sp?.012:.022)*Math.min(1,h*3)/Math.sqrt(Q);for(k=0;k<7;k++)b.c[q7+k]+=(P[q+k]-b.c[q7+k])*f}}
+else{f=(mx?.11:sp?.012:b.yu?.011:.022)*Math.min(1,h*3)/Math.sqrt(Q);for(k=0;k<7;k++)b.c[q7+k]+=(P[q+k]-b.c[q7+k])*f}}
 if(!mx&&l>0){f=.007*l;for(k=0;k<7;k++)b.c[q7+k]+=(b.o[q7+k]-b.c[q7+k])*f}
 if(!b.has[j])continue;
 /* Bırakılan boya alttakiyle karışır */
-hr=h-pk;a=d>0?d/(d+Math.min(hr,1)*(sp?.05:.17)):0;f=h>.02?(mx?.42:sp?.2:.22)*e*(mx?1:Math.max(ct,.2)):0;if(a<f)a=f;
+hr=h-pk;a=d>0?d/(d+Math.min(hr,1)*(sp?.05:.17)):0;f=h>.02?(mx?.42:sp?.2:b.yu?.1:.22)*e*(mx?1:Math.max(ct,.2)):0;if(a<f)a=f;
 if(h<.004)a=1;
 if(d<=0&&h<=.02)continue;
 for(k=0;k<7;k++)P[q+k]+=(b.c[q7+k]-P[q+k])*a;
@@ -691,22 +695,22 @@ for(k=0;k<7;k++)P[q+k]+=(b.c[q7+k]-P[q+k])*a;
 H2=hr+d+(d>0?0:pk);
 b.h[j]+=(H2-b.h[j])*(sp?.05:.1);
 tg=b.h[j]*(sp?pr:mx?.94+.12*(pr-1):.3+.78*pr);
-o=R-Math.abs(tt);if(sp){if(o<2.6*Q)tg+=.5*l*ct+.1}else if(!mx&&o<2*Q&&o>.6*Q)tg+=.16*l;
+o=R-Math.abs(tt);if(sp){if(o<2.6*Q)tg+=.5*l*ct+.1}else if(!mx&&!b.yu&&R>4*Q&&o<2*Q&&o>.6*Q)tg+=.16*l;
 H2+=(tg-H2)*(sp?.75:mx?.5:.6)*e*(mx?1:Math.max(ct,.15));
 P[q+7]=H2>2.6?2.6:H2<0?0:H2}
 var g=R*1.6+3;dirty=grow(dirty,cx0-g,cy0-g,cx0+g,cy0+g);pend=grow(pend,cx0-g,cy0-g,cx0+g,cy0+g);
-b.d+=.5;b.l=Math.max(0,b.l-.5/(Q*(sp?620:900)))}
+b.d+=.5;b.l=Math.max(0,b.l-.5/(Q*b.sy))}
 /* Yol: noktalar yumuşak bir eğriyle birleştirilir, fırça yönü yavaşça döner */
 function walk(x,y){
 var p=path,L=Math.hypot(x-p.x,y-p.y);if(L<.01)return;
 var n=Math.max(1,Math.round(L/.5)),i,tx=(x-p.x)/L,ty=(y-p.y)/L,f=1-Math.exp(-.5/(br.R*.3+1)),m,sx=p.x,sy=p.y;
 if(p.dx==null){p.dx=tx;p.dy=ty}
 if(p.dx*tx+p.dy*ty<-.75){p.dx=tx;p.dy=ty}
-for(i=1;i<=n;i++){p.dx+=(tx-p.dx)*f;p.dy+=(ty-p.dy)*f;m=Math.hypot(p.dx,p.dy)||1;p.dx/=m;p.dy/=m;touch(sx+(x-sx)*i/n,sy+(y-sy)*i/n,p.dx,p.dy)}
+for(i=1;i<=n;i++){p.dx+=(tx-p.dx)*f;p.dy+=(ty-p.dy)*f;m=Math.hypot(p.dx,p.dy)||1;p.dx/=m;p.dy/=m;if(br.bt.t||me.pen!=null){m=me.pen!=null?.35+.9*me.pen:1;if(br.bt.t)m*=Math.min(1,.4+br.d/(br.R*2.5+2));br.w+=(Math.min(1.15,m)-br.w)*.06}touch(sx+(x-sx)*i/n,sy+(y-sy)*i/n,p.dx,p.dy)}
 p.x=x;p.y=y}
 function curve(x0,y0,x1,y1,x2,y2){var n=Math.max(1,Math.ceil((Math.hypot(x1-x0,y1-y0)+Math.hypot(x2-x1,y2-y1))/4)),i,t,s;
 for(i=1;i<=n;i++){t=i/n;s=1-t;walk(s*s*x0+2*s*t*x1+t*t*x2,s*s*y0+2*s*t*y1+t*t*y2)}}
-me={tool:'firca',size:1,col:'#cc2d2d',mixc:null,parts:[],
+me={tool:'firca',tip:'kedi',kil:'sert',boya:1,pen:null,size:1,col:'#cc2d2d',mixc:null,parts:[],
 init:init,rs:rs,snap:commit,undo:undo,
 /* Karışım kâsesi: tüplerden eklenen boyaların ortalaması */
 mixAdd:function(i){me.parts.push(i);return me.mixNow()},
@@ -715,12 +719,12 @@ mixHex:function(){shade(me.mixc,0);return'rgb('+[0,1,2].map(function(k){return l
 /* Kurut: ıslak katman sertleşir, üstüne sürülen renk artık alttakiyle karışmaz */
 dry:function(){for(var i=0,q=0;i<N;i++,q+=C){var h=P[q+7];if(h>.002){shade(P,q);var a=cover(h);for(var k=0;k<3;k++)P[q+8+k]+=(RB[k]-P[q+8+k])*a;P[q+11]=P[q+11]*(.25+.75*Math.exp(-h*1.3))+h*.9;for(k=0;k<8;k++)P[q+k]=0}}
 pend=[0,0,gw-1,gh-1];dirty=pend.slice()},
-start:function(x,y){commit();dip();path={x:x*Q,y:y*Q,a:x*Q,b:y*Q,dx:null,dy:null,mv:0}},
+start:function(x,y){commit();dip();br.w=br.bt.t?.4:me.pen!=null?Math.min(1,.35+.9*me.pen):1;path={x:x*Q,y:y*Q,a:x*Q,b:y*Q,dx:null,dy:null,mv:0}},
 move:function(x,y,a,b){
 if(!path||Math.hypot(x-a,y-b)<1.5)return false;
 var p=path,X=x*Q,Y=y*Q,mx=(p.a+X)/2,my=(p.b+Y)/2;curve(p.x,p.y,p.a,p.b,mx,my);p.a=X;p.b=Y;p.mv=1},
 end:function(){if(!path)return;var p=path,r=br.R;
-if(p.mv)walk(p.a,p.b);else if(!br.mx){p.x-=r*.35;p.y-=r*.25;walk(p.a+r*.75,p.b+r*.55)}
+if(p.mv){walk(p.a,p.b);if(br.bt.t&&p.dx!=null&&!br.mx&&!br.sp){/* Yuvarlak uç kalkarken sivrilir */var n=Math.round(br.R*3),w0=br.w,ux=p.dx,uy=p.dy;for(var i=1;i<=n;i++){br.w=w0*(1-.85*i/n);touch(p.x+ux*i*.5,p.y+uy*i*.5,ux,uy)}}}else if(!br.mx){p.x-=r*.35;p.y-=r*.25;walk(p.a+r*.75,p.b+r*.55)}
 path=null},
 tick:function(){if(!dirty)return;render(dirty);dirty=null;cx.save();cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(off,0,0,gw/Q*D,gh/Q*D);cx.restore()}};
 return me},
@@ -880,6 +884,11 @@ snap:function(){var s=document.createElement('canvas');s.width=cv.width;s.height
 undo:function(){var s=S.pop();if(!s)return;cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(s,0,0);cx.restore()}}}
 function kz(e){if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')&&fx&&fx.undo){e.preventDefault();fx.undo()}}
 
+/* ---- Yağlıboya fırçaları ---- */
+var FIR=[['kedi','Kedi dili','Ucu oval. Yumuşak kenarlı darbeler; yaprak, bulut, yüz'],['duz','Düz','Ucu düz kesik. Keskin kenar; bina, ufuk çizgisi, geniş alan'],['yuvarlak','Yuvarlak','Ucu sivri. İncelip kalınlaşan çizgi; dal, çiçek, ayrıntı'],['yelpaze','Yelpaze','Kılları açık. Çimen, saç, ağaç dokusu ve hafif yumuşatma'],['cizgi','Çizgi','Uzun ince kıl. Kesintisiz ince çizgi; dal, tel, imza'],['zemin','Zemin','Geniş ve kalın. Gökyüzü ve fonu hızlıca kaplar']];
+function fsvg(k){var h={kedi:'M6 13C5 8 7 2 10 2s5 6 4 11z',duz:'M5 13L4.5 3h11L15 13z',yuvarlak:'M7 13C5 9 8 5 10 1c2 4 5 8 3 12z',yelpaze:'M8 13L1 5l3 0 0-2 3 1 1-3 2 2 2-2 1 3 3-1 0 2 3 0-7 8z',cizgi:'M9 13L10 0l1 13z',zemin:'M2 13L1.5 4h17L18 13z'}[k],w=k==='zemin'?16:k==='cizgi'?3:8;
+return '<svg class="fs" width="17" height="27" viewBox="0 0 20 32" aria-hidden="true"><path d="'+h+'" fill="#b98a52"/><rect x="'+(10-w/2)+'" y="13" width="'+w+'" height="7" fill="#b9bec6"/><path d="M8.2 20h3.6l-.8 12H9z" fill="#8a3b2a"/></svg>'}
+
 function atelier(t){
 var el=$('#at'),oil=t.id==='yagliboya',wc=t.id==='suluboya',ps=t.id==='pastel',eb=t.id==='ebru',kk=!!t.kal;if(kk)kpaper();var MAT=kk?{grafit:t.kal,komur:t.kom,fuzen:t.fuz}:null;if(wc)paper();var ptl=ps?ppaper(t.kag[0][1]):null;col=null;PAL=t.pal||[];ready=0;
 function chip(g,v,x,on,ti){return '<button class="chip" data-g="'+g+'" data-v="'+v+'" aria-pressed="'+!!on+'"'+(ti?' title="'+ti+'"':'')+'>'+x+'</button>'}
@@ -894,6 +903,9 @@ var bar=kk?'<div class="bar" role="toolbar" aria-label="Karakalem araçları">'
 +'<div class="grp" role="group" aria-label="Düzeltme"><span>Düzelt</span>'+chip('tool','dagit','Dağıtıcı',0,'Kâğıt kalem: tonu yayar, yumuşatır')+chip('tool','hamur','Hamur silgi',0,'Yumuşak kaldırır, ışık açar')+chip('tool','plastik','Plastik silgi',0,'Keskin kenarla siler')+'</div>'
 +'<div class="grp"><button class="chip" id="acm" title="Kalemi açacakla sivrilt">Kalemi aç</button><button class="chip" id="und" title="Ctrl+Z">Geri al</button><button class="chip" id="clr">Temizle</button><button class="chip" id="sav">Kaydet</button></div></div>':oil?'<div class="bar" role="toolbar" aria-label="Yağlıboya araçları">'
 +'<div class="grp" role="group" aria-label="Araç"><span>Araç</span>'+chip('tool','firca','Fırça',1)+chip('tool','spatula','Spatula')+chip('tool','karistir','Karıştırıcı')+'</div>'
++'<div class="grp fr2" role="group" aria-label="Fırça çeşidi"><span>Fırça</span>'+FIR.map(function(f,i){return chip('tip',f[0],fsvg(f[0])+f[1],!i,f[2])}).join('')+'<em id="fac">'+FIR[0][2]+'</em></div>'
++'<div class="grp" role="group" aria-label="Kıl"><span>Kıl</span>'+chip('kil','sert','Sert kıl',1,'Domuz kılı: belirgin fırça izi bırakır')+chip('kil','yumusak','Yumuşak kıl',0,'Samur ya da sentetik: pürüzsüz sürer')+'</div>'
++'<div class="grp" role="group" aria-label="Boya miktarı"><span>Boya</span>'+chip('boya',0,'Az',0,'Kuru fırça: tuvalin dokusu görünür')+chip('boya',1,'Orta',1)+chip('boya',2,'Çok',0,'Kalın ve kabarık boya')+'</div>'
 +'<div class="grp" role="group" aria-label="Kalınlık"><span>Kalınlık</span>'+chip('size',0,'İnce')+chip('size',1,'Orta',1)+chip('size',2,'Kalın')+'</div>'
 +tubes()+'<div class="grp" role="group" aria-label="Karışım"><span>Karışım</span><button class="mixb" id="mxb" title="Karışımı kullan" aria-label="Karışım rengi">boş</button><button class="chip" id="mxe" title="Seçili rengi karışıma bir ölçü ekler">+ Seçili rengi ekle</button><button class="chip" id="mxs">Boşalt</button></div>'
 +'<div class="grp"><button class="chip" id="kur" title="Boyayı kurutur: üstüne sürdüğün renk artık alttakiyle karışmaz">Kurut</button><button class="chip" id="und" title="Ctrl+Z">Geri al</button><button class="chip" id="clr">Temizle</button><button class="chip" id="sav">Kaydet</button></div></div>':wc?'<div class="bar" role="toolbar" aria-label="Suluboya araçları">'
@@ -923,6 +935,7 @@ el.innerHTML=bar+'<div class="stage'+(oil?' oil':'')+(eb?' eb':'')+(kk?' wc ps k
 +'<p class="ip">Kâğıt suya yüzü aşağı gelecek şekilde yatırıldığı için kâğıttaki desen, teknedekinin <b>ayna görüntüsüdür</b>. Türk ebru sanatı 2014 yılında UNESCO İnsanlığın Somut Olmayan Kültürel Mirası listesine alındı.</p>':'')
 +(ps?'<h3>Pastel teknikleri</h3><dl class="gl"><dt>Kâğıt dişi</dt><dd>Pastel kâğıdının yüzeyi pürüzlüdür. Toz boya bu pürüzlerin tepelerine tutunur, çukurlarda kâğıdın rengi görünür.</dd><dt>Hafif ve sert baskı</dt><dd>Hafif bastırırsan yalnızca tepelere boya değer, dokulu bir iz kalır. Sert bastırırsan boya çukurlara da işler.</dd><dt>Yatırarak boyama</dt><dd>Çubuğu yan yatırıp sürersen geniş alanları hızlıca, taneli bir dokuyla boyarsın.</dd><dt>Parmakla yayma</dt><dd>Parmağınla sürttüğünde toz boya çukurlara dolar, renkler birbirine karışır ve yüzey pürüzsüzleşir.</dd><dt>Peçeteyle yayma</dt><dd>Peçete daha geniş ve yumuşak yayar, biraz da boya alır. Gökyüzü ve sis gibi yumuşak geçişler için idealdir.</dd><dt>Katmanlama</dt><dd>Yayılmış bir alanın üstüne hafifçe yeni renk ekle. İki renk dokunun arasından birlikte görünür.</dd><dt>Renkli kâğıt</dt><dd>Pastel genellikle renkli kâğıda yapılır. Koyu kâğıtta açık renkler parlar.</dd><dt>Sabitleme</dt><dd>Biten resme fiksatif sıkılır, böylece toz boya dökülmez.</dd></dl>':'')
 +(wc?'<h3>Suluboya teknikleri</h3><dl class="gl"><dt>Islak üstüne ıslak</dt><dd>Kâğıdı önce temiz suyla ıslat, sonra boyayı değdir. Boya yumuşak kenarlarla kendiliğinden yayılır.</dd><dt>Kuru üstüne ıslak</dt><dd>Kuru kâğıda boya sür. Kenarlar keskin ve net olur.</dd><dt>Kuru fırça</dt><dd>Çok az suyla boya. Fırça kâğıdın pürüzlerine takılır, dokulu bir iz kalır.</dd><dt>Katman (lavi)</dt><dd>Kuruyan rengin üstüne ince bir renk daha sür. Suluboya şeffaf olduğu için alttaki renk görünür ve iki renk göz önünde karışır.</dd><dt>Peçeteyle açma</dt><dd>Islak boyaya kuru peçete bastır. Boya emilir, açık bir alan kalır. Bulut yapmak için idealdir.</dd><dt>Kenar koyulaşması</dt><dd>Su kururken boyayı kenarlara taşır. Bu yüzden kuruyan lekelerin kenarı daha koyu olur.</dd><dt>Tanecik (granülasyon)</dt><dd>Kuruyan boya kâğıdın çukurlarına çöker, yüzeyde ince bir benek dokusu oluşur.</dd></dl>':'')
++(oil?'<h3>Yağlıboya fırçaları</h3><dl class="gl">'+FIR.map(function(f){return '<dt>'+f[1]+'</dt><dd>'+f[2]+'.</dd>'}).join('')+'<dt>Sert kıl</dt><dd>Genellikle domuz kılıdır. Kalın boyayı taşır, belirgin iz bırakır.</dd><dt>Yumuşak kıl</dt><dd>Samur ya da sentetiktir. İnce ve pürüzsüz sürer, ayrıntı ve yumuşak geçiş için uygundur.</dd></dl>':'')
 +(t.g?'<h3>Atölye görevleri</h3><ol>'+t.g.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>':'')+'</div>';
 cv=$('#cv');cx=cv.getContext('2d');
 fx=FX[t.id]();
@@ -943,10 +956,11 @@ if(e.pointerType==='mouse'&&e.button)return;
 if(e.pointerType==='pen'){if(dn&&ptp==='touch')up()}else if(e.pointerType==='touch'&&e.timeStamp-pent<1000)return;
 if(dn)return;
 var se=window.getSelection&&getSelection();if(se&&se.rangeCount)se.removeAllRanges();
+if(oil)fx.pen=e.pointerType==='pen'&&e.pressure>0?e.pressure:null;
 pid=e.pointerId;ptp=e.pointerType;if(ptp==='pen')pent=e.timeStamp;
 dn=true;var q=pt(e);px=q[0];py=q[1];hint.classList.add('off');if(fx.start)fx.start(px,py);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',function(e){if(!dn||!fx||e.pointerId!==pid)return;if(ptp==='pen')pent=e.timeStamp;var es=e.getCoalescedEvents&&e.getCoalescedEvents();if(!es||!es.length)es=[e];
-es.forEach(function(v){var q=pt(v);if(fx.move(q[0],q[1],px,py)!==false){px=q[0];py=q[1]}})});
+es.forEach(function(v){if(oil&&ptp==='pen'&&v.pressure>0)fx.pen=v.pressure;var q=pt(v);if(fx.move(q[0],q[1],px,py)!==false){px=q[0];py=q[1]}})});
 function up(){if(!dn)return;dn=false;px=null;if(fx&&fx.end)fx.end()}
 function upe(e){if(e.pointerId!==pid)return;if(ptp==='pen')pent=e.timeStamp;up()}
 cv.addEventListener('pointerup',upe);cv.addEventListener('pointercancel',upe);
@@ -1023,6 +1037,8 @@ $('#mxs').onclick=function(){fx.parts=[];fx.mixc=null;mb.style.background='';mb.
 var und=$('#und');if(und)und.onclick=function(){fx.undo()};
 function press(g,b){[].forEach.call(el.querySelectorAll('.chip[data-g='+g+']'),function(x){x.setAttribute('aria-pressed',x===b)})}
 [].forEach.call(el.querySelectorAll('.chip[data-g]'),function(b){b.onclick=function(){var g=b.dataset.g,v=b.dataset.v;fx[g]=isNaN(+v)?v:+v;press(g,b);
+if(oil&&(g==='tip'||g==='kil')&&fx.tool!=='firca'){fx.tool='firca';press('tool',el.querySelector('.chip[data-v=firca]'))}
+if(g==='tip')$('#fac').textContent=b.title;
 if(kk){
 if(g.indexOf('g_')===0){var m=g.slice(2);if(fx.tool!==m){fx.tool=m;press('tool',el.querySelector('.chip[data-v='+m+']'))}}
 if(MAT[fx.tool]){[].forEach.call(el.querySelectorAll('.grp[data-m]'),function(x){x.hidden=x.getAttribute('data-m')!==fx.tool});$('#cn').textContent=gd(fx.tool,fx['g_'+fx.tool])}
